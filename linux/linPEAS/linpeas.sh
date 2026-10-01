@@ -355,7 +355,7 @@ printf ${BLUE}"          $SCRIPTNAME-$VERSION ${YELLOW}by carlospolop\n"$NC;
 echo ""
 printf ${YELLOW}"ADVISORY: ${BLUE}$ADVISORY\n$NC"
 echo ""
-printf ${BLUE}"Linux Privesc Checklist: ${YELLOW}https://book.hacktricks.wiki/en/linux-hardening/linux-privilege-escalation-checklist.html\n"$NC
+printf ${BLUE}"Linux Privesc Checklist: ${YELLOW}https://book.hacktricks.wiki/en/linux-hardening/main-system-information/linux-privilege-escalation-checklist.html\n"$NC
 printf ${BLUE}"Best Linux PE & Hardening course: ${YELLOW}https://hacktricks-training.com/courses/lhe/\n"$NC
 echo " LEGEND:" | sed "s,LEGEND,${C}[1;4m&${C}[0m,"
 echo "  RED/YELLOW: 95% a PE vector" | sed "s,RED/YELLOW,${SED_RED_YELLOW},"
@@ -735,8 +735,8 @@ if [ "$SEARCH_IN_FOLDER" ]; then
   printf $GREEN"Caching directories "$NC
   CONT_THREADS=0
   # FIND ALL KNOWN INTERESTING SOFTWARE FILES
-  FIND_DIR_CUSTOM=`eval_bckgrd "find $SEARCH_IN_FOLDER -type d -name \"dirsrv\" -o -name \"kubernetes\" -o -name \"*jenkins\" -o -name \"kube-proxy\" -o -name \"gh\" -o -name \"origin\" -o -name \"bind\" -o -name \"environments\" -o -name \".cloudflared\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \"sentry\" -o -name \"filezilla\" -o -name \"kubernetes.io\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \"containerd\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"etcd\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"system-local.d\" -o -name \"wpa_supplicant\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"kubelet\" -o -name \"rke2\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \"session.d\" -o -name \"services\" -o -name \"system-connections\" -o -name \"k0s\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"net.d\" -o -name \"Google Cloud Directory Sync\" -o -name \"system-services\" -o -name \"pam.d\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"k3s\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \"microk8s\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \"system.d\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" -o -name \"crio\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_CUSTOM=`eval_bckgrd "find $SEARCH_IN_FOLDER -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"ssh*config\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"bash.exe\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"debian.cnf\" -o -name \"*.keyring\" -o -name \"exports\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"sess_*\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"adc.json\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"agent.*\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"service_principal_entries.bin\" -o -name \"*knockd*\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"ssh-agent.sock\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"Dockerfile\" -o -name \"secrets.yml\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_CUSTOM=`eval_bckgrd "find $SEARCH_IN_FOLDER -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \"wpa_supplicant\" -o -name \".svn\" -o -name \".password-store\" -o -name \"services\" -o -name \"system-local.d\" -o -name \"etcd\" -o -name \"net.d\" -o -name \"neo4j\" -o -name \"rke2\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"k3s\" -o -name \"dirsrv\" -o -name \"cacti\" -o -name \".cloudflared\" -o -name \".cursor\" -o -name \"system-connections\" -o -name \"system.d\" -o -name \"kubernetes\" -o -name \"microk8s\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"origin\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"kubernetes.io\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"pam.d\" -o -name \"roundcube\" -o -name \"crio\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"kubelet\" -o -name \"containerd\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"session.d\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"system-services\" -o -name \"legacy_credentials\" -o -name \"kube-proxy\" -o -name \"k0s\" -o -name \"bind\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_CUSTOM=`eval_bckgrd "find $SEARCH_IN_FOLDER -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"sess_*\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"aliases\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"wcx_ftp.ini\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \"ntuser.dat\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"grafana.ini\" -o -name \".mylogin.cnf\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"glusterfs.ca\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \"ssh-agent.sock\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"kcpassword\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"*knockd*\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"backup\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"agent.*\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"exports\" -o -name \"scclient.exe\" -o -name \"ssh*config\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
 
   wait # Always wait at the end
   CONT_THREADS=0 #Reset the threads counter
@@ -744,48 +744,48 @@ elif echo $CHECKS | grep -q procs_crons_timers_srvcs_sockets || echo $CHECKS | g
   printf $GREEN"Caching directories "$NC
   CONT_THREADS=0
   # FIND ALL KNOWN INTERESTING SOFTWARE FILES
-  FIND_DIR_APPLICATIONS=`eval_bckgrd "find ${ROOT_FOLDER}applications -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_BIN=`eval_bckgrd "find ${ROOT_FOLDER}bin -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_CACHE=`eval_bckgrd "find ${ROOT_FOLDER}.cache -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_CDROM=`eval_bckgrd "find ${ROOT_FOLDER}cdrom -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_ETC=`eval_bckgrd "find ${ROOT_FOLDER}etc -type d -name \"dirsrv\" -o -name \"kubernetes\" -o -name \"*jenkins\" -o -name \"kube-proxy\" -o -name \"gh\" -o -name \"origin\" -o -name \"bind\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"etcd\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"system-local.d\" -o -name \"gcloud\" -o -name \"wpa_supplicant\" -o -name \"kubelet\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \".svn\" -o -name \"rke2\" -o -name \"neo4j\" -o -name \"session.d\" -o -name \"concourse-auth\" -o -name \"system-connections\" -o -name \"k0s\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \"net.d\" -o -name \".password-store\" -o -name \"Google Password Sync\" -o -name \"Google Cloud Directory Sync\" -o -name \"cacti\" -o -name \"pam.d\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"k3s\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \"system.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"containerd\" -o -name \"ldap\" -o -name \"crio\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_HOMESEARCH=`eval_bckgrd "find $HOMESEARCH -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_MEDIA=`eval_bckgrd "find ${ROOT_FOLDER}media -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_MNT=`eval_bckgrd "find ${ROOT_FOLDER}mnt -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_OPT=`eval_bckgrd "find ${ROOT_FOLDER}opt -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_PRIVATE=`eval_bckgrd "find ${ROOT_FOLDER}private -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_APPLICATIONS=`eval_bckgrd "find ${ROOT_FOLDER}applications -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_BIN=`eval_bckgrd "find ${ROOT_FOLDER}bin -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_CACHE=`eval_bckgrd "find ${ROOT_FOLDER}.cache -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_CDROM=`eval_bckgrd "find ${ROOT_FOLDER}cdrom -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_ETC=`eval_bckgrd "find ${ROOT_FOLDER}etc -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"wpa_supplicant\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"system-local.d\" -o -name \"etcd\" -o -name \"net.d\" -o -name \"neo4j\" -o -name \"rke2\" -o -name \"seeddms*\" -o -name \"k3s\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"system-connections\" -o -name \"system.d\" -o -name \"kubernetes\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"origin\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \"pam.d\" -o -name \"crio\" -o -name \".gemini\" -o -name \"roundcube\" -o -name \"*jenkins\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"kubelet\" -o -name \"gh\" -o -name \"containerd\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"session.d\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"kube-proxy\" -o -name \"k0s\" -o -name \"legacy_credentials\" -o -name \"bind\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_HOMESEARCH=`eval_bckgrd "find $HOMESEARCH -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_MEDIA=`eval_bckgrd "find ${ROOT_FOLDER}media -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_MNT=`eval_bckgrd "find ${ROOT_FOLDER}mnt -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_OPT=`eval_bckgrd "find ${ROOT_FOLDER}opt -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_PRIVATE=`eval_bckgrd "find ${ROOT_FOLDER}private -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
   FIND_DIR_RUN=`eval_bckgrd "find ${ROOT_FOLDER}run -type d -name \"kubernetes.io\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_SBIN=`eval_bckgrd "find ${ROOT_FOLDER}sbin -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_SNAP=`eval_bckgrd "find ${ROOT_FOLDER}snap -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_SRV=`eval_bckgrd "find ${ROOT_FOLDER}srv -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_TMP=`eval_bckgrd "find ${ROOT_FOLDER}tmp -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_USR=`eval_bckgrd "find ${ROOT_FOLDER}usr -type d -name \"dirsrv\" -o -name \"*jenkins\" -o -name \"gh\" -o -name \"bind\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"services\" -o -name \"neo4j\" -o -name \"session.d\" -o -name \"concourse-auth\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \".password-store\" -o -name \"cacti\" -o -name \"Google Cloud Directory Sync\" -o -name \"system-services\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"Google Password Sync\" -o -name \"ldap\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_DIR_VAR=`eval_bckgrd "find ${ROOT_FOLDER}var -type d -name \"dirsrv\" -o -name \"kubernetes\" -o -name \"*jenkins\" -o -name \"kube-proxy\" -o -name \"gh\" -o -name \"origin\" -o -name \"bind\" -o -name \"environments\" -o -name \"concourse-keys\" -o -name \"postfix\" -o -name \".cloudflared\" -o -name \"filezilla\" -o -name \"sentry\" -o -name \"kubernetes.io\" -o -name \"nginx\" -o -name \"varnish\" -o -name \"couchdb\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"etcd\" -o -name \".irssi\" -o -name \".docker\" -o -name \"logstash\" -o -name \"gcloud\" -o -name \".svn\" -o -name \"kubelet\" -o -name \"zabbix\" -o -name \"sites-enabled\" -o -name \"rke2\" -o -name \"neo4j\" -o -name \"concourse-auth\" -o -name \"k0s\" -o -name \".bluemix\" -o -name \"roundcube\" -o -name \".codex\" -o -name \".claude\" -o -name \"net.d\" -o -name \".password-store\" -o -name \"Google Password Sync\" -o -name \"Google Cloud Directory Sync\" -o -name \"cacti\" -o -name \".gemini\" -o -name \"seeddms*\" -o -name \"ipa\" -o -name \"mysql\" -o -name \"k3s\" -o -name \"legacy_credentials\" -o -name \"apt.conf.d\" -o -name \"microk8s\" -o -name \".kube*\" -o -name \"ErrorRecords\" -o -name \".vnc\" -o -name \"doctl\" -o -name \"containerd\" -o -name \"ldap\" -o -name \"crio\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_SBIN=`eval_bckgrd "find ${ROOT_FOLDER}sbin -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_SNAP=`eval_bckgrd "find ${ROOT_FOLDER}snap -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_SRV=`eval_bckgrd "find ${ROOT_FOLDER}srv -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_TMP=`eval_bckgrd "find ${ROOT_FOLDER}tmp -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_USR=`eval_bckgrd "find ${ROOT_FOLDER}usr -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \"services\" -o -name \".password-store\" -o -name \"neo4j\" -o -name \"seeddms*\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"filezilla\" -o -name \"sites-enabled\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"gh\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"session.d\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \"system-services\" -o -name \".kube*\" -o -name \"legacy_credentials\" -o -name \"bind\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_DIR_VAR=`eval_bckgrd "find ${ROOT_FOLDER}var -type d -name \".vnc\" -o -name \".docker\" -o -name \".codex\" -o -name \".bluemix\" -o -name \"apt.conf.d\" -o -name \"concourse-keys\" -o -name \"sentry\" -o -name \"environments\" -o -name \"gcloud\" -o -name \"concourse-auth\" -o -name \"zabbix\" -o -name \".svn\" -o -name \".password-store\" -o -name \"etcd\" -o -name \"net.d\" -o -name \"neo4j\" -o -name \"rke2\" -o -name \"seeddms*\" -o -name \"k3s\" -o -name \"ldap\" -o -name \"dirsrv\" -o -name \".cloudflared\" -o -name \"cacti\" -o -name \".cursor\" -o -name \"kubernetes\" -o -name \"microk8s\" -o -name \"keyrings\" -o -name \"logstash\" -o -name \".claude\" -o -name \"ipa\" -o -name \".irssi\" -o -name \"origin\" -o -name \"kubernetes.io\" -o -name \"sites-enabled\" -o -name \"filezilla\" -o -name \"nginx\" -o -name \".gemini\" -o -name \"crio\" -o -name \"*jenkins\" -o -name \"roundcube\" -o -name \"varnish\" -o -name \"mysql\" -o -name \"kubelet\" -o -name \"gh\" -o -name \"containerd\" -o -name \"Google Password Sync\" -o -name \"couchdb\" -o -name \"ErrorRecords\" -o -name \"doctl\" -o -name \"Google Cloud Directory Sync\" -o -name \".kube*\" -o -name \"kube-proxy\" -o -name \"k0s\" -o -name \"legacy_credentials\" -o -name \"bind\" -o -name \"postfix\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
   FIND_DIR_CONCOURSE_AUTH=`eval_bckgrd "find ${ROOT_FOLDER}concourse-auth -type d -name \"concourse-auth\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
   FIND_DIR_CONCOURSE_KEYS=`eval_bckgrd "find ${ROOT_FOLDER}concourse-keys -type d -name \"concourse-keys\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_APPLICATIONS=`eval_bckgrd "find ${ROOT_FOLDER}applications -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_BIN=`eval_bckgrd "find ${ROOT_FOLDER}bin -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_CACHE=`eval_bckgrd "find ${ROOT_FOLDER}.cache -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_CDROM=`eval_bckgrd "find ${ROOT_FOLDER}cdrom -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_ETC=`eval_bckgrd "find ${ROOT_FOLDER}etc -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"exports\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*knockd*\" -o -name \"*.kdbx\" -o -name \"pg_hba.conf\" -o -name \"drives.xml\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_HOMESEARCH=`eval_bckgrd "find $HOMESEARCH -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"ssh*config\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_LIB=`eval_bckgrd "find ${ROOT_FOLDER}lib -name \"log4j-core*.jar\" -o -name \"*.timer\" -o -name \"*.socket\" -o -name \"rocketchat.service\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_LIB32=`eval_bckgrd "find ${ROOT_FOLDER}lib32 -name \"log4j-core*.jar\" -o -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_LIB64=`eval_bckgrd "find ${ROOT_FOLDER}lib64 -name \"log4j-core*.jar\" -o -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_MEDIA=`eval_bckgrd "find ${ROOT_FOLDER}media -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_MNT=`eval_bckgrd "find ${ROOT_FOLDER}mnt -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"sess_*\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_OPT=`eval_bckgrd "find ${ROOT_FOLDER}opt -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_PRIVATE=`eval_bckgrd "find ${ROOT_FOLDER}private -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"sess_*\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_RUN=`eval_bckgrd "find ${ROOT_FOLDER}run -name \"ssh-agent.sock\" -o -name \"agent.*\" -o -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_SBIN=`eval_bckgrd "find ${ROOT_FOLDER}sbin -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_SNAP=`eval_bckgrd "find ${ROOT_FOLDER}snap -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_SRV=`eval_bckgrd "find ${ROOT_FOLDER}srv -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_APPLICATIONS=`eval_bckgrd "find ${ROOT_FOLDER}applications -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_BIN=`eval_bckgrd "find ${ROOT_FOLDER}bin -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_CACHE=`eval_bckgrd "find ${ROOT_FOLDER}.cache -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_CDROM=`eval_bckgrd "find ${ROOT_FOLDER}cdrom -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_ETC=`eval_bckgrd "find ${ROOT_FOLDER}etc -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"*knockd*\" -o -name \"*.viminfo\" -o -name \"snmpd.conf\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"exports\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_HOMESEARCH=`eval_bckgrd "find $HOMESEARCH -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"ssh*config\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_LIB=`eval_bckgrd "find ${ROOT_FOLDER}lib -name \"rocketchat.service\" -o -name \"*.socket\" -o -name \"log4j-core*.jar\" -o -name \"*.timer\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_LIB32=`eval_bckgrd "find ${ROOT_FOLDER}lib32 -name \"*.timer\" -o -name \"*.socket\" -o -name \"log4j-core*.jar\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_LIB64=`eval_bckgrd "find ${ROOT_FOLDER}lib64 -name \"*.timer\" -o -name \"*.socket\" -o -name \"log4j-core*.jar\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_MEDIA=`eval_bckgrd "find ${ROOT_FOLDER}media -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_MNT=`eval_bckgrd "find ${ROOT_FOLDER}mnt -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \"sess_*\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \".plan\" -o -name \"mosquitto.conf\" -o -name \"web*.config\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_OPT=`eval_bckgrd "find ${ROOT_FOLDER}opt -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_PRIVATE=`eval_bckgrd "find ${ROOT_FOLDER}private -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \"sess_*\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \".plan\" -o -name \"mosquitto.conf\" -o -name \"web*.config\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_RUN=`eval_bckgrd "find ${ROOT_FOLDER}run -name \"*.socket\" -o -name \"ssh-agent.sock\" -o -name \"*.timer\" -o -name \"*.service\" -o -name \"agent.*\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_SBIN=`eval_bckgrd "find ${ROOT_FOLDER}sbin -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_SNAP=`eval_bckgrd "find ${ROOT_FOLDER}snap -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_SRV=`eval_bckgrd "find ${ROOT_FOLDER}srv -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
   FIND_SYS=`eval_bckgrd "find ${ROOT_FOLDER}sys -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
   FIND_SYSTEM=`eval_bckgrd "find ${ROOT_FOLDER}system -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_SYSTEMD=`eval_bckgrd "find ${ROOT_FOLDER}systemd -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" -o -name \"rocketchat.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_TMP=`eval_bckgrd "find ${ROOT_FOLDER}tmp -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"sess_*\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"agent.*\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"ssh-agent.sock\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_USR=`eval_bckgrd "find ${ROOT_FOLDER}usr -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"ssh*config\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
-  FIND_VAR=`eval_bckgrd "find ${ROOT_FOLDER}var -name \"*vnc*.c*nf*\" -o -name \"access_tokens.db\" -o -name \"FreePBX.conf\" -o -name \"*vnc*.txt\" -o -name \"*.ovpn\" -o -name \".git-credentials\" -o -name \".gitconfig\" -o -name \"krb5.conf\" -o -name \"my.cnf\" -o -name \"pubring.kbx\" -o -name \"AzureRMContext.json\" -o -name \"gitlab.rm\" -o -name \"secring.gpg\" -o -name \"bash.exe\" -o -name \"debian.cnf\" -o -name \"mosquitto.conf\" -o -name \"amportal.conf\" -o -name \"*.keyring\" -o -name \"containerd.sock\" -o -name \"ddclient.conf\" -o -name \"*.tf\" -o -name \"docker.socket\" -o -name \"ws_ftp.ini\" -o -name \"sysprep.inf\" -o -name \"msal_http_cache.bin\" -o -name \"*.ftpconfig\" -o -name \"storage.php\" -o -name \"*kubeconfig*\" -o -name \"config.xml\" -o -name \"*.service\" -o -name \"environment\" -o -name \"msal_token_cache.json\" -o -name \"rsyncd.conf\" -o -name \"hosts.equiv\" -o -name \"db.php\" -o -name \".ldaprc\" -o -name \"iis6.log\" -o -name \"*.gnupg\" -o -name \"psk.txt\" -o -name \".credentials.json\" -o -name \"elasticsearch.y*ml\" -o -name \".git\" -o -name \"*.pub\" -o -name \"*.der\" -o -name \"KeePass.enforced*\" -o -name \"glusterfs.ca\" -o -name \"*.jks\" -o -name \"scheduledtasks.xml\" -o -name \"msal_token_cache.bin\" -o -name \".mcp.json\" -o -name \".google_authenticator\" -o -name \"sites.ini\" -o -name \"RDCMan.settings\" -o -name \"wcx_ftp.ini\" -o -name \"vault-ssh-helper.hcl\" -o -name \"ftp.ini\" -o -name \"https.conf\" -o -name \"log4j-core*.jar\" -o -name \"*vnc*.xml\" -o -name \"*config*.php\" -o -name \"*_history*\" -o -name \"cesi.conf\" -o -name \"rpcd\" -o -name \"secrets.yml\" -o -name \"kadm5.acl\" -o -name \"gvm-tools.conf\" -o -name \"clouds.config\" -o -name \"private-keys-v1.d/*.key\" -o -name \"httpd.conf\" -o -name \"datasources.xml\" -o -name \"state.vscdb\" -o -name \"unattend.inf\" -o -name \"winscp.ini\" -o -name \"groups.xml\" -o -name \"*.p12\" -o -name \"sess_*\" -o -name \"KeePass.ini\" -o -name \"setupinfo.bak\" -o -name \"frakti.sock\" -o -name \"*.cer\" -o -name \".plan\" -o -name \"*.gpg\" -o -name \"crio.sock\" -o -name \"000-default.conf\" -o -name \"appcmd.exe\" -o -name \"server.xml\" -o -name \"master.key\" -o -name \"crontab-ui.service\" -o -name \"SAM\" -o -name \"security.sav\" -o -name \"sitemanager.xml\" -o -name \".rhosts\" -o -name \"gpg-agent.conf\" -o -name \"kubelet.conf\" -o -name \"FreeSSHDservice.ini\" -o -name \"software.sav\" -o -name \"hudson.util.Secret\" -o -name \"credentials.tfrc.json\" -o -name \"unattend.xml\" -o -name \"web*.config\" -o -name \"*.rdg\" -o -name \".env*\" -o -name \".wgetrc\" -o -name \"bitcoin.conf\" -o -name \"authorized_hosts\" -o -name \"*.pem\" -o -name \"*.db\" -o -name \"creds*\" -o -name \"keys.log\" -o -name \"service_principal_entries.json\" -o -name \"id_rsa*\" -o -name \"Ntds.dit\" -o -name \"firebase-tools.json\" -o -name \"*.pcapng\" -o -name \"snyk.json\" -o -name \"printers.xml\" -o -name \"*.maintenance*\" -o -name \"*.key\" -o -name \"krb5cc_*\" -o -name \"*.keystore\" -o -name \"AppEvent.Evt\" -o -name \"SecEvent.Evt\" -o -name \"*.crt\" -o -name \"passwd.ibd\" -o -name \"*.asc\" -o -name \"zabbix_server.conf\" -o -name \"pwd.ibd\" -o -name \".github\" -o -name \"autologin.conf\" -o -name \"*.sqlite3\" -o -name \"nginx.conf\" -o -name \"id_dsa*\" -o -name \"postgresql.conf\" -o -name \".k5login\" -o -name \"*.psk\" -o -name \"glusterfs.key\" -o -name \"recentservers.xml\" -o -name \"authorized_keys\" -o -name \"*.socket\" -o -name \"ConsoleHost_history.txt\" -o -name \"TokenCache.dat\" -o -name \"sssd.conf\" -o -name \"*.pgp\" -o -name \"*.vmdk\" -o -name \".pypirc\" -o -name \"*.csr\" -o -name \"wp-config.php\" -o -name \"hostapd.conf\" -o -name \"known_hosts\" -o -name \".roadtools_auth\" -o -name \"admin.conf\" -o -name \"legacy_credentials.db\" -o -name \"fat.config\" -o -name \"Dockerfile\" -o -name \"secret.asc\" -o -name \"mariadb.cnf\" -o -name \"pgsql.conf\" -o -name \"ntuser.dat\" -o -name \"secrets.ldb\" -o -name \"ipsec.conf\" -o -name \"*.viminfo\" -o -name \"config.php\" -o -name \".lesshst\" -o -name \"php.ini\" -o -name \".msmtprc\" -o -name \".mylogin.cnf\" -o -name \"redis.conf\" -o -name \"*.swp\" -o -name \"*.timer\" -o -name \"jetty-realm.properties\" -o -name \"docker.sock\" -o -name \"system.sav\" -o -name \"pgadmin*.db\" -o -name \"apt.conf\" -o -name \"state.vscdb.backup\" -o -name \"pgadmin4.db\" -o -name \"racoon.conf\" -o -name \"snyk.config.json\" -o -name \"sip.conf\" -o -name \"settings.php\" -o -name \".erlang.cookie\" -o -name \"smb.conf\" -o -name \"NetSetup.log\" -o -name \"glusterfs.pem\" -o -name \"default.sav\" -o -name \"sslkeylog.log\" -o -name \"api_key\" -o -name \"kcpassword\" -o -name \"https-xampp.conf\" -o -name \"aliases\" -o -name \"rocketchat.service\" -o -name \"fastcgi_params\" -o -name \"mysqld.cnf\" -o -name \"backups\" -o -name \"rsyncd.secrets\" -o -name \"mongod*.conf\" -o -name \"supervisord.conf\" -o -name \"autounattend.xml\" -o -name \"*.sqlite\" -o -name \"*.vhd\" -o -name \"azureProfile.json\" -o -name \"my.ini\" -o -name \"*.keytab\" -o -name \"*password*\" -o -name \"access_tokens.json\" -o -name \"cloud.cfg\" -o -name \"passwd\" -o -name \"ipsec.secrets\" -o -name \"gitlab.yml\" -o -name \"backup\" -o -name \"plum.sqlite\" -o -name \"*credential*\" -o -name \"*vnc*.ini\" -o -name \"*.kdbx\" -o -name \"drives.xml\" -o -name \"pg_hba.conf\" -o -name \"autologin\" -o -name \"credentials.xml\" -o -name \"docker-compose.yml\" -o -name \"sentry.conf.py\" -o -name \".boto\" -o -name \".secrets.mkey\" -o -name \".flyrc\" -o -name \".bashrc\" -o -name \".recently-used.xbel\" -o -name \"trustdb.gpg\" -o -name \"setupinfo\" -o -name \"bootstrap-kubelet.conf\" -o -name \"unattended.xml\" -o -name \"protecteduserkey.bin\" -o -name \"unattend.txt\" -o -name \"*.tfstate\" -o -name \".vault-token\" -o -name \"scclient.exe\" -o -name \".sudo_as_admin_successful\" -o -name \".pgpass\" -o -name \"storage.json\" -o -name \"influxdb.conf\" -o -name \"sysprep.xml\" -o -name \"crontab.db\" -o -name \"*.pcap\" -o -name \"kibana.y*ml\" -o -name \"webserver_config.py\" -o -name \"snmpd.conf\" -o -name \"filezilla.xml\" -o -name \"atlantis.db\" -o -name \"ffftp.ini\" -o -name \"pagefile.sys\" -o -name \"password*.ibd\" -o -name \"anaconda-ks.cfg\" -o -name \"KeePass.config*\" -o -name \"software\" -o -name \"accessTokens.json\" -o -name \"database.php\" -o -name \"credentials.db\" -o -name \".htpasswd\" -o -name \"SYSTEM\" -o -name \"zabbix_agentd.conf\" -o -name \"passbolt.php\" -o -name \"wsl.exe\" -o -name \"index.dat\" -o -name \"airflow.cfg\" -o -name \"Elastix.conf\" -o -name \".claude.json\" -o -name \"ftp.config\" -o -name \"tomcat-users.xml\" -o -name \"error.log\" -o -name \"*.pfx\" -o -name \"dockershim.sock\" -o -name \"vsftpd.conf\" -o -name \"*.vhdx\" -o -name \"access.log\" -o -name \"grafana.ini\" -o -name \"rktlet.sock\" -o -name \".profile\" -o -name \".Xauthority\" -o -name \"service_principal_entries.bin\" -o -name \"adc.json\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_SYSTEMD=`eval_bckgrd "find ${ROOT_FOLDER}systemd -name \"*.timer\" -o -name \"*.socket\" -o -name \"rocketchat.service\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_TMP=`eval_bckgrd "find ${ROOT_FOLDER}tmp -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \"sess_*\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \".plan\" -o -name \"mosquitto.conf\" -o -name \"web*.config\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"ssh-agent.sock\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"agent.*\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_USR=`eval_bckgrd "find ${ROOT_FOLDER}usr -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \".plan\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \"web*.config\" -o -name \"mosquitto.conf\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"ssh*config\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
+  FIND_VAR=`eval_bckgrd "find ${ROOT_FOLDER}var -name \"keys.log\" -o -name \"NetSetup.log\" -o -name \"credentials.tfrc.json\" -o -name \"firebase-tools.json\" -o -name \".pypirc\" -o -name \"passwd.ibd\" -o -name \"sess_*\" -o -name \".k5login\" -o -name \"credentials.xml\" -o -name \".plan\" -o -name \"mosquitto.conf\" -o -name \"web*.config\" -o -name \"*.pub\" -o -name \"https-xampp.conf\" -o -name \"pagefile.sys\" -o -name \"storage.php\" -o -name \"authorized_hosts\" -o -name \"index.dat\" -o -name \"iis6.log\" -o -name \"*.keytab\" -o -name \"database.php\" -o -name \"*.ovpn\" -o -name \".bashrc\" -o -name \"pwd.ibd\" -o -name \"system.sav\" -o -name \"*.rdg\" -o -name \"sip.conf\" -o -name \"webserver_config.py\" -o -name \"containerd.sock\" -o -name \"sysprep.inf\" -o -name \"protecteduserkey.bin\" -o -name \"*.vmdk\" -o -name \"access_tokens.json\" -o -name \"*.tfstate\" -o -name \"gitlab.yml\" -o -name \"printers.xml\" -o -name \"000-default.conf\" -o -name \".google_authenticator\" -o -name \".roadtools_auth\" -o -name \"access_tokens.db\" -o -name \"ntuser.dat\" -o -name \"*.db\" -o -name \".rhosts\" -o -name \"*.ftpconfig\" -o -name \"*.pem\" -o -name \"docker.sock\" -o -name \"msal_token_cache.json\" -o -name \".pgpass\" -o -name \"hosts.equiv\" -o -name \"Elastix.conf\" -o -name \"psk.txt\" -o -name \"gpg-agent.conf\" -o -name \"rktlet.sock\" -o -name \"settings.php\" -o -name \"*.crt\" -o -name \"*.sqlite3\" -o -name \"software\" -o -name \"kcpassword\" -o -name \".erlang.cookie\" -o -name \"pubring.kbx\" -o -name \"*vnc*.ini\" -o -name \".mcp.json\" -o -name \"wcx_ftp.ini\" -o -name \"FreeSSHDservice.ini\" -o -name \"state.vscdb\" -o -name \"kibana.y*ml\" -o -name \"pgadmin*.db\" -o -name \"php.ini\" -o -name \".lesshst\" -o -name \"authorized_keys\" -o -name \"snyk.json\" -o -name \"hostapd.conf\" -o -name \"glusterfs.ca\" -o -name \".mylogin.cnf\" -o -name \"grafana.ini\" -o -name \"mysqld.cnf\" -o -name \"password*.ibd\" -o -name \"id_dsa*\" -o -name \"aliases\" -o -name \"environment\" -o -name \"RDCMan.settings\" -o -name \".wgetrc\" -o -name \".gitconfig\" -o -name \"https.conf\" -o -name \"docker-compose.yml\" -o -name \"fastcgi_params\" -o -name \"*.csr\" -o -name \".claude.json\" -o -name \"Dockerfile\" -o -name \"*_history*\" -o -name \".sudo_as_admin_successful\" -o -name \"legacy_credentials.db\" -o -name \"*.gpg\" -o -name \"autologin\" -o -name \"Ntds.dit\" -o -name \"sites.ini\" -o -name \".ldaprc\" -o -name \"appcmd.exe\" -o -name \"racoon.conf\" -o -name \"msal_token_cache.bin\" -o -name \"nginx.conf\" -o -name \"AppEvent.Evt\" -o -name \"private-keys-v1.d/*.key\" -o -name \"sslkeylog.log\" -o -name \"*.key\" -o -name \"accessTokens.json\" -o -name \"drives.xml\" -o -name \".Xauthority\" -o -name \"state.vscdb.backup\" -o -name \"*.der\" -o -name \"plum.sqlite\" -o -name \"config.php\" -o -name \"*config*.php\" -o -name \"rsyncd.secrets\" -o -name \"*kubeconfig*\" -o -name \"passwd\" -o -name \"*vnc*.c*nf*\" -o -name \"pg_hba.conf\" -o -name \".boto\" -o -name \"fat.config\" -o -name \"*.kdbx\" -o -name \"unattend.txt\" -o -name \"unattend.xml\" -o -name \"ipsec.secrets\" -o -name \"default.sav\" -o -name \"ws_ftp.ini\" -o -name \"krb5.conf\" -o -name \"airflow.cfg\" -o -name \".vault-token\" -o -name \"snyk.config.json\" -o -name \"SecEvent.Evt\" -o -name \"scheduledtasks.xml\" -o -name \"ftp.ini\" -o -name \"FreePBX.conf\" -o -name \"service_principal_entries.json\" -o -name \"*.swp\" -o -name \".github\" -o -name \"KeePass.ini\" -o -name \"redis.conf\" -o -name \"jetty-realm.properties\" -o -name \".msmtprc\" -o -name \"sitemanager.xml\" -o -name \"access.log\" -o -name \"config.xml\" -o -name \"pgsql.conf\" -o -name \"*.asc\" -o -name \"*vnc*.xml\" -o -name \"glusterfs.key\" -o -name \"clouds.config\" -o -name \".recently-used.xbel\" -o -name \"SYSTEM\" -o -name \"credentials.db\" -o -name \"unattended.xml\" -o -name \"backup\" -o -name \"secring.gpg\" -o -name \"ConsoleHost_history.txt\" -o -name \"*.tf\" -o -name \"*.vhdx\" -o -name \"sssd.conf\" -o -name \".env*\" -o -name \"setupinfo\" -o -name \"error.log\" -o -name \"my.cnf\" -o -name \"*.sqlite\" -o -name \"rpcd\" -o -name \".secrets.mkey\" -o -name \"*.maintenance*\" -o -name \"cesi.conf\" -o -name \"secrets.yml\" -o -name \".flyrc\" -o -name \"kubelet.conf\" -o -name \"adc.json\" -o -name \"*.vhd\" -o -name \"security.sav\" -o -name \"atlantis.db\" -o -name \"bash.exe\" -o -name \"mongod*.conf\" -o -name \"msal_http_cache.bin\" -o -name \"supervisord.conf\" -o -name \".profile\" -o -name \"httpd.conf\" -o -name \"pgadmin4.db\" -o -name \"*.p12\" -o -name \"*.socket\" -o -name \"azureProfile.json\" -o -name \"wp-config.php\" -o -name \"sysprep.xml\" -o -name \"*.timer\" -o -name \"rsyncd.conf\" -o -name \"secret.asc\" -o -name \"TokenCache.dat\" -o -name \"master.key\" -o -name \"backups\" -o -name \"vault-ssh-helper.hcl\" -o -name \"admin.conf\" -o -name \"storage.json\" -o -name \"snmpd.conf\" -o -name \"*.viminfo\" -o -name \"SAM\" -o -name \"gitlab.rm\" -o -name \"passbolt.php\" -o -name \"ffftp.ini\" -o -name \"docker.socket\" -o -name \"amportal.conf\" -o -name \"groups.xml\" -o -name \"krb5cc_*\" -o -name \"apt.conf\" -o -name \"*.pcapng\" -o -name \"kadm5.acl\" -o -name \"server.xml\" -o -name \"gvm-tools.conf\" -o -name \"*password*\" -o -name \"*.gnupg\" -o -name \"secrets.ldb\" -o -name \".git\" -o -name \"AzureRMContext.json\" -o -name \"trustdb.gpg\" -o -name \"filezilla.xml\" -o -name \"my.ini\" -o -name \"*credential*\" -o -name \"tomcat-users.xml\" -o -name \"known_hosts\" -o -name \"*.pfx\" -o -name \"frakti.sock\" -o -name \"bootstrap-kubelet.conf\" -o -name \"mariadb.cnf\" -o -name \"api_key\" -o -name \"elasticsearch.y*ml\" -o -name \"ddclient.conf\" -o -name \"software.sav\" -o -name \"zabbix_server.conf\" -o -name \"db.php\" -o -name \"crontab-ui.service\" -o -name \"ftp.config\" -o -name \"*.pcap\" -o -name \".git-credentials\" -o -name \"*.jks\" -o -name \"influxdb.conf\" -o -name \"vsftpd.conf\" -o -name \".credentials.json\" -o -name \"debian.cnf\" -o -name \"postgresql.conf\" -o -name \"anaconda-ks.cfg\" -o -name \"service_principal_entries.bin\" -o -name \"*.keyring\" -o -name \"bitcoin.conf\" -o -name \"crio.sock\" -o -name \"*.cer\" -o -name \"*.keystore\" -o -name \"*.service\" -o -name \"autologin.conf\" -o -name \"rocketchat.service\" -o -name \"id_rsa*\" -o -name \"KeePass.enforced*\" -o -name \"KeePass.config*\" -o -name \"datasources.xml\" -o -name \"*.pgp\" -o -name \"smb.conf\" -o -name \"log4j-core*.jar\" -o -name \"sentry.conf.py\" -o -name \".htpasswd\" -o -name \"wsl.exe\" -o -name \"setupinfo.bak\" -o -name \"crontab.db\" -o -name \"cloud.cfg\" -o -name \"ipsec.conf\" -o -name \"recentservers.xml\" -o -name \"zabbix_agentd.conf\" -o -name \"scclient.exe\" -o -name \"winscp.ini\" -o -name \"*.psk\" -o -name \"unattend.inf\" -o -name \"autounattend.xml\" -o -name \"hudson.util.Secret\" -o -name \"creds*\" -o -name \"glusterfs.pem\" -o -name \"dockershim.sock\" -o -name \"*vnc*.txt\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
   FIND_CONCOURSE_AUTH=`eval_bckgrd "find ${ROOT_FOLDER}concourse-auth -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
   FIND_CONCOURSE_KEYS=`eval_bckgrd "find ${ROOT_FOLDER}concourse-keys -name \"*.timer\" -o -name \"*.socket\" -o -name \"*.service\" 2>/dev/null | sort; printf \\\$YELLOW'. '\\\$NC 1>&2;"`
 
@@ -794,133 +794,133 @@ elif echo $CHECKS | grep -q procs_crons_timers_srvcs_sockets || echo $CHECKS | g
 fi
 if [ "$SEARCH_IN_FOLDER" ] || echo $CHECKS | grep -q procs_crons_timers_srvcs_sockets || echo $CHECKS | grep -q software_information || echo $CHECKS | grep -q interesting_files; then
   #GENERATE THE STORAGES OF THE FOUND FILES
-  PSTORAGE_SYSTEMD=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}concourse-keys|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}system|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}media|^${ROOT_FOLDER}run|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}sys|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^$GREPHOMESEARCH|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}.cache" | grep -E ".*\.service$" | sort | uniq | head -n 70)
-  PSTORAGE_TIMER=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}concourse-keys|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}system|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}media|^${ROOT_FOLDER}run|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}sys|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^$GREPHOMESEARCH|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}.cache" | grep -E ".*\.timer$" | sort | uniq | head -n 70)
-  PSTORAGE_SOCKET=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}concourse-keys|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}system|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}media|^${ROOT_FOLDER}run|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}sys|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^$GREPHOMESEARCH|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}.cache" | grep -E ".*\.socket$" | sort | uniq | head -n 70)
-  PSTORAGE_DBUS=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}usr|^${ROOT_FOLDER}etc" | grep -E "system\.d$|system-local\.d$|session\.d$|system-services$|services$" | sort | uniq | head -n 70)
-  PSTORAGE_MYSQL=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E 'mysql/mysql' | grep -E '^/etc/.*mysql|/usr/var/lib/.*mysql|/var/lib/.*mysql' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "mysql$|passwd\.ibd$|password.*\.ibd$|pwd\.ibd$|mysqld\.cnf$|\.mylogin\.cnf$" | sort | uniq | head -n 70)
-  PSTORAGE_MARIADB=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "mariadb\.cnf$|debian\.cnf$" | sort | uniq | head -n 70)
-  PSTORAGE_POSTGRESQL=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "pgadmin.*\.db$|pg_hba\.conf$|postgresql\.conf$|pgsql\.conf$|\.pgpass$|pgadmin4\.db$" | sort | uniq | head -n 70)
-  PSTORAGE_APACHE_NGINX=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "sites-enabled$|000-default\.conf$|php\.ini$|nginx\.conf$|nginx$" | sort | uniq | head -n 70)
-  PSTORAGE_VARNISH=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "varnish$" | sort | uniq | head -n 70)
-  PSTORAGE_PHP_SESSIONS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '/tmp/.*sess_.*|/var/tmp/.*sess_.*' | grep -E "^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}private|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "sess_.*$" | sort | uniq | head -n 70)
-  PSTORAGE_PHP_FILES=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*config.*\.php$|database\.php$|db\.php$|storage\.php$|settings\.php$" | sort | uniq | head -n 70)
-  PSTORAGE_APACHE_AIRFLOW=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "airflow\.cfg$|webserver_config\.py$" | sort | uniq | head -n 70)
-  PSTORAGE_X11=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.Xauthority$" | sort | uniq | head -n 70)
-  PSTORAGE_WORDPRESS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "wp-config\.php$" | sort | uniq | head -n 70)
-  PSTORAGE_DRUPAL=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '/default/settings.php' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "settings\.php$" | sort | uniq | head -n 70)
-  PSTORAGE_MOODLE=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E 'moodle/config.php' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "config\.php$" | sort | uniq | head -n 70)
-  PSTORAGE_TOMCAT=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "tomcat-users\.xml$" | sort | uniq | head -n 70)
-  PSTORAGE_MONGO=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "mongod.*\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_ROCKETCHAT=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "rocketchat\.service$" | sort | uniq | head -n 70)
-  PSTORAGE_SUPERVISORD=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "supervisord\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_CESI=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "cesi\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_RSYNC=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "rsyncd\.conf$|rsyncd\.secrets$" | sort | uniq | head -n 70)
-  PSTORAGE_RPCD=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/init.d/|/sbin/|/usr/share/' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "rpcd$" | sort | uniq | head -n 70)
-  PSTORAGE_BITCOIN=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "bitcoin\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_HOSTAPD=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "hostapd\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_WIFI_CONNECTIONS=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}etc" | grep -E "system-connections$|wpa_supplicant$" | sort | uniq | head -n 70)
-  PSTORAGE_PAM_AUTH=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}etc" | grep -E "pam\.d$" | sort | uniq | head -n 70)
-  PSTORAGE_NFS_EXPORTS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}etc" | grep -E "exports$" | sort | uniq | head -n 70)
-  PSTORAGE_GLUSTERFS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "glusterfs\.pem$|glusterfs\.ca$|glusterfs\.key$" | sort | uniq | head -n 70)
-  PSTORAGE_ANACONDA_KS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "anaconda-ks\.cfg$" | sort | uniq | head -n 70)
-  PSTORAGE_TERRAFORM=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.tfstate$|.*\.tf$|credentials\.tfrc\.json$" | sort | uniq | head -n 70)
-  PSTORAGE_RACOON=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "racoon\.conf$|psk\.txt$" | sort | uniq | head -n 70)
-  PSTORAGE_KUBERNETES=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}run|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*kubeconfig.*$|admin\.conf$|bootstrap-kubelet\.conf$|kubelet\.conf$|\.kube.*$|kubernetes$|kubelet$|kube-proxy$|kubernetes\.io$|net\.d$|containerd$|crio$|etcd$|origin$|k0s$|k3s$|rke2$|microk8s$" | sort | uniq | head -n 70)
-  PSTORAGE_VNC=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/mime/' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.vnc$|.*vnc.*\.c.*nf.*$|.*vnc.*\.ini$|.*vnc.*\.txt$|.*vnc.*\.xml$" | sort | uniq | head -n 70)
-  PSTORAGE_LDAP=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "ldap$" | sort | uniq | head -n 70)
-  PSTORAGE_LOG4SHELL=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}media|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^$GREPHOMESEARCH|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}var" | grep -E "log4j-core.*\.jar$" | sort | uniq | head -n 70)
-  PSTORAGE_OPENVPN=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.ovpn$" | sort | uniq | head -n 70)
-  PSTORAGE_SSH=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "id_dsa.*$|id_rsa.*$|known_hosts$|authorized_hosts$|authorized_keys$|.*\.pub$" | sort | uniq | head -n 70)
-  PSTORAGE_CERTSB4=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/usr/share/|/usr/local/lib/|/usr/lib.*' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.pem$|.*\.cer$|.*\.crt$" | sort | uniq | head -n 70)
-  PSTORAGE_CERTSBIN=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/usr/share/|/usr/local/lib/|/usr/lib/.*|^/usr/share/|/usr/local/lib/|/usr/lib/.*' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.csr$|.*\.der$" | sort | uniq | head -n 70)
-  PSTORAGE_CERTSCLIENT=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/usr/share/|/usr/local/lib/|/usr/lib/.*' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.pfx$|.*\.p12$" | sort | uniq | head -n 70)
-  PSTORAGE_SSH_AGENTS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '.dll' | grep -E "^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}run" | grep -E "agent\..*$|ssh-agent\.sock$" | sort | uniq | head -n 70)
-  PSTORAGE_SSH_CONFIG=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}usr|^$GREPHOMESEARCH" | grep -E "ssh.*config$" | sort | uniq | head -n 70)
-  PSTORAGE_SNYK=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "snyk\.json$|snyk\.config\.json$" | sort | uniq | head -n 70)
-  PSTORAGE_CLOUD_CREDENTIALS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "credentials\.db$|legacy_credentials\.db$|adc\.json$|\.boto$|\.credentials\.json$|firebase-tools\.json$|access_tokens\.db$|access_tokens\.json$|accessTokens\.json$|gcloud$|legacy_credentials$|azureProfile\.json$|TokenCache\.dat$|AzureRMContext\.json$|clouds\.config$|service_principal_entries\.json$|msal_token_cache\.json$|msal_http_cache\.bin$|service_principal_entries\.bin$|msal_token_cache\.bin$|ErrorRecords$|TokenCache\.dat$|\.bluemix$|doctl$|Google Cloud Directory Sync$|Google Password Sync$" | sort | uniq | head -n 70)
-  PSTORAGE_AI_CODING_ASSISTANTS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '.*/(Cursor|Code|Code - Insiders)/User/(globalStorage|workspaceStorage)(/.*)?$|.*/Library/Application Support/(Cursor|Code|Code - Insiders)/User/(globalStorage|workspaceStorage)(/.*)?$|.*/\.config/gh$|.*/AppData/.*gh$|.*/Library/Application Support/gh$' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.codex$|\.claude$|\.claude\.json$|\.gemini$|\.cursor$|\.mcp\.json$|gh$|state\.vscdb$|state\.vscdb\.backup$|storage\.json$" | sort | uniq | head -n 70)
-  PSTORAGE_ROAD_RECON=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.roadtools_auth$" | sort | uniq | head -n 70)
-  PSTORAGE_FREEIPA=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "ipa$|dirsrv$" | sort | uniq | head -n 70)
-  PSTORAGE_KERBEROS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "krb5\.conf$|.*\.keytab$|\.k5login$|krb5cc_.*$|kadm5\.acl$|secrets\.ldb$|\.secrets\.mkey$|sssd\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_KIBANA=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "kibana\.y.*ml$" | sort | uniq | head -n 70)
-  PSTORAGE_GRAFANA=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "grafana\.ini$" | sort | uniq | head -n 70)
-  PSTORAGE_KNOCKD=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '/etc/init.d/' | grep -E "^${ROOT_FOLDER}etc" | grep -E ".*knockd.*$" | sort | uniq | head -n 70)
-  PSTORAGE_LOGSTASH=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "logstash$" | sort | uniq | head -n 70)
-  PSTORAGE_ELASTICSEARCH=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "elasticsearch\.y.*ml$" | sort | uniq | head -n 70)
-  PSTORAGE_VAULT_SSH_HELPER=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "vault-ssh-helper\.hcl$" | sort | uniq | head -n 70)
-  PSTORAGE_VAULT_SSH_TOKEN=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.vault-token$" | sort | uniq | head -n 70)
-  PSTORAGE_COUCHDB=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "couchdb$" | sort | uniq | head -n 70)
-  PSTORAGE_REDIS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "redis\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_MOSQUITTO=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "mosquitto\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_NEO4J=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "neo4j$" | sort | uniq | head -n 70)
-  PSTORAGE_CLOUD_INIT=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "cloud\.cfg$" | sort | uniq | head -n 70)
-  PSTORAGE_ERLANG=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.erlang\.cookie$" | sort | uniq | head -n 70)
-  PSTORAGE_SIP=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "sip\.conf$|amportal\.conf$|FreePBX\.conf$|Elastix\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_GMV_AUTH=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "gvm-tools\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_IPSEC=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "ipsec\.secrets$|ipsec\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_IRSSI=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.irssi$" | sort | uniq | head -n 70)
-  PSTORAGE_KEYRING=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "keyrings$|.*\.keyring$|.*\.keystore$|.*\.jks$" | sort | uniq | head -n 70)
-  PSTORAGE_VIRTUAL_DISKS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.vhd$|.*\.vhdx$|.*\.vmdk$" | sort | uniq | head -n 70)
-  PSTORAGE_FILEZILLA=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "filezilla$|filezilla\.xml$|recentservers\.xml$" | sort | uniq | head -n 70)
-  PSTORAGE_BACKUP_MANAGER=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "storage\.php$|database\.php$" | sort | uniq | head -n 70)
-  PSTORAGE_SPLUNK=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "passwd$" | sort | uniq | head -n 70)
-  PSTORAGE_GIT=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.git-credentials$" | sort | uniq | head -n 70)
-  PSTORAGE_ATLANTIS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "atlantis\.db$" | sort | uniq | head -n 70)
-  PSTORAGE_GITLAB=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/lib' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "secrets\.yml$|gitlab\.yml$|gitlab\.rm$" | sort | uniq | head -n 70)
-  PSTORAGE_PGP_GPG=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E 'README.gnupg|/usr/share/|/usr/lib/|/lib/|/man/' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.pgp$|.*\.gpg$|.*\.asc$|secring\.gpg$|pubring\.kbx$|trustdb\.gpg$|gpg-agent\.conf$|secret\.asc$|private-keys-v1\.d/.*\.key$|.*\.gnupg$" | sort | uniq | head -n 70)
-  PSTORAGE_CACHE_VI=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.swp$|.*\.viminfo$" | sort | uniq | head -n 70)
-  PSTORAGE_DOCKER=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "docker\.socket$|docker\.sock$|Dockerfile$|docker-compose\.yml$|dockershim\.sock$|containerd\.sock$|crio\.sock$|frakti\.sock$|rktlet\.sock$|\.docker$" | sort | uniq | head -n 70)
-  PSTORAGE_FIREFOX=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "\.mozilla$|Firefox$" | sort | uniq | head -n 70)
-  PSTORAGE_CHROME=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "google-chrome$|Chrome$" | sort | uniq | head -n 70)
-  PSTORAGE_OPERA=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "com\.operasoftware\.Opera$" | sort | uniq | head -n 70)
-  PSTORAGE_SAFARI=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "Safari$" | sort | uniq | head -n 70)
-  PSTORAGE_AUTOLOGIN=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "autologin$|autologin\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_FASTCGI=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "fastcgi_params$" | sort | uniq | head -n 70)
-  PSTORAGE_FAT_FREE=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "fat\.config$" | sort | uniq | head -n 70)
-  PSTORAGE_SHODAN=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "api_key$" | sort | uniq | head -n 70)
-  PSTORAGE_CONCOURSE=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}concourse-keys|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}var" | grep -E "\.flyrc$|concourse-auth$|concourse-keys$" | sort | uniq | head -n 70)
-  PSTORAGE_BOTO=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.boto$" | sort | uniq | head -n 70)
-  PSTORAGE_SNMP=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "snmpd\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_PYPIRC=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.pypirc$" | sort | uniq | head -n 70)
-  PSTORAGE_POSTFIX=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "aliases$|postfix$" | sort | uniq | head -n 70)
-  PSTORAGE_CLOUDFLARE=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.cloudflared$" | sort | uniq | head -n 70)
-  PSTORAGE_HISTORY=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*_history.*$" | sort | uniq | head -n 70)
-  PSTORAGE_HTTP_CONF=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "httpd\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_HTPASSWD=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.htpasswd$" | sort | uniq | head -n 70)
-  PSTORAGE_LDAPRC=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.ldaprc$" | sort | uniq | head -n 70)
-  PSTORAGE_ENV=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E 'example' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.env.*$" | sort | uniq | head -n 70)
-  PSTORAGE_PROXY_CONFIG=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '^/etc/environment$' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "environment$|apt\.conf$|apt\.conf\.d$" | sort | uniq | head -n 70)
-  PSTORAGE_SNIFFING_ARTIFACTS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.pcap$|.*\.pcapng$|keys\.log$|sslkeylog\.log$" | sort | uniq | head -n 70)
-  PSTORAGE_MSMTPRC=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.msmtprc$" | sort | uniq | head -n 70)
-  PSTORAGE_INFLUXDB=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "influxdb\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_ZABBIX=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "zabbix_server\.conf$|zabbix_agentd\.conf$|zabbix$" | sort | uniq | head -n 70)
-  PSTORAGE_GITHUB=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.github$|\.gitconfig$|\.git-credentials$|\.git$" | sort | uniq | head -n 70)
-  PSTORAGE_SVN=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.svn$" | sort | uniq | head -n 70)
-  PSTORAGE_KEEPASS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.kdbx$|KeePass\.config.*$|KeePass\.ini$|KeePass\.enforced.*$" | sort | uniq | head -n 70)
-  PSTORAGE_PRE_SHARED_KEYS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.psk$" | sort | uniq | head -n 70)
-  PSTORAGE_PASS_STORE_DIRECTORIES=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.password-store$" | sort | uniq | head -n 70)
-  PSTORAGE_FTP=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "vsftpd\.conf$|.*\.ftpconfig$|ffftp\.ini$|ftp\.ini$|ftp\.config$|sites\.ini$|wcx_ftp\.ini$|winscp\.ini$|ws_ftp\.ini$" | sort | uniq | head -n 70)
-  PSTORAGE_SAMBA=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "smb\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_DNS=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}usr|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}var" | grep -E "bind$" | sort | uniq | head -n 70)
-  PSTORAGE_SEEDDMS=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "seeddms.*$" | sort | uniq | head -n 70)
-  PSTORAGE_DDCLIENT=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "ddclient\.conf$" | sort | uniq | head -n 70)
-  PSTORAGE_KCPASSWORD=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "kcpassword$" | sort | uniq | head -n 70)
-  PSTORAGE_SENTRY=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "sentry$|sentry\.conf\.py$" | sort | uniq | head -n 70)
-  PSTORAGE_STRAPI=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "environments$" | sort | uniq | head -n 70)
-  PSTORAGE_CACTI=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "cacti$" | sort | uniq | head -n 70)
-  PSTORAGE_ROUNDCUBE=$(echo -e "$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "roundcube$" | sort | uniq | head -n 70)
-  PSTORAGE_PASSBOLT=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "passbolt\.php$" | sort | uniq | head -n 70)
-  PSTORAGE_JETTY=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "jetty-realm\.properties$" | sort | uniq | head -n 70)
-  PSTORAGE_JENKINS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_ETC\n$FIND_DIR_OPT\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_CACHE\n$FIND_DIR_USR\n$FIND_DIR_TMP\n$FIND_DIR_MNT\n$FIND_DIR_SNAP\n$FIND_DIR_BIN\n$FIND_DIR_SRV\n$FIND_DIR_MEDIA\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_RUN\n$FIND_DIR_PRIVATE\n$FIND_DIR_CDROM\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "master\.key$|hudson\.util\.Secret$|credentials\.xml$|config\.xml$|.*jenkins$" | sort | uniq | head -n 70)
-  PSTORAGE_WGET=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.wgetrc$" | sort | uniq | head -n 70)
-  PSTORAGE_INTERESTING_LOGS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "access\.log$|error\.log$" | sort | uniq | head -n 70)
-  PSTORAGE_OTHER_INTERESTING=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "\.bashrc$|\.google_authenticator$|hosts\.equiv$|\.lesshst$|\.plan$|\.profile$|\.recently-used\.xbel$|\.rhosts$|\.sudo_as_admin_successful$" | sort | uniq | head -n 70)
-  PSTORAGE_WINDOWS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.rdg$|AppEvent\.Evt$|autounattend\.xml$|ConsoleHost_history\.txt$|FreeSSHDservice\.ini$|NetSetup\.log$|Ntds\.dit$|protecteduserkey\.bin$|RDCMan\.settings$|SAM$|SYSTEM$|SecEvent\.Evt$|appcmd\.exe$|bash\.exe$|datasources\.xml$|default\.sav$|drives\.xml$|groups\.xml$|https-xampp\.conf$|https\.conf$|iis6\.log$|index\.dat$|my\.cnf$|my\.ini$|ntuser\.dat$|pagefile\.sys$|printers\.xml$|recentservers\.xml$|scclient\.exe$|scheduledtasks\.xml$|security\.sav$|server\.xml$|setupinfo$|setupinfo\.bak$|sitemanager\.xml$|sites\.ini$|software$|software\.sav$|sysprep\.inf$|sysprep\.xml$|system\.sav$|unattend\.inf$|unattend\.txt$|unattend\.xml$|unattended\.xml$|wcx_ftp\.ini$|ws_ftp\.ini$|web.*\.config$|winscp\.ini$|wsl\.exe$|plum\.sqlite$" | sort | uniq | head -n 70)
-  PSTORAGE_DATABASE=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/man/|/usr/|/var/cache/|thumbcache|iconcache|IconCache|/man/|/usr/|/var/cache/' | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*\.db$|.*\.sqlite$|.*\.sqlite3$" | sort | uniq | head -n 70)
-  PSTORAGE_BACKUPS=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "backup$|backups$" | sort | uniq | head -n 70)
-  PSTORAGE_PASSWORD_FILES=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E ".*password.*$|.*credential.*$|creds.*$|.*\.maintenance.*$|.*\.key$" | sort | uniq | head -n 70)
-  PSTORAGE_CRONTAB_UI=$(echo -e "$FIND_SYS\n$FIND_BIN\n$FIND_HOMESEARCH\n$FIND_PRIVATE\n$FIND_CDROM\n$FIND_SBIN\n$FIND_OPT\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_SYSTEMD\n$FIND_MEDIA\n$FIND_LIB32\n$FIND_TMP\n$FIND_CACHE\n$FIND_SYSTEM\n$FIND_APPLICATIONS\n$FIND_MNT\n$FIND_RUN\n$FIND_CONCOURSE_AUTH\n$FIND_VAR\n$FIND_LIB\n$FIND_SNAP\n$FIND_LIB64\n$FIND_ETC\n$FIND_SRV\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}applications|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}sbin|^$GREPHOMESEARCH|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}media|^${ROOT_FOLDER}private|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}srv|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var" | grep -E "crontab\.db$|crontab-ui\.service$" | sort | uniq | head -n 70)
+  PSTORAGE_SYSTEMD=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}sys|^${ROOT_FOLDER}system|^${ROOT_FOLDER}concourse-keys|^$GREPHOMESEARCH|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}run" | grep -E ".*\.service$" | sort | uniq | head -n 70)
+  PSTORAGE_TIMER=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}sys|^${ROOT_FOLDER}system|^${ROOT_FOLDER}concourse-keys|^$GREPHOMESEARCH|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}run" | grep -E ".*\.timer$" | sort | uniq | head -n 70)
+  PSTORAGE_SOCKET=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^${ROOT_FOLDER}sys|^${ROOT_FOLDER}system|^${ROOT_FOLDER}concourse-keys|^$GREPHOMESEARCH|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}run" | grep -E ".*\.socket$" | sort | uniq | head -n 70)
+  PSTORAGE_DBUS=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}usr|^${ROOT_FOLDER}etc" | grep -E "system\.d$|system-local\.d$|session\.d$|system-services$|services$" | sort | uniq | head -n 70)
+  PSTORAGE_MYSQL=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E 'mysql/mysql' | grep -E '^/etc/.*mysql|/usr/var/lib/.*mysql|/var/lib/.*mysql' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "mysql$|passwd\.ibd$|password.*\.ibd$|pwd\.ibd$|mysqld\.cnf$|\.mylogin\.cnf$" | sort | uniq | head -n 70)
+  PSTORAGE_MARIADB=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "mariadb\.cnf$|debian\.cnf$" | sort | uniq | head -n 70)
+  PSTORAGE_POSTGRESQL=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "pgadmin.*\.db$|pg_hba\.conf$|postgresql\.conf$|pgsql\.conf$|\.pgpass$|pgadmin4\.db$" | sort | uniq | head -n 70)
+  PSTORAGE_APACHE_NGINX=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "sites-enabled$|000-default\.conf$|php\.ini$|nginx\.conf$|nginx$" | sort | uniq | head -n 70)
+  PSTORAGE_VARNISH=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "varnish$" | sort | uniq | head -n 70)
+  PSTORAGE_PHP_SESSIONS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '/tmp/.*sess_.*|/var/tmp/.*sess_.*' | grep -E "^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}private|^${ROOT_FOLDER}var" | grep -E "sess_.*$" | sort | uniq | head -n 70)
+  PSTORAGE_PHP_FILES=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*config.*\.php$|database\.php$|db\.php$|storage\.php$|settings\.php$" | sort | uniq | head -n 70)
+  PSTORAGE_APACHE_AIRFLOW=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "airflow\.cfg$|webserver_config\.py$" | sort | uniq | head -n 70)
+  PSTORAGE_X11=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.Xauthority$" | sort | uniq | head -n 70)
+  PSTORAGE_WORDPRESS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "wp-config\.php$" | sort | uniq | head -n 70)
+  PSTORAGE_DRUPAL=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '/default/settings.php' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "settings\.php$" | sort | uniq | head -n 70)
+  PSTORAGE_MOODLE=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E 'moodle/config.php' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "config\.php$" | sort | uniq | head -n 70)
+  PSTORAGE_TOMCAT=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "tomcat-users\.xml$" | sort | uniq | head -n 70)
+  PSTORAGE_MONGO=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "mongod.*\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_ROCKETCHAT=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}systemd|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "rocketchat\.service$" | sort | uniq | head -n 70)
+  PSTORAGE_SUPERVISORD=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "supervisord\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_CESI=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "cesi\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_RSYNC=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "rsyncd\.conf$|rsyncd\.secrets$" | sort | uniq | head -n 70)
+  PSTORAGE_RPCD=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/init.d/|/sbin/|/usr/share/' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "rpcd$" | sort | uniq | head -n 70)
+  PSTORAGE_BITCOIN=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "bitcoin\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_HOSTAPD=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "hostapd\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_WIFI_CONNECTIONS=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}etc" | grep -E "system-connections$|wpa_supplicant$" | sort | uniq | head -n 70)
+  PSTORAGE_PAM_AUTH=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}etc" | grep -E "pam\.d$" | sort | uniq | head -n 70)
+  PSTORAGE_NFS_EXPORTS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}etc" | grep -E "exports$" | sort | uniq | head -n 70)
+  PSTORAGE_GLUSTERFS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "glusterfs\.pem$|glusterfs\.ca$|glusterfs\.key$" | sort | uniq | head -n 70)
+  PSTORAGE_ANACONDA_KS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "anaconda-ks\.cfg$" | sort | uniq | head -n 70)
+  PSTORAGE_TERRAFORM=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.tfstate$|.*\.tf$|credentials\.tfrc\.json$" | sort | uniq | head -n 70)
+  PSTORAGE_RACOON=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "racoon\.conf$|psk\.txt$" | sort | uniq | head -n 70)
+  PSTORAGE_KUBERNETES=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}run|^${ROOT_FOLDER}applications" | grep -E ".*kubeconfig.*$|admin\.conf$|bootstrap-kubelet\.conf$|kubelet\.conf$|\.kube.*$|kubernetes$|kubelet$|kube-proxy$|kubernetes\.io$|net\.d$|containerd$|crio$|etcd$|origin$|k0s$|k3s$|rke2$|microk8s$" | sort | uniq | head -n 70)
+  PSTORAGE_VNC=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/mime/' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.vnc$|.*vnc.*\.c.*nf.*$|.*vnc.*\.ini$|.*vnc.*\.txt$|.*vnc.*\.xml$" | sort | uniq | head -n 70)
+  PSTORAGE_LDAP=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "ldap$" | sort | uniq | head -n 70)
+  PSTORAGE_LOG4SHELL=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}lib|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}var|^${ROOT_FOLDER}lib64|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}applications|^${ROOT_FOLDER}lib32|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}cdrom" | grep -E "log4j-core.*\.jar$" | sort | uniq | head -n 70)
+  PSTORAGE_OPENVPN=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.ovpn$" | sort | uniq | head -n 70)
+  PSTORAGE_SSH=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "id_dsa.*$|id_rsa.*$|known_hosts$|authorized_hosts$|authorized_keys$|.*\.pub$" | sort | uniq | head -n 70)
+  PSTORAGE_CERTSB4=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/usr/share/|/usr/local/lib/|/usr/lib.*' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.pem$|.*\.cer$|.*\.crt$" | sort | uniq | head -n 70)
+  PSTORAGE_CERTSBIN=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/usr/share/|/usr/local/lib/|/usr/lib/.*|^/usr/share/|/usr/local/lib/|/usr/lib/.*' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.csr$|.*\.der$" | sort | uniq | head -n 70)
+  PSTORAGE_CERTSCLIENT=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/usr/share/|/usr/local/lib/|/usr/lib/.*' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.pfx$|.*\.p12$" | sort | uniq | head -n 70)
+  PSTORAGE_SSH_AGENTS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '.dll' | grep -E "^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}run" | grep -E "agent\..*$|ssh-agent\.sock$" | sort | uniq | head -n 70)
+  PSTORAGE_SSH_CONFIG=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}usr|^$GREPHOMESEARCH" | grep -E "ssh.*config$" | sort | uniq | head -n 70)
+  PSTORAGE_SNYK=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "snyk\.json$|snyk\.config\.json$" | sort | uniq | head -n 70)
+  PSTORAGE_CLOUD_CREDENTIALS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "credentials\.db$|legacy_credentials\.db$|adc\.json$|\.boto$|\.credentials\.json$|firebase-tools\.json$|access_tokens\.db$|access_tokens\.json$|accessTokens\.json$|gcloud$|legacy_credentials$|azureProfile\.json$|TokenCache\.dat$|AzureRMContext\.json$|clouds\.config$|service_principal_entries\.json$|msal_token_cache\.json$|msal_http_cache\.bin$|service_principal_entries\.bin$|msal_token_cache\.bin$|ErrorRecords$|TokenCache\.dat$|\.bluemix$|doctl$|Google Cloud Directory Sync$|Google Password Sync$" | sort | uniq | head -n 70)
+  PSTORAGE_AI_CODING_ASSISTANTS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '.*/(Cursor|Code|Code - Insiders)/User/(globalStorage|workspaceStorage)(/.*)?$|.*/Library/Application Support/(Cursor|Code|Code - Insiders)/User/(globalStorage|workspaceStorage)(/.*)?$|.*/\.config/gh$|.*/AppData/.*gh$|.*/Library/Application Support/gh$' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.codex$|\.claude$|\.claude\.json$|\.gemini$|\.cursor$|\.mcp\.json$|gh$|state\.vscdb$|state\.vscdb\.backup$|storage\.json$" | sort | uniq | head -n 70)
+  PSTORAGE_ROAD_RECON=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.roadtools_auth$" | sort | uniq | head -n 70)
+  PSTORAGE_FREEIPA=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "ipa$|dirsrv$" | sort | uniq | head -n 70)
+  PSTORAGE_KERBEROS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "krb5\.conf$|.*\.keytab$|\.k5login$|krb5cc_.*$|kadm5\.acl$|secrets\.ldb$|\.secrets\.mkey$|sssd\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_KIBANA=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "kibana\.y.*ml$" | sort | uniq | head -n 70)
+  PSTORAGE_GRAFANA=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "grafana\.ini$" | sort | uniq | head -n 70)
+  PSTORAGE_KNOCKD=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '/etc/init.d/' | grep -E "^${ROOT_FOLDER}etc" | grep -E ".*knockd.*$" | sort | uniq | head -n 70)
+  PSTORAGE_LOGSTASH=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "logstash$" | sort | uniq | head -n 70)
+  PSTORAGE_ELASTICSEARCH=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "elasticsearch\.y.*ml$" | sort | uniq | head -n 70)
+  PSTORAGE_VAULT_SSH_HELPER=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "vault-ssh-helper\.hcl$" | sort | uniq | head -n 70)
+  PSTORAGE_VAULT_SSH_TOKEN=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.vault-token$" | sort | uniq | head -n 70)
+  PSTORAGE_COUCHDB=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "couchdb$" | sort | uniq | head -n 70)
+  PSTORAGE_REDIS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "redis\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_MOSQUITTO=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "mosquitto\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_NEO4J=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "neo4j$" | sort | uniq | head -n 70)
+  PSTORAGE_CLOUD_INIT=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "cloud\.cfg$" | sort | uniq | head -n 70)
+  PSTORAGE_ERLANG=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.erlang\.cookie$" | sort | uniq | head -n 70)
+  PSTORAGE_SIP=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "sip\.conf$|amportal\.conf$|FreePBX\.conf$|Elastix\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_GMV_AUTH=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "gvm-tools\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_IPSEC=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "ipsec\.secrets$|ipsec\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_IRSSI=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.irssi$" | sort | uniq | head -n 70)
+  PSTORAGE_KEYRING=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "keyrings$|.*\.keyring$|.*\.keystore$|.*\.jks$" | sort | uniq | head -n 70)
+  PSTORAGE_VIRTUAL_DISKS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.vhd$|.*\.vhdx$|.*\.vmdk$" | sort | uniq | head -n 70)
+  PSTORAGE_FILEZILLA=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "filezilla$|filezilla\.xml$|recentservers\.xml$" | sort | uniq | head -n 70)
+  PSTORAGE_BACKUP_MANAGER=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "storage\.php$|database\.php$" | sort | uniq | head -n 70)
+  PSTORAGE_SPLUNK=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "passwd$" | sort | uniq | head -n 70)
+  PSTORAGE_GIT=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.git-credentials$" | sort | uniq | head -n 70)
+  PSTORAGE_ATLANTIS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "atlantis\.db$" | sort | uniq | head -n 70)
+  PSTORAGE_GITLAB=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/lib' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "secrets\.yml$|gitlab\.yml$|gitlab\.rm$" | sort | uniq | head -n 70)
+  PSTORAGE_PGP_GPG=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/usr/share/|/usr/lib/|/lib/|/man/|README.gnupg' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.pgp$|.*\.gpg$|.*\.asc$|secring\.gpg$|pubring\.kbx$|trustdb\.gpg$|gpg-agent\.conf$|secret\.asc$|private-keys-v1\.d/.*\.key$|.*\.gnupg$" | sort | uniq | head -n 70)
+  PSTORAGE_CACHE_VI=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.swp$|.*\.viminfo$" | sort | uniq | head -n 70)
+  PSTORAGE_DOCKER=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "docker\.socket$|docker\.sock$|Dockerfile$|docker-compose\.yml$|dockershim\.sock$|containerd\.sock$|crio\.sock$|frakti\.sock$|rktlet\.sock$|\.docker$" | sort | uniq | head -n 70)
+  PSTORAGE_FIREFOX=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "\.mozilla$|Firefox$" | sort | uniq | head -n 70)
+  PSTORAGE_CHROME=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "google-chrome$|Chrome$" | sort | uniq | head -n 70)
+  PSTORAGE_OPERA=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "com\.operasoftware\.Opera$" | sort | uniq | head -n 70)
+  PSTORAGE_SAFARI=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^" | grep -E "Safari$" | sort | uniq | head -n 70)
+  PSTORAGE_AUTOLOGIN=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "autologin$|autologin\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_FASTCGI=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "fastcgi_params$" | sort | uniq | head -n 70)
+  PSTORAGE_FAT_FREE=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "fat\.config$" | sort | uniq | head -n 70)
+  PSTORAGE_SHODAN=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "api_key$" | sort | uniq | head -n 70)
+  PSTORAGE_CONCOURSE=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}concourse-auth|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}concourse-keys|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.flyrc$|concourse-auth$|concourse-keys$" | sort | uniq | head -n 70)
+  PSTORAGE_BOTO=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.boto$" | sort | uniq | head -n 70)
+  PSTORAGE_SNMP=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "snmpd\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_PYPIRC=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.pypirc$" | sort | uniq | head -n 70)
+  PSTORAGE_POSTFIX=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "aliases$|postfix$" | sort | uniq | head -n 70)
+  PSTORAGE_CLOUDFLARE=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.cloudflared$" | sort | uniq | head -n 70)
+  PSTORAGE_HISTORY=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*_history.*$" | sort | uniq | head -n 70)
+  PSTORAGE_HTTP_CONF=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "httpd\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_HTPASSWD=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.htpasswd$" | sort | uniq | head -n 70)
+  PSTORAGE_LDAPRC=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.ldaprc$" | sort | uniq | head -n 70)
+  PSTORAGE_ENV=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E 'example' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.env.*$" | sort | uniq | head -n 70)
+  PSTORAGE_PROXY_CONFIG=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E '^/etc/environment$' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "environment$|apt\.conf$|apt\.conf\.d$" | sort | uniq | head -n 70)
+  PSTORAGE_SNIFFING_ARTIFACTS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.pcap$|.*\.pcapng$|keys\.log$|sslkeylog\.log$" | sort | uniq | head -n 70)
+  PSTORAGE_MSMTPRC=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.msmtprc$" | sort | uniq | head -n 70)
+  PSTORAGE_INFLUXDB=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "influxdb\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_ZABBIX=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "zabbix_server\.conf$|zabbix_agentd\.conf$|zabbix$" | sort | uniq | head -n 70)
+  PSTORAGE_GITHUB=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.github$|\.gitconfig$|\.git-credentials$|\.git$" | sort | uniq | head -n 70)
+  PSTORAGE_SVN=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.svn$" | sort | uniq | head -n 70)
+  PSTORAGE_KEEPASS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.kdbx$|KeePass\.config.*$|KeePass\.ini$|KeePass\.enforced.*$" | sort | uniq | head -n 70)
+  PSTORAGE_PRE_SHARED_KEYS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.psk$" | sort | uniq | head -n 70)
+  PSTORAGE_PASS_STORE_DIRECTORIES=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.password-store$" | sort | uniq | head -n 70)
+  PSTORAGE_FTP=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "vsftpd\.conf$|.*\.ftpconfig$|ffftp\.ini$|ftp\.ini$|ftp\.config$|sites\.ini$|wcx_ftp\.ini$|winscp\.ini$|ws_ftp\.ini$" | sort | uniq | head -n 70)
+  PSTORAGE_SAMBA=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "smb\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_DNS=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}usr|^${ROOT_FOLDER}var|^${ROOT_FOLDER}etc" | grep -E "bind$" | sort | uniq | head -n 70)
+  PSTORAGE_SEEDDMS=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "seeddms.*$" | sort | uniq | head -n 70)
+  PSTORAGE_DDCLIENT=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "ddclient\.conf$" | sort | uniq | head -n 70)
+  PSTORAGE_KCPASSWORD=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "kcpassword$" | sort | uniq | head -n 70)
+  PSTORAGE_SENTRY=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "sentry$|sentry\.conf\.py$" | sort | uniq | head -n 70)
+  PSTORAGE_STRAPI=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "environments$" | sort | uniq | head -n 70)
+  PSTORAGE_CACTI=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "cacti$" | sort | uniq | head -n 70)
+  PSTORAGE_ROUNDCUBE=$(echo -e "$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "roundcube$" | sort | uniq | head -n 70)
+  PSTORAGE_PASSBOLT=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "passbolt\.php$" | sort | uniq | head -n 70)
+  PSTORAGE_JETTY=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "jetty-realm\.properties$" | sort | uniq | head -n 70)
+  PSTORAGE_JENKINS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_DIR_HOMESEARCH\n$FIND_DIR_CONCOURSE_AUTH\n$FIND_DIR_CDROM\n$FIND_DIR_RUN\n$FIND_DIR_APPLICATIONS\n$FIND_DIR_USR\n$FIND_DIR_CACHE\n$FIND_DIR_OPT\n$FIND_DIR_SRV\n$FIND_DIR_ETC\n$FIND_DIR_CONCOURSE_KEYS\n$FIND_DIR_SNAP\n$FIND_DIR_MNT\n$FIND_DIR_BIN\n$FIND_DIR_SBIN\n$FIND_DIR_VAR\n$FIND_DIR_TMP\n$FIND_DIR_MEDIA\n$FIND_DIR_PRIVATE\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "master\.key$|hudson\.util\.Secret$|credentials\.xml$|config\.xml$|.*jenkins$" | sort | uniq | head -n 70)
+  PSTORAGE_WGET=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.wgetrc$" | sort | uniq | head -n 70)
+  PSTORAGE_INTERESTING_LOGS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "access\.log$|error\.log$" | sort | uniq | head -n 70)
+  PSTORAGE_OTHER_INTERESTING=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "\.bashrc$|\.google_authenticator$|hosts\.equiv$|\.lesshst$|\.plan$|\.profile$|\.recently-used\.xbel$|\.rhosts$|\.sudo_as_admin_successful$" | sort | uniq | head -n 70)
+  PSTORAGE_WINDOWS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.rdg$|AppEvent\.Evt$|autounattend\.xml$|ConsoleHost_history\.txt$|FreeSSHDservice\.ini$|NetSetup\.log$|Ntds\.dit$|protecteduserkey\.bin$|RDCMan\.settings$|SAM$|SYSTEM$|SecEvent\.Evt$|appcmd\.exe$|bash\.exe$|datasources\.xml$|default\.sav$|drives\.xml$|groups\.xml$|https-xampp\.conf$|https\.conf$|iis6\.log$|index\.dat$|my\.cnf$|my\.ini$|ntuser\.dat$|pagefile\.sys$|printers\.xml$|recentservers\.xml$|scclient\.exe$|scheduledtasks\.xml$|security\.sav$|server\.xml$|setupinfo$|setupinfo\.bak$|sitemanager\.xml$|sites\.ini$|software$|software\.sav$|sysprep\.inf$|sysprep\.xml$|system\.sav$|unattend\.inf$|unattend\.txt$|unattend\.xml$|unattended\.xml$|wcx_ftp\.ini$|ws_ftp\.ini$|web.*\.config$|winscp\.ini$|wsl\.exe$|plum\.sqlite$" | sort | uniq | head -n 70)
+  PSTORAGE_DATABASE=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -v -E '/man/|/usr/|/var/cache/|/man/|/usr/|/var/cache/|thumbcache|iconcache|IconCache' | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*\.db$|.*\.sqlite$|.*\.sqlite3$" | sort | uniq | head -n 70)
+  PSTORAGE_BACKUPS=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "backup$|backups$" | sort | uniq | head -n 70)
+  PSTORAGE_PASSWORD_FILES=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E ".*password.*$|.*credential.*$|creds.*$|.*\.maintenance.*$|.*\.key$" | sort | uniq | head -n 70)
+  PSTORAGE_CRONTAB_UI=$(echo -e "$FIND_SYS\n$FIND_LIB64\n$FIND_SYSTEM\n$FIND_RUN\n$FIND_MEDIA\n$FIND_SRV\n$FIND_OPT\n$FIND_SNAP\n$FIND_LIB\n$FIND_PRIVATE\n$FIND_SBIN\n$FIND_CDROM\n$FIND_TMP\n$FIND_BIN\n$FIND_SYSTEMD\n$FIND_LIB32\n$FIND_USR\n$FIND_CONCOURSE_KEYS\n$FIND_MNT\n$FIND_CONCOURSE_AUTH\n$FIND_APPLICATIONS\n$FIND_HOMESEARCH\n$FIND_CACHE\n$FIND_VAR\n$FIND_ETC\n$FIND_CUSTOM\n$FIND_DIR_CUSTOM"  | grep -E "^${ROOT_FOLDER}srv|^${ROOT_FOLDER}media|^${ROOT_FOLDER}tmp|^${ROOT_FOLDER}.cache|^${ROOT_FOLDER}etc|^${ROOT_FOLDER}sbin|^${ROOT_FOLDER}opt|^${ROOT_FOLDER}var|^${ROOT_FOLDER}bin|^${ROOT_FOLDER}mnt|^${ROOT_FOLDER}usr|^${ROOT_FOLDER}private|^${ROOT_FOLDER}snap|^$GREPHOMESEARCH|^${ROOT_FOLDER}cdrom|^${ROOT_FOLDER}applications" | grep -E "crontab\.db$|crontab-ui\.service$" | sort | uniq | head -n 70)
 
   ##### POST SERACH VARIABLES #####
   backup_folders_row="$(echo $PSTORAGE_BACKUPS | tr '\n' ' ')"
@@ -954,7 +954,7 @@ kernelDCW_Rhel6_3="2.6.32-279.41.1.el6|2.6.32-279.42.1.el6|2.6.32-279.43.1.el6|2
 kernelDCW_Rhel6_4="2.6.32-431.71.1.el6|2.6.32-431.72.1.el6|2.6.32-431.73.2.el6|2.6.32-431.74.1.el6|2.6.32-504.el6|2.6.32-504.1.3.el6|2.6.32-504.3.3.el6|2.6.32-504.8.1.el6|2.6.32-504.8.2.bgq.el6|2.6.32-504.12.2.el6|2.6.32-504.16.2.el6|2.6.32-504.23.4.el6|2.6.32-504.30.3.el6|2.6.32-504.30.5.p7ih.el6|2.6.32-504.33.2.el6|2.6.32-504.36.1.el6|2.6.32-504.38.1.el6|2.6.32-504.40.1.el6|2.6.32-504.43.1.el6|2.6.32-504.46.1.el6|2.6.32-504.49.1.el6|2.6.32-504.50.1.el6|2.6.32-504.51.1.el6|2.6.32-504.52.1.el6|2.6.32-573.el6|2.6.32-573.1.1.el6|2.6.32-573.3.1.el6|2.6.32-573.4.2.bgq.el6|2.6.32-573.7.1.el6|2.6.32-573.8.1.el6|2.6.32-573.12.1.el6|2.6.32-573.18.1.el6|2.6.32-573.22.1.el6|2.6.32-573.26.1.el6|2.6.32-573.30.1.el6|2.6.32-573.32.1.el6|2.6.32-573.34.1.el6|2.6.32-642.el6|2.6.32-642.1.1.el6|2.6.32-642.3.1.el6|2.6.32-642.4.2.el6|2.6.32-642.6.1.el6"
 kernelDCW_Rhel7="3.10.0-229.rt56.141.el7|3.10.0-229.1.2.rt56.141.2.el7_1|3.10.0-229.4.2.rt56.141.6.el7_1|3.10.0-229.7.2.rt56.141.6.el7_1|3.10.0-229.11.1.rt56.141.11.el7_1|3.10.0-229.14.1.rt56.141.13.el7_1|3.10.0-229.20.1.rt56.141.14.el7_1|3.10.0-229.rt56.141.el7|3.10.0-327.rt56.204.el7|3.10.0-327.4.5.rt56.206.el7_2|3.10.0-327.10.1.rt56.211.el7_2|3.10.0-327.13.1.rt56.216.el7_2|3.10.0-327.18.2.rt56.223.el7_2|3.10.0-327.22.2.rt56.230.el7_2|3.10.0-327.28.2.rt56.234.el7_2|3.10.0-327.28.3.rt56.235.el7|3.10.0-327.36.1.rt56.237.el7|3.10.0-123.el7|3.10.0-123.1.2.el7|3.10.0-123.4.2.el7|3.10.0-123.4.4.el7|3.10.0-123.6.3.el7|3.10.0-123.8.1.el7|3.10.0-123.9.2.el7|3.10.0-123.9.3.el7|3.10.0-123.13.1.el7|3.10.0-123.13.2.el7|3.10.0-123.20.1.el7|3.10.0-229.el7|3.10.0-229.1.2.el7|3.10.0-229.4.2.el7|3.10.0-229.7.2.el7|3.10.0-229.11.1.el7|3.10.0-229.14.1.el7|3.10.0-229.20.1.el7|3.10.0-229.24.2.el7|3.10.0-229.26.2.el7|3.10.0-229.28.1.el7|3.10.0-229.30.1.el7|3.10.0-229.34.1.el7|3.10.0-229.38.1.el7|3.10.0-229.40.1.el7|3.10.0-229.42.1.el7|3.10.0-327.el7|3.10.0-327.3.1.el7|3.10.0-327.4.4.el7|3.10.0-327.4.5.el7|3.10.0-327.10.1.el7|3.10.0-327.13.1.el7|3.10.0-327.18.2.el7|3.10.0-327.22.2.el7|3.10.0-327.28.2.el7|3.10.0-327.28.3.el7|3.10.0-327.36.1.el7|3.10.0-327.36.2.el7|3.10.0-229.1.2.ael7b|3.10.0-229.4.2.ael7b|3.10.0-229.7.2.ael7b|3.10.0-229.11.1.ael7b|3.10.0-229.14.1.ael7b|3.10.0-229.20.1.ael7b|3.10.0-229.24.2.ael7b|3.10.0-229.26.2.ael7b|3.10.0-229.28.1.ael7b|3.10.0-229.30.1.ael7b|3.10.0-229.34.1.ael7b|3.10.0-229.38.1.ael7b|3.10.0-229.40.1.ael7b|3.10.0-229.42.1.ael7b|4.2.0-0.21.el7"
 
-sudovB="[01].[012345678].[0-9]+|1.9.[01234][^0-9]|1.9.[01234]$|1.9.5p1|1\.9\.[6-9]|1\.9\.1[0-6]|1\.9\.17([^p]|$)"
+sudovB="[01].[012345678].[0-9]+|1.9.[01234][^0-9]|1.9.[01234]$|1.9.5p1|1\.9\.[6-9]|1\.9\.1[0-6]|1\.9\.17($|[^0-9p]|p[12]([^0-9]|$))"
 
 mountpermsB="\Wsuid|\Wuser|\Wexec"
 
@@ -1023,9 +1023,6 @@ sudoB="$(whoami)|ALL:ALL|ALL : ALL|ALL|env_keep|NOPASSWD|SETENV|/apache2|/crypts
 
 sudoG="NOEXEC"
 
-sudoVB1=" \*|env_keep\W*\+=.*LD_PRELOAD|env_keep\W*\+=.*LD_LIBRARY_PATH|env_keep\W*\+=.*BASH_ENV|env_keep\W*\+=.* ENV|env_keep\W*\+=.*PATH|!env_reset|!requiretty|[^a-zA-Z0-9]7z$|[^a-zA-Z0-9]R$|aa-exec$|[^a-zA-Z0-9]ab$|[^a-zA-Z0-9]acr$|alpine$|ansible-playbook$|ansible-test$|aoss$|apache2$|apache2ctl$|apt-get$|aptitude$|[^a-zA-Z0-9]ar$|arch-nspawn$|aria2c$|[^a-zA-Z0-9]arj$|[^a-zA-Z0-9]arp$|[^a-zA-Z0-9]as$|ascii-xfr$|ascii85$|[^a-zA-Z0-9]ash$|aspell$|asterisk$|[^a-zA-Z0-9]at$|atobm$|autoconf$|autoheader$|autoreconf$|[^a-zA-Z0-9]aws$|base32$|base58$|base64$|basenc$|basez$|bash$|bashbug$|batcat$|bbot$|[^a-zA-Z0-9]bc$|bconsole$|[^a-zA-Z0-9]bee$|borg$|bpftrace$|bridge$|bundle$|busctl$|busybox$|byebug$|bzip2$|cabal$|cancel$|capsh$|cargo$|[^a-zA-Z0-9]cat$|cdist$|certbot$|chattr$|check_by_ssh$|check_cups$|check_log$|check_memory$|check_raid$|check_ssl_cert$|check_statusfile$|chmod$|choom$|chown$|chroot$|chrt$|clamscan$|clisp$|cmake$|[^a-zA-Z0-9]cmp$|cobc$|code$|codex$|column$|comm$|composer$|cowsay$|cowthink$|[^a-zA-Z0-9]cp$|cpan$|cpio$|cpulimit$|crash$|crontab$|[^a-zA-Z0-9]csh$|csplit$|csvtool$|[^a-zA-Z0-9]ctr$|cupsfilter$|curl$|[^a-zA-Z0-9]cut$|dash$|date$|[^a-zA-Z0-9]dc$|[^a-zA-Z0-9]dd$|debugfs$|dhclient$|dialog$|diff$|[^a-zA-Z0-9]dig$|distcc$|dmesg$|dmsetup$|[^a-zA-Z0-9]dnf$|dnsmasq$|doas$|docker$|dos2unix$|dosbox$|dotnet$|dpkg$|dstat$|dvips$|easy_install$|easyrsa$|[^a-zA-Z0-9]eb$|[^a-zA-Z0-9]ed$|efax$|egrep$|elvish$|emacs$|enscript$|[^a-zA-Z0-9]env$|[^a-zA-Z0-9]eqn$|espeak$|[^a-zA-Z0-9]ex$|exiftool$|expand$|expect$|facter$|fail2ban-client$|fastfetch$|ffmpeg$|fgrep$|file$|find$|finger$|firejail$|fish$|flock$|[^a-zA-Z0-9]fmt$|fold$|forge$|fping$|[^a-zA-Z0-9]ftp$|[^a-zA-Z0-9]fzf$|gawk$|[^a-zA-Z0-9]gcc$|gcloud$|gcore$|[^a-zA-Z0-9]gdb$|[^a-zA-Z0-9]gem$|genie$|genisoimage$|getent$|[^a-zA-Z0-9]ghc$|ghci$|gimp$|ginsh$|[^a-zA-Z0-9]git$|gnuplot$|[^a-zA-Z0-9]go$|[^a-zA-Z0-9]grc$|grep$|gtester$|guile$|gzip$|hashcat$|head$|hexdump$|[^a-zA-Z0-9]hg$|highlight$|hping3$|iconv$|iftop$|install$|ionice$|[^a-zA-Z0-9]ip$|iptables-save$|[^a-zA-Z0-9]irb$|ispell$|java$|[^a-zA-Z0-9]jjs$|[^a-zA-Z0-9]joe$|join$|journalctl$|[^a-zA-Z0-9]jq$|jrunscript$|jshell$|jtag$|julia$|knife$|ksshell$|[^a-zA-Z0-9]ksu$|kubectl$|last$|latex$|latexmk$|ld.so$|ldconfig$|less$|lftp$|links$|[^a-zA-Z0-9]ln$|loginctl$|logrotate$|logsave$|look$|[^a-zA-Z0-9]lp$|ltrace$|[^a-zA-Z0-9]lua$|lualatex$|luatex$|lwp-download$|lwp-request$|[^a-zA-Z0-9]lxd$|[^a-zA-Z0-9]m4$|mail$|make$|[^a-zA-Z0-9]man$|mawk$|minicom$|more$"
-sudoVB2="mosh-server$|mosquitto$|mount$|msfconsole$|msgattrib$|msgcat$|msgconv$|msgfilter$|msgmerge$|msguniq$|[^a-zA-Z0-9]mtr$|multitime$|mutt$|[^a-zA-Z0-9]mv$|mypy$|mysql$|nano$|nasm$|[^a-zA-Z0-9]nc$|ncdu$|ncftp$|needrestart$|neofetch$|[^a-zA-Z0-9]nft$|nginx$|nice$|[^a-zA-Z0-9]nl$|[^a-zA-Z0-9]nm$|nmap$|node$|nohup$|[^a-zA-Z0-9]npm$|nroff$|nsenter$|ntpdate$|octave$|[^a-zA-Z0-9]od$|opencode$|openssl$|openvpn$|openvt$|opkg$|pandoc$|passwd$|paste$|[^a-zA-Z0-9]pax$|[^a-zA-Z0-9]pdb$|pdflatex$|pdftex$|perf$|perl$|perlbug$|pexec$|[^a-zA-Z0-9]pg$|[^a-zA-Z0-9]php$|[^a-zA-Z0-9]pic$|pidstat$|[^a-zA-Z0-9]pip$|pipx$|pkexec$|[^a-zA-Z0-9]pkg$|plymouth$|podman$|poetry$|posh$|[^a-zA-Z0-9]pr$|procmail$|[^a-zA-Z0-9]pry$|psftp$|psql$|[^a-zA-Z0-9]ptx$|puppet$|pwsh$|pygmentize$|pyright$|python$|qpdf$|rake$|ranger$|[^a-zA-Z0-9]rc$|readelf$|redcarpet$|redis$|restic$|[^a-zA-Z0-9]rev$|rlogin$|rlwrap$|[^a-zA-Z0-9]rpm$|rpmdb$|rpmquery$|rpmverify$|rsync$|rsyslogd$|rtorrent$|ruby$|run-mailcap$|run-parts$|runscript$|rustc$|rustdoc$|rustfmt$|rustup$|sash$|scanmem$|[^a-zA-Z0-9]scp$|screen$|script$|scrot$|[^a-zA-Z0-9]sed$|service$|setarch$|setcap$|setfacl$|setlock$|sftp$|[^a-zA-Z0-9]sg$|shred$|shuf$|slsh$|smbclient$|snap$|socat$|socket$|soelim$|softlimit$|sort$|split$|sqlite3$|sqlmap$|[^a-zA-Z0-9]ss$|[^a-zA-Z0-9]ssh$|ssh-agent$|ssh-copy-id$|ssh-keygen$|ssh-keyscan$|sshfs$|sshpass$|sshuttle$|start-stop-daemon$|stdbuf$|strace$|strings$|[^a-zA-Z0-9]su$|sudo$|sysctl$|systemctl$|systemd-resolve$|systemd-run$|[^a-zA-Z0-9]tac$|tail$|tailscale$|[^a-zA-Z0-9]tar$|task$|taskset$|tasksh$|[^a-zA-Z0-9]tbl$|tclsh$|tcpdump$|tcsh$|tdbtool$|[^a-zA-Z0-9]tee$|telnet$|terraform$|[^a-zA-Z0-9]tex$|tftp$|[^a-zA-Z0-9]tic$|time$|timedatectl$|timeout$|tmate$|tmux$|[^a-zA-Z0-9]top$|torify$|torsocks$|troff$|[^a-zA-Z0-9]tsc$|tshark$|[^a-zA-Z0-9]ul$|unexpand$|uniq$|unshare$|unsquashfs$|unzip$|update-alternatives$|urlget$|uuencode$|[^a-zA-Z0-9]uv$|vagrant$|valgrind$|varnishncsa$|[^a-zA-Z0-9]vi$|vigr$|[^a-zA-Z0-9]vim$|vipw$|virsh$|volatility$|[^a-zA-Z0-9]w3m$|wall$|watch$|[^a-zA-Z0-9]wc$|wg-quick$|wget$|whiptail$|whois$|wireshark$|wish$|xargs$|xdg-user-dir$|xdotool$|xmodmap$|xmore$|xpad$|[^a-zA-Z0-9]xxd$|[^a-zA-Z0-9]xz$|yarn$|yash$|yelp$|yt-dlp$|[^a-zA-Z0-9]yum$|zathura$|zcat$|zgrep$|[^a-zA-Z0-9]zic$|[^a-zA-Z0-9]zip$|zless$|[^a-zA-Z0-9]zsh$|zsoelim$|zypper$"
-
 USEFUL_SOFTWARE="authbind aws az base64 ctr curl doas docker fetch g++ gcc gcloud gdb go kubectl lua lxc make nc nc.traditional ncat netcat nmap perl php ping podman python python2 python2.6 python2.7 python3 python3.6 python3.7 pwsh rkt ruby runc socat sudo wget xterm"
 
 NGINX_KNOWN_MODULES="ngx_http_geoip_module.so|ngx_http_xslt_filter_module.so|ngx_stream_geoip_module.so|ngx_http_image_filter_module.so|ngx_mail_module.so|ngx_stream_module.so"
@@ -1061,7 +1058,7 @@ sidB="/apache2$%Read_root_passwd__apache2_-f_/etc/shadow\(CVE-2019-0211\)\
  /lpc$%S.u.S.E_Linux_5.2\
  /lpr$%BSD/OS2.1/FreeBSD2.1.5/NeXTstep4.x/IRIX6.4/SunOS4.1.3/4.1.4\(09-1996\)\
  /mail.local$%NetBSD_7.0-7.0.1__6.1-6.1.5__6.0-6.0.6\
- /mount$%Apple_Mac_OSX\(Lion\)_Kernel_xnu-1699.32.7_except_xnu-1699.24.8\
+ /mount$%Apple_Mac_OSX\(Lion\)_Kernel_xnu-1699.32.7_except_xnu-1699.24.8/util-linux_mount<=2.41.3\(CVE-2026-27456\)/util-linux_mount>=2.39_before_2.41.5_or_2.42.2\(CVE-2026-53612\)/util-linux_mount>=2.39.1_before_2.41.5_or_2.42.2\(CVE-2026-53614\)/util-linux_mount_2.39_to_2.41.5_or_2.42_to_2.42.2\(CVE-2026-76642\)/util-linux_mount_2.42.x_before_2.42.3\(CVE-2026-78409\)/util-linux_mount<=2.42.2\(CVE-2026-78410\)\
  /movemail$%Emacs\(08-1986\)\
  /mrinfo$%NetBSD_Sep_17_2002_https://securitytracker.com/id/1005234\
  /mtrace$%NetBSD_Sep_17_2002_https://securitytracker.com/id/1005234\
@@ -1123,10 +1120,11 @@ done
 
 writeVB="/etc/anacrontab|/etc/apt/apt.conf.d|/etc/bash.bashrc|/etc/bash_completion|/etc/bash_completion.d/|/etc/cron|/etc/environment|/etc/environment.d/|/etc/group|/etc/incron.d/|/etc/init|/etc/ld.so.conf.d/|/etc/ld.so.preload|/etc/master.passwd|/etc/passwd|/etc/profile.d/|/etc/profile|/etc/rc.d|/etc/shadow|/etc/skey/|/etc/sudoers|/etc/sudoers.d/|/etc/supervisor/conf.d/|/etc/supervisor/supervisord.conf|/etc/systemd|/etc/sys|/lib/systemd|/etc/update-motd.d/|/root/.ssh/|/run/systemd|/usr/lib/cron/tabs/|/usr/lib/systemd|/systemd/system|/var/db/yubikey/|/var/spool/anacron|/var/spool/cron/crontabs|/bin/bash|/usr/bin/bash|/bin/sh|/usr/bin/sh|/bin/dash|/usr/bin/dash|/bin/zsh|/usr/bin/zsh|/usr/bin/env|"$(echo $PATH 2>/dev/null | sed 's/:\.:/:/g' | sed 's/:\.$//g' | sed 's/^\.://g' | sed 's/:/$|^/g') #Add Path but remove simple dot in PATH
 
-capsVB="cap_sys_admin:mount|python \
+capsVB="cap_sys_admin:mount|python|perl|ruby|php|node|lua|bash \
 cap_sys_ptrace:python \
 cap_sys_module:kmod|python \
-cap_dac_override:python|vim \
+cap_dac_override:python|perl|ruby|php|node|lua|bash|vim|cp|dd \
+cap_dac_read_search:python|perl|ruby|php|node|lua|bash|vim|cp|dd|tar \
 cap_chown:chown|python \
 cap_fowner:chown|python \
 cap_setfcap:python|perl|ruby|php|node|lua|bash \
@@ -1190,8 +1188,6 @@ EnvVarsRed="[pP][aA][sS][sS][wW]|[aA][pP][iI][kK][eE][yY]|[aA][pP][iI][_][kK][eE
 commonrootdirsG="^/$|/bin$|/boot$|/.cache$|/cdrom|/dev$|/etc$|/home$|/lost+found$|/lib$|/lib32$|libx32$|/lib64$|lost\+found|/media$|/mnt$|/opt$|/proc$|/root$|/run$|/sbin$|/snap$|/srv$|/sys$|/tmp$|/usr$|/var$"
 
 commonrootdirsMacG="^/$|/.DocumentRevisions-V100|/.fseventsd|/.PKInstallSandboxManager-SystemSoftware|/.Spotlight-V100|/.Trashes|/.vol|/Applications|/bin|/cores|/dev|/home|/Library|/macOS Install Data|/net|/Network|/opt|/private|/sbin|/System|/Users|/usr|/Volumes"
-
-TIMEOUT="$(command -v timeout 2>/dev/null || echo -n '')"
 
 # Contributor: Arjay Saguisa
 # Max 25 rows per env variable to avoid hitting env variable size limits.
@@ -1692,7 +1688,7 @@ CVE-2024-38399	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token
 CVE-2024-38402	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from example repos; no matching rule defined in source suggesters
 CVE-2024-41003	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from example repos; no matching rule defined in source suggesters
 CVE-2024-41009	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from example repos; no matching rule defined in source suggesters
-CVE-2024-41010	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from example repos; no matching rule defined in source suggesters
+CVE-2024-41010	tcx_entry mini-qdisc UAF	pkg=linux-kernel,ver>=6.6,ver<6.6.41,x86_64,CONFIG_NET_SCHED=y,CONFIG_NET_SCH_INGRESS=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Fixed in stable 6.6.41; public exploit targets 6.6.35 and requires unprivileged network namespaces
 CVE-2024-43047	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from example repos; no matching rule defined in source suggesters
 CVE-2024-43882	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from example repos; no matching rule defined in source suggesters
 CVE-2024-44068	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from example repos; no matching rule defined in source suggesters
@@ -1810,6 +1806,98 @@ CVE-2026-46333	ptrace exit-race	pkg=linux-kernel,ver>=6.13,ver<6.18.31,cmd:[ "$(
 CVE-2026-46333	ptrace exit-race	pkg=linux-kernel,ver>=6.19,ver<7.0.8,cmd:[ "$(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null || echo 0)" -lt 2 ]		1	Upstream issue introduced in 4.10; fixed in 7.0.8; mitigated by kernel.yama.ptrace_scope >= 2
 EOF_DATA_22
 )"
+KERNEL_CVE_DATA_23="$(cat <<'EOF_DATA_23'
+CVE-2026-43499	GhostLock rtmutex UAF	pkg=linux-kernel,ver>=2.6.39,ver<5.10.261,CONFIG_FUTEX_PI=y		1	Fixed in stable 5.10.261; priority-inheritance futexes must be enabled
+CVE-2026-43499	GhostLock rtmutex UAF	pkg=linux-kernel,ver>=5.11,ver<5.15.212,CONFIG_FUTEX_PI=y		1	Fixed in stable 5.15.212; priority-inheritance futexes must be enabled
+CVE-2026-43499	GhostLock rtmutex UAF	pkg=linux-kernel,ver>=5.16,ver<6.1.175,CONFIG_FUTEX_PI=y		1	Fixed in stable 6.1.175; priority-inheritance futexes must be enabled
+CVE-2026-43499	GhostLock rtmutex UAF	pkg=linux-kernel,ver>=6.2,ver<6.6.140,CONFIG_FUTEX_PI=y		1	Fixed in stable 6.6.140; priority-inheritance futexes must be enabled
+CVE-2026-43499	GhostLock rtmutex UAF	pkg=linux-kernel,ver>=6.7,ver<6.12.86,CONFIG_FUTEX_PI=y		1	Fixed in stable 6.12.86; priority-inheritance futexes must be enabled
+CVE-2026-43499	GhostLock rtmutex UAF	pkg=linux-kernel,ver>=6.13,ver<6.18.27,CONFIG_FUTEX_PI=y		1	Fixed in stable 6.18.27; priority-inheritance futexes must be enabled
+CVE-2026-43499	GhostLock rtmutex UAF	pkg=linux-kernel,ver>=6.19,ver<7.0.4,CONFIG_FUTEX_PI=y		1	Fixed in stable 7.0.4 and mainline 7.1; priority-inheritance futexes must be enabled
+CVE-2026-53362	IPv6 fraggap out-of-bounds write	pkg=linux-kernel,ver>=6.0,ver<6.1.177,CONFIG_IPV6=[my]		1	Fixed in stable 6.1.177; IPv6 must be enabled
+CVE-2026-53362	IPv6 fraggap out-of-bounds write	pkg=linux-kernel,ver>=6.2,ver<6.6.144,CONFIG_IPV6=[my]		1	Fixed in stable 6.6.144; IPv6 must be enabled
+CVE-2026-53362	IPv6 fraggap out-of-bounds write	pkg=linux-kernel,ver>=6.7,ver<6.12.95,CONFIG_IPV6=[my]		1	Fixed in stable 6.12.95; IPv6 must be enabled
+CVE-2026-53362	IPv6 fraggap out-of-bounds write	pkg=linux-kernel,ver>=6.13,ver<6.18.38,CONFIG_IPV6=[my]		1	Fixed in stable 6.18.38; IPv6 must be enabled
+CVE-2026-53362	IPv6 fraggap out-of-bounds write	pkg=linux-kernel,ver>=6.19,ver<7.1.3,CONFIG_IPV6=[my]		1	Fixed in stable 7.1.3 and mainline 7.2-rc1; IPv6 must be enabled
+CVE-2026-64600	RefluXFS stale mapping race	pkg=linux-kernel,ver>=4.11,ver<5.15.212,CONFIG_XFS_FS=[my],cmd:grep -qw xfs /proc/mounts		1	Fixed in stable 5.15.212; requires an XFS filesystem with reflink enabled
+CVE-2026-64600	RefluXFS stale mapping race	pkg=linux-kernel,ver>=5.16,ver<6.1.178,CONFIG_XFS_FS=[my],cmd:grep -qw xfs /proc/mounts		1	Fixed in stable 6.1.178; requires an XFS filesystem with reflink enabled
+CVE-2026-64600	RefluXFS stale mapping race	pkg=linux-kernel,ver>=6.2,ver<6.6.145,CONFIG_XFS_FS=[my],cmd:grep -qw xfs /proc/mounts		1	Fixed in stable 6.6.145; requires an XFS filesystem with reflink enabled
+CVE-2026-64600	RefluXFS stale mapping race	pkg=linux-kernel,ver>=6.7,ver<6.12.96,CONFIG_XFS_FS=[my],cmd:grep -qw xfs /proc/mounts		1	Fixed in stable 6.12.96; requires an XFS filesystem with reflink enabled
+CVE-2026-64600	RefluXFS stale mapping race	pkg=linux-kernel,ver>=6.13,ver<6.18.39,CONFIG_XFS_FS=[my],cmd:grep -qw xfs /proc/mounts		1	Fixed in stable 6.18.39; requires an XFS filesystem with reflink enabled
+CVE-2026-64600	RefluXFS stale mapping race	pkg=linux-kernel,ver>=6.19,ver<7.1.4,CONFIG_XFS_FS=[my],cmd:grep -qw xfs /proc/mounts		1	Fixed in stable 7.1.4; requires an XFS filesystem with reflink enabled
+CVE-2026-64600	RefluXFS stale mapping race	pkg=linux-kernel,ver>=7.2,ver<7.3,CONFIG_XFS_FS=[my],cmd:uname -r 2>/dev/null | grep -Eq '^7\.2\.0-rc[123]([-.]|$)',cmd:grep -qw xfs /proc/mounts		1	Fixed in mainline 7.2-rc4; requires an XFS filesystem with reflink enabled
+EOF_DATA_23
+)"
+KERNEL_CVE_DATA_24="$(cat <<'EOF_DATA_24'
+CVE-2026-64531	OVSwrap Open vSwitch nested-action overflow	pkg=linux-kernel,ver>=5.15.180,ver<5.15.212,x86_64,CONFIG_OPENVSWITCH=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Fixed in stable 5.15.212; public exploit requires Open vSwitch and unprivileged network namespaces
+CVE-2026-64531	OVSwrap Open vSwitch nested-action overflow	pkg=linux-kernel,ver>=6.1.132,ver<6.1.178,x86_64,CONFIG_OPENVSWITCH=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Fixed in stable 6.1.178; public exploit requires Open vSwitch and unprivileged network namespaces
+CVE-2026-64531	OVSwrap Open vSwitch nested-action overflow	pkg=linux-kernel,ver>=6.6.84,ver<6.6.145,x86_64,CONFIG_OPENVSWITCH=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Fixed in stable 6.6.145; public exploit requires Open vSwitch and unprivileged network namespaces
+CVE-2026-64531	OVSwrap Open vSwitch nested-action overflow	pkg=linux-kernel,ver>=6.12.20,ver<6.12.97,x86_64,CONFIG_OPENVSWITCH=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Fixed in stable 6.12.97; public exploit requires Open vSwitch and unprivileged network namespaces
+CVE-2026-64531	OVSwrap Open vSwitch nested-action overflow	pkg=linux-kernel,ver>=6.13.8,ver<6.14,x86_64,CONFIG_OPENVSWITCH=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Affected stable 6.13 range; public exploit requires Open vSwitch and unprivileged network namespaces
+CVE-2026-64531	OVSwrap Open vSwitch nested-action overflow	pkg=linux-kernel,ver>=6.14,ver<6.18.40,x86_64,CONFIG_OPENVSWITCH=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Fixed in stable 6.18.40; public exploit requires Open vSwitch and unprivileged network namespaces
+CVE-2026-64531	OVSwrap Open vSwitch nested-action overflow	pkg=linux-kernel,ver>=6.19,ver<7.1.5,x86_64,CONFIG_OPENVSWITCH=[my],CONFIG_USER_NS=y,sysctl:kernel.unprivileged_userns_clone==1		1	Fixed in stable 7.1.5 and mainline 7.2; public exploit requires Open vSwitch and unprivileged network namespaces
+CVE-2026-64564	SCTPhantom SCTP ASCONF transport UAF	pkg=linux-kernel,ver>=2.6.25,ver<5.10.265,CONFIG_IP_SCTP=[my]		1	Fixed in stable 5.10.265; SCTP support is required and public exploit targets may require adaptation
+CVE-2026-64564	SCTPhantom SCTP ASCONF transport UAF	pkg=linux-kernel,ver>=5.11,ver<5.15.216,CONFIG_IP_SCTP=[my]		1	Fixed in stable 5.15.216; SCTP support is required and public exploit targets may require adaptation
+CVE-2026-64564	SCTPhantom SCTP ASCONF transport UAF	pkg=linux-kernel,ver>=5.16,ver<6.1.183,CONFIG_IP_SCTP=[my]		1	Fixed in stable 6.1.183; SCTP support is required and public exploit targets may require adaptation
+CVE-2026-64564	SCTPhantom SCTP ASCONF transport UAF	pkg=linux-kernel,ver>=6.2,ver<6.6.148,CONFIG_IP_SCTP=[my]		1	Fixed in stable 6.6.148; SCTP support is required and public exploit targets may require adaptation
+CVE-2026-64564	SCTPhantom SCTP ASCONF transport UAF	pkg=linux-kernel,ver>=6.7,ver<6.12.101,CONFIG_IP_SCTP=[my]		1	Fixed in stable 6.12.101; SCTP support is required and public exploit targets may require adaptation
+CVE-2026-64564	SCTPhantom SCTP ASCONF transport UAF	pkg=linux-kernel,ver>=6.13,ver<6.18.42,CONFIG_IP_SCTP=[my]		1	Fixed in stable 6.18.42; SCTP support is required and public exploit targets may require adaptation
+CVE-2026-64564	SCTPhantom SCTP ASCONF transport UAF	pkg=linux-kernel,ver>=6.19,ver<7.1.6,CONFIG_IP_SCTP=[my]		1	Fixed in stable 7.1.6 and mainline 7.2; SCTP support is required and public exploit targets may require adaptation
+CVE-2026-53365	VsockDrop virtio-vsock zerocopy refcount flaw	pkg=linux-kernel,ver>=6.7,ver<6.12.97,CONFIG_VSOCKETS=[my],CONFIG_VIRTIO_VSOCKETS=[my],CONFIG_IO_URING=y		1	Fixed in stable 6.12.97; public exploit uses io_uring and AF_VSOCK
+CVE-2026-53365	VsockDrop virtio-vsock zerocopy refcount flaw	pkg=linux-kernel,ver>=6.13,ver<6.18.34,CONFIG_VSOCKETS=[my],CONFIG_VIRTIO_VSOCKETS=[my],CONFIG_IO_URING=y		1	Fixed in stable 6.18.34; public exploit uses io_uring and AF_VSOCK
+CVE-2026-53365	VsockDrop virtio-vsock zerocopy refcount flaw	pkg=linux-kernel,ver>=6.19,ver<7.0.11,CONFIG_VSOCKETS=[my],CONFIG_VIRTIO_VSOCKETS=[my],CONFIG_IO_URING=y		1	Fixed in stable 7.0.11 and mainline 7.1; public exploit uses io_uring and AF_VSOCK
+CVE-2026-53361	BadGarbage AF_UNIX garbage-collector race	pkg=linux-kernel,ver>=6.1.141,ver<6.1.183		1	Fixed in stable 6.1.183; public exploit can provide local root and container escape
+CVE-2026-53361	BadGarbage AF_UNIX garbage-collector race	pkg=linux-kernel,ver>=6.6.93,ver<6.6.144		1	Fixed in stable 6.6.144; public exploit can provide local root and container escape
+CVE-2026-53361	BadGarbage AF_UNIX garbage-collector race	pkg=linux-kernel,ver>=6.9,ver<6.12.95		1	Fixed in stable 6.12.95; public exploit can provide local root and container escape
+CVE-2026-53361	BadGarbage AF_UNIX garbage-collector race	pkg=linux-kernel,ver>=6.13,ver<6.18.38		1	Fixed in stable 6.18.38; public exploit can provide local root and container escape
+CVE-2026-53361	BadGarbage AF_UNIX garbage-collector race	pkg=linux-kernel,ver>=6.19,ver<7.1		1	Fixed in mainline 7.1; public exploit can provide local root and container escape
+EOF_DATA_24
+)"
+KERNEL_CVE_DATA_25="$(cat <<'EOF_DATA_25'
+CVE-2026-43502	ZcopyReaper RDS zerocopy cleanup UAF	pkg=linux-kernel,ver>=4.17,ver<5.10.258,x86_64,CONFIG_INET=y,CONFIG_AIO=y,CONFIG_RDS=[my],CONFIG_RDS_TCP=[my]		1	Fixed in stable 5.10.258; public exploit targets openSUSE 6.4 and requires RDS over TCP
+CVE-2026-43502	ZcopyReaper RDS zerocopy cleanup UAF	pkg=linux-kernel,ver>=5.11,ver<5.15.209,x86_64,CONFIG_INET=y,CONFIG_AIO=y,CONFIG_RDS=[my],CONFIG_RDS_TCP=[my]		1	Fixed in stable 5.15.209; public exploit targets openSUSE 6.4 and requires RDS over TCP
+CVE-2026-43502	ZcopyReaper RDS zerocopy cleanup UAF	pkg=linux-kernel,ver>=5.16,ver<6.1.175,x86_64,CONFIG_INET=y,CONFIG_AIO=y,CONFIG_RDS=[my],CONFIG_RDS_TCP=[my]		1	Fixed in stable 6.1.175; public exploit targets openSUSE 6.4 and requires RDS over TCP
+CVE-2026-43502	ZcopyReaper RDS zerocopy cleanup UAF	pkg=linux-kernel,ver>=6.2,ver<6.6.140,x86_64,CONFIG_INET=y,CONFIG_AIO=y,CONFIG_RDS=[my],CONFIG_RDS_TCP=[my]		1	Fixed in stable 6.6.140; public exploit targets openSUSE 6.4 and requires RDS over TCP
+CVE-2026-43502	ZcopyReaper RDS zerocopy cleanup UAF	pkg=linux-kernel,ver>=6.7,ver<6.12.88,x86_64,CONFIG_INET=y,CONFIG_AIO=y,CONFIG_RDS=[my],CONFIG_RDS_TCP=[my]		1	Fixed in stable 6.12.88; public exploit targets openSUSE 6.4 and requires RDS over TCP
+CVE-2026-43502	ZcopyReaper RDS zerocopy cleanup UAF	pkg=linux-kernel,ver>=6.13,ver<6.18.30,x86_64,CONFIG_INET=y,CONFIG_AIO=y,CONFIG_RDS=[my],CONFIG_RDS_TCP=[my]		1	Fixed in stable 6.18.30; public exploit targets openSUSE 6.4 and requires RDS over TCP
+CVE-2026-43502	ZcopyReaper RDS zerocopy cleanup UAF	pkg=linux-kernel,ver>=6.19,ver<7.0.7,x86_64,CONFIG_INET=y,CONFIG_AIO=y,CONFIG_RDS=[my],CONFIG_RDS_TCP=[my]		1	Fixed in stable 7.0.7 and mainline 7.1; public exploit targets openSUSE 6.4 and requires RDS over TCP
+CVE-2026-23274	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-31659	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-31678	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-43042	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-43074	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-43501	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-52912	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-52923	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-52924	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-52929	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-52933	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-63834	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-64265	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token from an official Linux kernel local privilege-escalation advisory; no public matcher added
+CVE-2026-64560	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-68162	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-68376	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-72137	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-72255	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+EOF_DATA_25
+)"
+KERNEL_CVE_DATA_26="$(cat <<'EOF_DATA_26'
+CVE-2026-53264	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public net/sched privilege-escalation exploit; dedicated LinPEAS check handles prerequisites
+CVE-2026-68121	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public PPPoE privilege-escalation exploit; no stable matcher added
+CVE-2026-74469	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public SCTP diagnostics privilege-escalation exploit; dedicated LinPEAS check handles prerequisites
+CVE-2026-74480	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-74581	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-74597	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-80530	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public XFS privilege-escalation exploit; dedicated LinPEAS check handles filesystem prerequisites
+CVE-2026-80714	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public kernel privilege-escalation exploit; no stable matcher added
+CVE-2026-80844	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public AH6/XFRM privilege-escalation exploit; no stable matcher added
+CVE-2026-80977	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token in a public Open vSwitch page-cache privilege-escalation chain; dedicated LinPEAS check handles prerequisites
+CVE-2026-81000	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token with a public TUN/TAP privilege-escalation exploit; no stable matcher added
+CVE-2026-89487	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token in a public Open vSwitch page-cache privilege-escalation chain; dedicated LinPEAS check handles prerequisites
+CVE-2026-89775	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token for a KVM/arm64 guest-to-host escape and local privilege escalation; no stable matcher added
+CVE-2026-90049	catalog_reference_only	9999.9999.9999		0	Reference-only CVE token in a public Open vSwitch page-cache privilege-escalation chain; dedicated LinPEAS check handles prerequisites
+EOF_DATA_26
+)"
 
 TIP_DOCKER_ROOTLESS="In rootless mode privilege escalation to root will not be possible."
 
@@ -1831,10 +1919,456 @@ if [ "$(ps auxwww 2>/dev/null | wc -l 2>/dev/null)" -lt 8 ]; then
   NOUSEPS="1"
 fi
 
+TIMEOUT="$(command -v timeout 2>/dev/null || echo -n '')"
+
+sudoVB1=" \*|env_keep\W*\+=.*LD_PRELOAD|env_keep\W*\+=.*LD_LIBRARY_PATH|env_keep\W*\+=.*BASH_ENV|env_keep\W*\+=.* ENV|env_keep\W*\+=.*PATH|!env_reset|!requiretty|[^a-zA-Z0-9]7z$|[^a-zA-Z0-9]R$|aa-exec$|[^a-zA-Z0-9]ab$|[^a-zA-Z0-9]acr$|alpine$|ansible-playbook$|ansible-test$|aoss$|apache2$|apache2ctl$|apt-get$|aptitude$|[^a-zA-Z0-9]ar$|arch-nspawn$|aria2c$|[^a-zA-Z0-9]arj$|[^a-zA-Z0-9]arp$|[^a-zA-Z0-9]as$|ascii-xfr$|ascii85$|[^a-zA-Z0-9]ash$|aspell$|asterisk$|[^a-zA-Z0-9]at$|atobm$|autoconf$|autoheader$|autoreconf$|[^a-zA-Z0-9]aws$|base32$|base58$|base64$|basenc$|basez$|bash$|bashbug$|batcat$|bbot$|[^a-zA-Z0-9]bc$|bconsole$|[^a-zA-Z0-9]bee$|borg$|bpftrace$|bridge$|bundle$|busctl$|busybox$|byebug$|bzip2$|cabal$|cancel$|capsh$|cargo$|[^a-zA-Z0-9]cat$|cdist$|certbot$|chattr$|check_by_ssh$|check_cups$|check_log$|check_memory$|check_raid$|check_ssl_cert$|check_statusfile$|chmod$|choom$|chown$|chroot$|chrt$|clamscan$|clisp$|cmake$|[^a-zA-Z0-9]cmp$|cobc$|code$|codex$|column$|comm$|composer$|cowsay$|cowthink$|[^a-zA-Z0-9]cp$|cpan$|cpio$|cpulimit$|crash$|crontab$|[^a-zA-Z0-9]csh$|csplit$|csvtool$|[^a-zA-Z0-9]ctr$|cupsfilter$|curl$|[^a-zA-Z0-9]cut$|dash$|date$|[^a-zA-Z0-9]dc$|[^a-zA-Z0-9]dd$|debugfs$|dhclient$|dialog$|diff$|[^a-zA-Z0-9]dig$|distcc$|dmesg$|dmsetup$|[^a-zA-Z0-9]dnf$|dnsmasq$|doas$|docker$|dos2unix$|dosbox$|dotnet$|dpkg$|dstat$|dvips$|easy_install$|easyrsa$|[^a-zA-Z0-9]eb$|[^a-zA-Z0-9]ed$|efax$|egrep$|elvish$|emacs$|enscript$|[^a-zA-Z0-9]env$|[^a-zA-Z0-9]eqn$|espeak$|[^a-zA-Z0-9]ex$|exiftool$|expand$|expect$|facter$|fail2ban-client$|fastfetch$|ffmpeg$|fgrep$|file$|find$|finger$|firejail$|fish$|flock$|[^a-zA-Z0-9]fmt$|fold$|forge$|fping$|[^a-zA-Z0-9]ftp$|[^a-zA-Z0-9]fzf$|gawk$|[^a-zA-Z0-9]gcc$|gcloud$|gcore$|[^a-zA-Z0-9]gdb$|[^a-zA-Z0-9]gem$|genie$|genisoimage$|getent$|[^a-zA-Z0-9]ghc$|ghci$|gimp$|ginsh$|[^a-zA-Z0-9]git$|gnuplot$|[^a-zA-Z0-9]go$|[^a-zA-Z0-9]grc$|grep$|gtester$|guile$|gzip$|hashcat$|head$|hexdump$|[^a-zA-Z0-9]hg$|highlight$|hping3$|iconv$|iftop$|install$|ionice$|[^a-zA-Z0-9]ip$|iptables-save$|[^a-zA-Z0-9]irb$|ispell$|java$|[^a-zA-Z0-9]jjs$|[^a-zA-Z0-9]joe$|join$|journalctl$|[^a-zA-Z0-9]jq$|jrunscript$|jshell$|jtag$|julia$|knife$|ksshell$|[^a-zA-Z0-9]ksu$|kubectl$|last$|latex$|latexmk$|ld.so$|ldconfig$|less$|lftp$|links$|[^a-zA-Z0-9]ln$|loginctl$|logrotate$|logsave$|look$|[^a-zA-Z0-9]lp$|ltrace$|[^a-zA-Z0-9]lua$|lualatex$|luatex$|lwp-download$|lwp-request$|[^a-zA-Z0-9]lxd$|[^a-zA-Z0-9]m4$|mail$|make$|[^a-zA-Z0-9]man$|mawk$|minicom$|more$"
+sudoVB2="mosh-server$|mosquitto$|mount$|msfconsole$|msgattrib$|msgcat$|msgconv$|msgfilter$|msgmerge$|msguniq$|[^a-zA-Z0-9]mtr$|multitime$|mutt$|[^a-zA-Z0-9]mv$|mypy$|mysql$|nano$|nasm$|[^a-zA-Z0-9]nc$|ncdu$|ncftp$|needrestart$|neofetch$|[^a-zA-Z0-9]nft$|nginx$|nice$|[^a-zA-Z0-9]nl$|[^a-zA-Z0-9]nm$|nmap$|node$|nohup$|[^a-zA-Z0-9]npm$|nroff$|nsenter$|ntpdate$|octave$|[^a-zA-Z0-9]od$|opencode$|openssl$|openvpn$|openvt$|opkg$|pandoc$|passwd$|paste$|[^a-zA-Z0-9]pax$|[^a-zA-Z0-9]pdb$|pdflatex$|pdftex$|perf$|perl$|perlbug$|pexec$|[^a-zA-Z0-9]pg$|[^a-zA-Z0-9]php$|[^a-zA-Z0-9]pic$|pidstat$|[^a-zA-Z0-9]pip$|pipx$|pkexec$|[^a-zA-Z0-9]pkg$|plymouth$|podman$|poetry$|posh$|[^a-zA-Z0-9]pr$|procmail$|[^a-zA-Z0-9]pry$|psftp$|psql$|[^a-zA-Z0-9]ptx$|puppet$|pwsh$|pygmentize$|pyright$|python$|qpdf$|rake$|ranger$|[^a-zA-Z0-9]rc$|readelf$|redcarpet$|redis$|restic$|[^a-zA-Z0-9]rev$|rlogin$|rlwrap$|[^a-zA-Z0-9]rpm$|rpmdb$|rpmquery$|rpmverify$|rsync$|rsyslogd$|rtorrent$|ruby$|run-mailcap$|run-parts$|runscript$|rustc$|rustdoc$|rustfmt$|rustup$|sash$|scanmem$|[^a-zA-Z0-9]scp$|screen$|script$|scrot$|[^a-zA-Z0-9]sed$|service$|setarch$|setcap$|setfacl$|setlock$|sftp$|[^a-zA-Z0-9]sg$|shred$|shuf$|slsh$|smbclient$|snap$|socat$|socket$|soelim$|softlimit$|sort$|split$|sqlite3$|sqlmap$|[^a-zA-Z0-9]ss$|[^a-zA-Z0-9]ssh$|ssh-agent$|ssh-copy-id$|ssh-keygen$|ssh-keyscan$|sshfs$|sshpass$|sshuttle$|start-stop-daemon$|stdbuf$|strace$|strings$|[^a-zA-Z0-9]su$|sudo$|sysctl$|systemctl$|systemd-resolve$|systemd-run$|[^a-zA-Z0-9]tac$|tail$|tailscale$|[^a-zA-Z0-9]tar$|task$|taskset$|tasksh$|[^a-zA-Z0-9]tbl$|tclsh$|tcpdump$|tcsh$|tdbtool$|[^a-zA-Z0-9]tee$|telnet$|terraform$|[^a-zA-Z0-9]tex$|tftp$|[^a-zA-Z0-9]tic$|time$|timedatectl$|timeout$|tmate$|tmux$|[^a-zA-Z0-9]top$|torify$|torsocks$|troff$|[^a-zA-Z0-9]tsc$|tshark$|[^a-zA-Z0-9]ul$|unexpand$|uniq$|unshare$|unsquashfs$|unzip$|update-alternatives$|urlget$|uuencode$|[^a-zA-Z0-9]uv$|vagrant$|valgrind$|varnishncsa$|[^a-zA-Z0-9]vi$|vigr$|[^a-zA-Z0-9]vim$|vipw$|virsh$|volatility$|[^a-zA-Z0-9]w3m$|wall$|watch$|[^a-zA-Z0-9]wc$|wg-quick$|wget$|whiptail$|whois$|wireshark$|wish$|xargs$|xdg-user-dir$|xdotool$|xmodmap$|xmore$|xpad$|[^a-zA-Z0-9]xxd$|[^a-zA-Z0-9]xz$|yarn$|yash$|yelp$|yt-dlp$|[^a-zA-Z0-9]yum$|zathura$|zcat$|zgrep$|[^a-zA-Z0-9]zic$|[^a-zA-Z0-9]zip$|zless$|[^a-zA-Z0-9]zsh$|zsoelim$|zypper$"
+
 
 
 
 # Functions
+
+print_info(){
+  printf "${BLUE}╚ ${ITALIC_BLUE}$1\n"$NC
+}
+
+ns53264_kernel_status() {
+  ns53264_kernel="$1"
+  ns53264_base="${ns53264_kernel%%-*}"
+  ns53264_major="$(printf '%s' "$ns53264_base" | cut -d. -f1)"
+  ns53264_minor="$(printf '%s' "$ns53264_base" | cut -d. -f2)"
+  ns53264_patch="$(printf '%s' "$ns53264_base" | cut -d. -f3)"
+  [ -n "$ns53264_patch" ] || ns53264_patch=0
+  ns53264_rc="$(printf '%s' "$ns53264_kernel" | sed -n 's/.*-rc\([0-9][0-9]*\).*/\1/p')"
+  case "$ns53264_major:$ns53264_minor:$ns53264_patch" in
+    *[!0-9:]*|::*|*:|:*) echo unknown; return ;;
+  esac
+  if [ "$ns53264_major" -lt 4 ] \
+    || { [ "$ns53264_major" -eq 4 ] && [ "$ns53264_minor" -lt 14 ]; }; then
+    echo predates
+    return
+  fi
+  if [ "$ns53264_major" -gt 7 ] \
+    || { [ "$ns53264_major" -eq 7 ] && [ "$ns53264_minor" -gt 1 ]; }; then
+    echo fixed
+    return
+  fi
+  if [ "$ns53264_major" -eq 7 ] && [ "$ns53264_minor" -eq 1 ]; then
+    if [ -n "$ns53264_rc" ] && [ "$ns53264_rc" -lt 7 ]; then
+      echo affected
+    else
+      echo fixed
+    fi
+    return
+  fi
+  case "$ns53264_major.$ns53264_minor" in
+    5.10) [ "$ns53264_patch" -ge 259 ] && echo fixed || echo affected ;;
+    5.15) [ "$ns53264_patch" -ge 210 ] && echo fixed || echo affected ;;
+    6.1)  [ "$ns53264_patch" -ge 176 ] && echo fixed || echo affected ;;
+    6.6)  [ "$ns53264_patch" -ge 143 ] && echo fixed || echo affected ;;
+    6.12) [ "$ns53264_patch" -ge 94 ] && echo fixed || echo affected ;;
+    6.18) [ "$ns53264_patch" -ge 36 ] && echo fixed || echo affected ;;
+    7.0)  [ "$ns53264_patch" -ge 13 ] && echo fixed || echo affected ;;
+    *) echo affected ;;
+  esac
+}
+ns53264_module_is_disabled() {
+  ns53264_mod="$1"
+  for ns53264_rule in \
+    "${ns53264_root}"etc/modprobe.d/*.conf \
+    "${ns53264_root}"run/modprobe.d/*.conf \
+    "${ns53264_root}"usr/lib/modprobe.d/*.conf \
+    "${ns53264_root}"lib/modprobe.d/*.conf; do
+    [ -r "$ns53264_rule" ] || continue
+    grep -Eq "^[[:space:]]*install[[:space:]]+${ns53264_mod}[[:space:]]+(/usr)?/bin/(true|false)([[:space:]#]|$)" "$ns53264_rule" 2>/dev/null \
+      && return 0
+  done
+  return 1
+}
+ns53264_module_state() {
+  ns53264_mod="$1"
+  ns53264_cfg="$2"
+  ns53264_mod_state="unknown"
+  if printf '%s\n' "$ns53264_cfg_data" | grep -q "^${ns53264_cfg}=y$"; then
+    ns53264_mod_state="built-in"
+  elif printf '%s\n' "$ns53264_cfg_data" | grep -q "^${ns53264_cfg}=m$"; then
+    ns53264_mod_state="module"
+  elif printf '%s\n' "$ns53264_cfg_data" | grep -Eq "^# ${ns53264_cfg} is not set$|^${ns53264_cfg}=n$"; then
+    ns53264_mod_state="disabled"
+  fi
+  if [ -d "${ns53264_root}sys/module/${ns53264_mod}" ] \
+    || grep -q "^${ns53264_mod}[[:space:]]" "${ns53264_root}proc/modules" 2>/dev/null; then
+    ns53264_mod_state="loaded"
+  elif [ "$ns53264_mod_state" = "unknown" ] \
+    && grep -Eq "(^|/)${ns53264_mod}\.ko(\.(gz|xz|zst))?:" "$ns53264_modules_dep" 2>/dev/null; then
+    ns53264_mod_state="module"
+  elif [ "$ns53264_mod_state" = "unknown" ] \
+    && grep -Eq "(^|/)${ns53264_mod}\.ko(\.(gz|xz|zst))?$" "$ns53264_modules_builtin" 2>/dev/null; then
+    ns53264_mod_state="built-in"
+  fi
+  if [ "$ns53264_mod_state" = "module" ]; then
+    if [ "$ns53264_modules_disabled" = "1" ] || ns53264_module_is_disabled "$ns53264_mod"; then
+      ns53264_mod_state="unavailable"
+    fi
+  fi
+  printf '%s' "$ns53264_mod_state"
+}
+ns53264_running_package_is_fixed() {
+  ns53264_fixed_pkg="no"
+  ns53264_package=""
+  ns53264_package_source=""
+  ns53264_package_version=""
+  # Package-manager queries only describe the live root.  For an alternate
+  # ROOT_FOLDER, retain the conservative upstream-version result.
+  [ "$ns53264_root" = "/" ] || return 1
+  if command -v dpkg-query >/dev/null 2>&1; then
+    ns53264_package="$(dpkg-query -S "/boot/vmlinuz-$ns53264_kernel" 2>/dev/null | sed 's/: .*//' | head -n1)"
+    if [ -z "$ns53264_package" ]; then
+      ns53264_package="$(dpkg-query -S "/lib/modules/$ns53264_kernel" 2>/dev/null | sed 's/: .*//' | head -n1)"
+    fi
+    if [ -n "$ns53264_package" ]; then
+      ns53264_package_version="$(dpkg-query -W -f='$''{Version}\n' "$ns53264_package" 2>/dev/null | head -n1)"
+      ns53264_package_source="$(dpkg-query -W -f='$''{source:Package}\n' "$ns53264_package" 2>/dev/null | head -n1 | sed 's/^src://')"
+      for ns53264_rule in /usr/share/doc/"$ns53264_package"/changelog*; do
+        [ -r "$ns53264_rule" ] || continue
+        case "$ns53264_rule" in
+          *.gz) command -v gzip >/dev/null 2>&1 && gzip -cd "$ns53264_rule" 2>/dev/null ;;
+          *) cat "$ns53264_rule" 2>/dev/null ;;
+        esac
+      done | grep -Eiq 'CVE-2026-53264|5057e1aca011|net/sched: act_api: use RCU with deferred freeing' \
+        && ns53264_fixed_pkg="yes"
+      # Debian Security Tracker fixed source-package versions.
+      if [ "$ns53264_fixed_pkg" = "no" ] && [ "$ns53264_os_id" = "debian" ] \
+        && command -v dpkg >/dev/null 2>&1; then
+        case "$ns53264_codename:$ns53264_package_source" in
+          bullseye:linux)
+            dpkg --compare-versions "$ns53264_package_version" ge '5.10.259-1' && ns53264_fixed_pkg="yes"
+            ;;
+          bullseye:linux-6.1)
+            dpkg --compare-versions "$ns53264_package_version" ge '6.1.176-1~deb11u1' && ns53264_fixed_pkg="yes"
+            ;;
+          bookworm:linux)
+            dpkg --compare-versions "$ns53264_package_version" ge '6.1.176-1' && ns53264_fixed_pkg="yes"
+            ;;
+          trixie:linux)
+            dpkg --compare-versions "$ns53264_package_version" ge '6.12.94-1' && ns53264_fixed_pkg="yes"
+            ;;
+        esac
+      fi
+      # Canonical lists this standard Resolute kernel package as fixed.
+      if [ "$ns53264_fixed_pkg" = "no" ] && [ "$ns53264_os_id" = "ubuntu" ] \
+        && [ "$ns53264_codename" = "resolute" ] && [ "$ns53264_package_source" = "linux" ] \
+        && command -v dpkg >/dev/null 2>&1; then
+        dpkg --compare-versions "$ns53264_package_version" ge '7.0.0-31.31' \
+          && ns53264_fixed_pkg="yes"
+      fi
+    fi
+  fi
+  if [ "$ns53264_fixed_pkg" = "no" ] && command -v rpm >/dev/null 2>&1; then
+    ns53264_package="$(rpm -q --whatprovides "kernel-uname-r = $ns53264_kernel" 2>/dev/null | head -n1)"
+    case "$ns53264_package" in
+      ''|no\ package*) ;;
+      *)
+        ns53264_package_version="$(rpm -q --qf '%{VERSION}-%{RELEASE}\n' "$ns53264_package" 2>/dev/null | head -n1)"
+        rpm -q --changelog "$ns53264_package" 2>/dev/null \
+          | grep -Eiq 'CVE-2026-53264|5057e1aca011|net/sched: act_api: use RCU with deferred freeing' \
+          && ns53264_fixed_pkg="yes"
+        ;;
+    esac
+  fi
+  [ "$ns53264_fixed_pkg" = "yes" ]
+}
+checkNetSchedCVE202653264() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  ns53264_root="${ROOT_FOLDER:-/}"
+  case "$ns53264_root" in
+    */) ;;
+    *) ns53264_root="${ns53264_root}/" ;;
+  esac
+  ns53264_kernel="$(cat "${ns53264_root}proc/sys/kernel/osrelease" 2>/dev/null)"
+  [ -n "$ns53264_kernel" ] || ns53264_kernel="$(uname -r 2>/dev/null)"
+  ns53264_status="$(ns53264_kernel_status "$ns53264_kernel")"
+  [ "$ns53264_status" = "affected" ] || return 0
+  ns53264_os_release="${ns53264_root}etc/os-release"
+  ns53264_os_id="$(sed -nE 's/^ID="?([^" ]+)"?$/\1/p' "$ns53264_os_release" 2>/dev/null | head -n1)"
+  ns53264_codename="$(sed -nE 's/^VERSION_CODENAME="?([^" ]+)"?$/\1/p' "$ns53264_os_release" 2>/dev/null | head -n1)"
+  ns53264_running_package_is_fixed && return 0
+  ns53264_cfg=""
+  for ns53264_cfg in \
+    "${ns53264_root}proc/config.gz" \
+    "${ns53264_root}boot/config-${ns53264_kernel}" \
+    "${ns53264_root}lib/modules/${ns53264_kernel}/config" \
+    "${ns53264_root}lib/modules/${ns53264_kernel}/build/.config" \
+    "${ns53264_root}usr/lib/modules/${ns53264_kernel}/build/.config"; do
+    [ -r "$ns53264_cfg" ] && break
+    ns53264_cfg=""
+  done
+  ns53264_cfg_data=""
+  if [ -n "$ns53264_cfg" ]; then
+    case "$ns53264_cfg" in
+      *.gz)
+        if command -v gzip >/dev/null 2>&1; then
+          ns53264_cfg_data="$(gzip -cd "$ns53264_cfg" 2>/dev/null | grep -E '^(CONFIG_USER_NS|CONFIG_NET_ACT_GACT|CONFIG_NET_CLS_FLOWER)=|^# (CONFIG_USER_NS|CONFIG_NET_ACT_GACT|CONFIG_NET_CLS_FLOWER) is not set$')"
+        fi
+        ;;
+      *)
+        ns53264_cfg_data="$(grep -E '^(CONFIG_USER_NS|CONFIG_NET_ACT_GACT|CONFIG_NET_CLS_FLOWER)=|^# (CONFIG_USER_NS|CONFIG_NET_ACT_GACT|CONFIG_NET_CLS_FLOWER) is not set$' "$ns53264_cfg" 2>/dev/null)"
+        ;;
+    esac
+  fi
+  if printf '%s\n' "$ns53264_cfg_data" | grep -Eq '^# CONFIG_USER_NS is not set$|^CONFIG_USER_NS=n$'; then
+    return 0
+  fi
+  ns53264_userns="unknown"
+  if printf '%s\n' "$ns53264_cfg_data" | grep -q '^CONFIG_USER_NS=y$'; then
+    ns53264_userns="enabled"
+  fi
+  if [ -r "${ns53264_root}proc/sys/user/max_user_namespaces" ]; then
+    ns53264_rule="$(cat "${ns53264_root}proc/sys/user/max_user_namespaces" 2>/dev/null)"
+    case "$ns53264_rule" in
+      ''|*[!0-9]*) ;;
+      0) return 0 ;;
+      *) ns53264_userns="enabled" ;;
+    esac
+  fi
+  if [ -r "${ns53264_root}proc/sys/kernel/unprivileged_userns_clone" ]; then
+    ns53264_rule="$(cat "${ns53264_root}proc/sys/kernel/unprivileged_userns_clone" 2>/dev/null)"
+    [ "$ns53264_rule" = "0" ] && return 0
+    [ "$ns53264_rule" = "1" ] && ns53264_userns="enabled"
+  fi
+  ns53264_modules_dep="${ns53264_root}lib/modules/${ns53264_kernel}/modules.dep"
+  ns53264_modules_builtin="${ns53264_root}lib/modules/${ns53264_kernel}/modules.builtin"
+  ns53264_modules_disabled="$(cat "${ns53264_root}proc/sys/kernel/modules_disabled" 2>/dev/null)"
+  ns53264_gact="$(ns53264_module_state act_gact CONFIG_NET_ACT_GACT)"
+  ns53264_flower="$(ns53264_module_state cls_flower CONFIG_NET_CLS_FLOWER)"
+  case "$ns53264_gact:$ns53264_flower" in
+    *disabled*|*unavailable*) return 0 ;;
+  esac
+  print_3title "net/sched action UAF exposure (CVE-2026-53264)" "T1068"
+  print_info "https://www.cve.org/CVERecord?id=CVE-2026-53264"
+  if [ "$ns53264_userns" = "enabled" ] \
+    && [ "$ns53264_gact" != "unknown" ] && [ "$ns53264_flower" != "unknown" ]; then
+    echo "HIGH-RISK: potentially vulnerable kernel $ns53264_kernel with unprivileged user namespaces and the required traffic-control components reachable" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  else
+    echo "Potential CVE-2026-53264 exposure on kernel $ns53264_kernel; one or more prerequisites could not be confirmed" | sed -${E} "s,.*,${SED_YELLOW},"
+  fi
+  echo "Prerequisites: user namespaces: $ns53264_userns; act_gact: $ns53264_gact; cls_flower: $ns53264_flower" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  if [ -n "$ns53264_package" ]; then
+    echo "Running kernel package: $ns53264_package${ns53264_package_version:+ ($ns53264_package_version)}; no local fix marker or known fixed package boundary was found"
+  else
+    echo "Running kernel package could not be identified; vendor backports must be verified"
+  fi
+  echo "The public exploit is build-specific. Install the vendor kernel update; disabling unprivileged user namespaces is only a configuration mitigation."
+}
+
+ds74469_kernel_is_affected() {
+  ds74469_kernel="$1"
+  ds74469_base="${ds74469_kernel%%-*}"
+  ds74469_major="$(printf '%s' "$ds74469_base" | cut -d. -f1)"
+  ds74469_minor="$(printf '%s' "$ds74469_base" | cut -d. -f2)"
+  ds74469_patch="$(printf '%s' "$ds74469_base" | cut -d. -f3)"
+  [ -n "$ds74469_patch" ] || ds74469_patch=0
+  ds74469_rc="$(printf '%s' "$ds74469_kernel" | sed -n 's/.*-rc\([0-9][0-9]*\).*/\1/p')"
+  case "$ds74469_major:$ds74469_minor:$ds74469_patch" in
+    *[!0-9:]*|::*|*:|:*) return 1 ;;
+  esac
+  if [ "$ds74469_major" -lt 4 ] \
+    || { [ "$ds74469_major" -eq 4 ] && [ "$ds74469_minor" -lt 7 ]; }; then
+    return 1
+  fi
+  if [ "$ds74469_major" -gt 7 ] \
+    || { [ "$ds74469_major" -eq 7 ] && [ "$ds74469_minor" -gt 2 ]; }; then
+    return 1
+  fi
+  if [ "$ds74469_major" -eq 7 ] && [ "$ds74469_minor" -eq 2 ]; then
+    [ -n "$ds74469_rc" ] && [ "$ds74469_rc" -lt 6 ] && return 0
+    return 1
+  fi
+  case "$ds74469_major.$ds74469_minor" in
+    5.10) [ "$ds74469_patch" -lt 265 ] ;;
+    5.15) [ "$ds74469_patch" -lt 216 ] ;;
+    6.1)  [ "$ds74469_patch" -lt 183 ] ;;
+    6.6)  [ "$ds74469_patch" -lt 151 ] ;;
+    6.12) [ "$ds74469_patch" -lt 103 ] ;;
+    6.18) [ "$ds74469_patch" -lt 44 ] ;;
+    7.1)  [ "$ds74469_patch" -lt 8 ] ;;
+    *) return 0 ;;
+  esac
+}
+ds74469_module_is_disabled() {
+  ds74469_mod="$1"
+  for ds74469_rule in \
+    "${ds74469_root}"etc/modprobe.d/*.conf \
+    "${ds74469_root}"run/modprobe.d/*.conf \
+    "${ds74469_root}"usr/lib/modprobe.d/*.conf \
+    "${ds74469_root}"lib/modprobe.d/*.conf; do
+    [ -r "$ds74469_rule" ] || continue
+    grep -Eq "^[[:space:]]*install[[:space:]]+${ds74469_mod}[[:space:]]+(/usr)?/bin/(true|false)([[:space:]#]|$)" "$ds74469_rule" 2>/dev/null \
+      && return 0
+  done
+  return 1
+}
+checkDiagSpillCVE202674469() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  ds74469_root="${ROOT_FOLDER:-/}"
+  case "$ds74469_root" in
+    */) ;;
+    *) ds74469_root="${ds74469_root}/" ;;
+  esac
+  ds74469_kernel="$(cat "${ds74469_root}proc/sys/kernel/osrelease" 2>/dev/null)"
+  [ "$ds74469_kernel" ] || ds74469_kernel="$(uname -r 2>/dev/null)"
+  ds74469_kernel_is_affected "$ds74469_kernel" || return 0
+  ds74469_sctp_state=""
+  ds74469_diag_state=""
+  if [ -d "${ds74469_root}sys/module/sctp" ] \
+    || grep -q '^sctp[[:space:]]' "${ds74469_root}proc/modules" 2>/dev/null; then
+    ds74469_sctp_state="loaded"
+  fi
+  if [ -d "${ds74469_root}sys/module/sctp_diag" ] \
+    || grep -q '^sctp_diag[[:space:]]' "${ds74469_root}proc/modules" 2>/dev/null; then
+    ds74469_diag_state="loaded"
+  fi
+  ds74469_config=""
+  for ds74469_config in \
+    "${ds74469_root}proc/config.gz" \
+    "${ds74469_root}boot/config-${ds74469_kernel}" \
+    "${ds74469_root}lib/modules/${ds74469_kernel}/config"; do
+    [ -r "$ds74469_config" ] && break
+    ds74469_config=""
+  done
+  ds74469_config_data=""
+  if [ "$ds74469_config" ]; then
+    case "$ds74469_config" in
+      *.gz)
+        if command -v gzip >/dev/null 2>&1; then
+          ds74469_config_data="$(gzip -cd "$ds74469_config" 2>/dev/null | grep -E '^(CONFIG_IP_SCTP|CONFIG_INET_SCTP_DIAG)=')"
+        fi
+        ;;
+      *) ds74469_config_data="$(grep -E '^(CONFIG_IP_SCTP|CONFIG_INET_SCTP_DIAG)=' "$ds74469_config" 2>/dev/null)" ;;
+    esac
+  fi
+  if [ -z "$ds74469_sctp_state" ] \
+    && printf '%s\n' "$ds74469_config_data" | grep -q '^CONFIG_IP_SCTP=y$'; then
+    ds74469_sctp_state="built-in"
+  fi
+  if [ -z "$ds74469_diag_state" ] \
+    && printf '%s\n' "$ds74469_config_data" | grep -q '^CONFIG_INET_SCTP_DIAG=y$'; then
+    ds74469_diag_state="built-in"
+  fi
+  ds74469_modules_dep="${ds74469_root}lib/modules/${ds74469_kernel}/modules.dep"
+  ds74469_modules_builtin="${ds74469_root}lib/modules/${ds74469_kernel}/modules.builtin"
+  if [ -z "$ds74469_sctp_state" ] \
+    && grep -Eq '(^|/)sctp\.ko(\.(gz|xz|zst))?:' "$ds74469_modules_dep" 2>/dev/null; then
+    ds74469_sctp_state="module"
+  fi
+  if [ -z "$ds74469_diag_state" ] \
+    && grep -Eq '(^|/)sctp_diag\.ko(\.(gz|xz|zst))?:' "$ds74469_modules_dep" 2>/dev/null; then
+    ds74469_diag_state="module"
+  fi
+  if [ -z "$ds74469_sctp_state" ] \
+    && grep -Eq '(^|/)sctp\.ko(\.(gz|xz|zst))?$' "$ds74469_modules_builtin" 2>/dev/null; then
+    ds74469_sctp_state="built-in"
+  fi
+  if [ -z "$ds74469_diag_state" ] \
+    && grep -Eq '(^|/)sctp_diag\.ko(\.(gz|xz|zst))?$' "$ds74469_modules_builtin" 2>/dev/null; then
+    ds74469_diag_state="built-in"
+  fi
+  [ "$ds74469_sctp_state" ] && [ "$ds74469_diag_state" ] || return 0
+  ds74469_modules_disabled="$(cat "${ds74469_root}proc/sys/kernel/modules_disabled" 2>/dev/null)"
+  if [ "$ds74469_modules_disabled" = "1" ]; then
+    [ "$ds74469_sctp_state" = "module" ] && return 0
+    [ "$ds74469_diag_state" = "module" ] && return 0
+  fi
+  ds74469_disabled=""
+  if [ "$ds74469_sctp_state" = "module" ] && ds74469_module_is_disabled sctp; then
+    ds74469_disabled="yes"
+  fi
+  if [ "$ds74469_diag_state" = "module" ] && ds74469_module_is_disabled sctp_diag; then
+    ds74469_disabled="yes"
+  fi
+  [ "$ds74469_disabled" ] && return 0
+  print_3title "DiagSpill SCTP kernel exposure (CVE-2026-74469)" "T1068"
+  print_info "https://access.redhat.com/security/vulnerabilities/RHSB-2026-011"
+  echo "Potentially vulnerable kernel $ds74469_kernel with SCTP diagnostics reachable (sctp: $ds74469_sctp_state; sctp_diag: $ds74469_diag_state)" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  echo "Local exploitation needs no capability or unprivileged user namespace; verify vendor backports" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  echo "Mitigation: update the kernel, or hard-disable both sctp and sctp_diag if SCTP is unused"
+}
+
+cs46243_kernel_is_fixed() {
+  cs46243_kernel="${1%%-*}"
+  cs46243_major="$(printf '%s' "$cs46243_kernel" | cut -d. -f1)"
+  cs46243_minor="$(printf '%s' "$cs46243_kernel" | cut -d. -f2)"
+  cs46243_patch="$(printf '%s' "$cs46243_kernel" | cut -d. -f3)"
+  case "$cs46243_major:$cs46243_minor:$cs46243_patch" in
+    *[!0-9:]*|::*|*:|:*) return 1 ;;
+  esac
+  [ "$cs46243_major" -gt 7 ] && return 0
+  if [ "$cs46243_major" -eq 7 ]; then
+    [ "$cs46243_minor" -ge 1 ] && return 0
+    [ "$cs46243_minor" -eq 0 ] && [ "$cs46243_patch" -ge 11 ] && return 0
+    return 1
+  fi
+  [ "$cs46243_major" -lt 2 ] && return 0
+  if [ "$cs46243_major" -eq 2 ]; then
+    [ "$cs46243_minor" -lt 6 ] && return 0
+    [ "$cs46243_minor" -eq 6 ] && [ "$cs46243_patch" -lt 24 ] && return 0
+    return 1
+  fi
+  case "$cs46243_major.$cs46243_minor" in
+    5.10) [ "$cs46243_patch" -ge 258 ] ;;
+    5.15) [ "$cs46243_patch" -ge 209 ] ;;
+    6.1) [ "$cs46243_patch" -ge 175 ] ;;
+    6.6) [ "$cs46243_patch" -ge 142 ] ;;
+    6.12) [ "$cs46243_patch" -ge 92 ] ;;
+    6.18) [ "$cs46243_patch" -ge 34 ] ;;
+    *) return 1 ;;
+  esac
+}
+checkCIFSwitchCVE202646243() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  cs46243_root="${ROOT_FOLDER:-/}"
+  case "$cs46243_root" in
+    */) ;;
+    *) cs46243_root="${cs46243_root}/" ;;
+  esac
+  cs46243_modules="${cs46243_root}proc/modules"
+  if ! [ -d "${cs46243_root}sys/module/cifs" ]; then
+    [ -r "$cs46243_modules" ] && grep -q '^cifs[[:space:]]' "$cs46243_modules" 2>/dev/null || return 0
+  fi
+  cs46243_config=""
+  cs46243_helper=""
+  # request-key reads the drop-in directory before the main file.
+  for cs46243_config in "${cs46243_root}"etc/request-key.d/*.conf "${cs46243_root}etc/request-key.conf"; do
+    [ -r "$cs46243_config" ] || continue
+    cs46243_helper="$(awk '$1 == "create" && $2 == "cifs.spnego" && $5 ~ /(^|\/)cifs\.upcall$/ { print $5; exit }' "$cs46243_config" 2>/dev/null)"
+    [ "$cs46243_helper" ] && break
+  done
+  [ "$cs46243_helper" ] || return 0
+  case "$cs46243_helper" in
+    /*) cs46243_helper_host="${cs46243_root}${cs46243_helper#/}" ;;
+    *) cs46243_helper_host="$cs46243_helper" ;;
+  esac
+  [ -x "$cs46243_helper_host" ] || return 0
+  cs46243_request_key="${cs46243_root}sbin/request-key"
+  [ -x "$cs46243_request_key" ] || return 0
+  cs46243_kallsyms="${cs46243_root}proc/kallsyms"
+  if [ -r "$cs46243_kallsyms" ] && grep -q '[[:space:]]cifs_spnego_key_vet_description' "$cs46243_kallsyms" 2>/dev/null; then
+    return
+  fi
+  cs46243_kernel="$(cat "${cs46243_root}proc/sys/kernel/osrelease" 2>/dev/null)"
+  [ "$cs46243_kernel" ] || cs46243_kernel="$(uname -r 2>/dev/null)"
+  cs46243_kernel_is_fixed "$cs46243_kernel" && return
+  print_3title "CIFSwitch attack chain (CVE-2026-46243)" "T1068"
+  print_info "https://access.redhat.com/security/vulnerabilities/RHSB-2026-005"
+  echo "Loaded CIFS module + active cifs.spnego rule + executable request-key/cifs.upcall helpers" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  echo "Kernel $cs46243_kernel does not expose the upstream cifs.spnego validation marker; vendor backports should be verified" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  echo "Rule: $cs46243_config -> $cs46243_helper"
+}
+
+print_list(){
+  printf ${BLUE}"═╣ $GREEN$1"$NC #There is 1 "═"
+}
 
 cf31_num() {
     printf '%s\n' "$1" | sed 's/[^0-9].*$//; s/^0*//; s/^$/0/'
@@ -2168,12 +2702,24 @@ checkCopyFail() {
     )
 }
 
-print_list(){
-  printf ${BLUE}"═╣ $GREEN$1"$NC #There is 1 "═"
-}
-
 echo_not_found(){
   printf $DG"$1 Not Found\n"$NC
+}
+
+lp_version_lt() {
+  [ -n "$1" ] && [ -n "$2" ] || return 1
+  awk -v lp_a="$1" -v lp_b="$2" 'BEGIN {
+    lp_na = split(lp_a, lp_av, ".")
+    lp_nb = split(lp_b, lp_bv, ".")
+    lp_n = lp_na > lp_nb ? lp_na : lp_nb
+    for (lp_i = 1; lp_i <= lp_n; lp_i++) {
+      lp_ai = lp_av[lp_i] + 0
+      lp_bi = lp_bv[lp_i] + 0
+      if (lp_ai < lp_bi) exit 0
+      if (lp_ai > lp_bi) exit 1
+    }
+    exit 1
+  }'
 }
 
 KERNEL_CVE_EXPL=""
@@ -2377,16 +2923,17 @@ kercve_run_registry() {
             break
         fi
     done
-    KERNEL_CVE_ALL_DATA=$(printf "%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s" \
+    KERNEL_CVE_ALL_DATA=$(printf "%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s" \
         "$KERNEL_CVE_DATA_1" "$KERNEL_CVE_DATA_2" "$KERNEL_CVE_DATA_3" "$KERNEL_CVE_DATA_4" "$KERNEL_CVE_DATA_5" \
         "$KERNEL_CVE_DATA_6" "$KERNEL_CVE_DATA_7" "$KERNEL_CVE_DATA_8" "$KERNEL_CVE_DATA_9" "$KERNEL_CVE_DATA_10" \
         "$KERNEL_CVE_DATA_11" "$KERNEL_CVE_DATA_12" "$KERNEL_CVE_DATA_13" "$KERNEL_CVE_DATA_14" "$KERNEL_CVE_DATA_15" \
         "$KERNEL_CVE_DATA_16" "$KERNEL_CVE_DATA_17" "$KERNEL_CVE_DATA_18" "$KERNEL_CVE_DATA_19" "$KERNEL_CVE_DATA_20" \
-        "$KERNEL_CVE_DATA_21" "$KERNEL_CVE_DATA_22")
+        "$KERNEL_CVE_DATA_21" "$KERNEL_CVE_DATA_22" "$KERNEL_CVE_DATA_23" "$KERNEL_CVE_DATA_24" "$KERNEL_CVE_DATA_25" \
+        "$KERNEL_CVE_DATA_26")
     print_list "Operating system ............. $KERNEL_CVE_KERNEL_OS\n"
     print_list "Kernel release ............... $KERNEL_CVE_KERNEL_RELEASE\n"
     print_list "Comparable version ........... $KERNEL_CVE_KERNEL_VERSION\n"
-    print_list "Data chunk limit ............. max 25 rows per KERNEL_CVE_DATA_* variable (1..22)\n"
+    print_list "Data chunk limit ............. max 25 rows per KERNEL_CVE_DATA_* variable (1..26)\n"
     if [ -n "$KERNEL_CVE_CFG_SOURCE" ]; then
         print_list "Kernel config source ......... $KERNEL_CVE_CFG_SOURCE\n"
     else
@@ -2718,40 +3265,926 @@ checkDirtyFrag() {
     )
 }
 
-checkDockerRootless() {
-  DOCKER_ROOTLESS="No"
-  if docker info 2>/dev/null|grep -q rootless; then
-    DOCKER_ROOTLESS="Yes ($TIP_DOCKER_ROOTLESS)"
+ovspc_kernel_status_for_release() {
+  ovspc_kernel="$1"
+  ovspc_base="${ovspc_kernel%%-*}"
+  ovspc_major="$(printf '%s' "$ovspc_base" | cut -d. -f1)"
+  ovspc_minor="$(printf '%s' "$ovspc_base" | cut -d. -f2)"
+  ovspc_patch="$(printf '%s' "$ovspc_base" | cut -d. -f3)"
+  [ -n "$ovspc_patch" ] || ovspc_patch=0
+  case "$ovspc_major:$ovspc_minor:$ovspc_patch" in
+    *[!0-9:]*|::*|*:|:*) echo "unknown"; return ;;
+  esac
+  # The underlying destructive zerocopy handling predates current kernels.
+  # Old 3.10/3.12 backports are deliberately not flagged: they predate the
+  # shared-frag/ESP consumer that turns this specific bug into the described LPE.
+  if lp_version_lt "$ovspc_base" "3.14.0"; then
+    echo "predates"
+    return
+  fi
+  # All three fixes are present from 7.3-rc1.  On stable branches the last
+  # member of the series (CVE-2026-90049) determines the safe release.
+  if ! lp_version_lt "$ovspc_base" "7.3.0"; then
+    echo "fixed"
+    return
+  fi
+  ovspc_fixed=""
+  case "$ovspc_major.$ovspc_minor" in
+    5.10) [ "$ovspc_patch" -ge 270 ] && ovspc_fixed="yes" ;;
+    5.15) [ "$ovspc_patch" -ge 221 ] && ovspc_fixed="yes" ;;
+    6.1)  [ "$ovspc_patch" -ge 188 ] && ovspc_fixed="yes" ;;
+    6.6)  [ "$ovspc_patch" -ge 157 ] && ovspc_fixed="yes" ;;
+    6.12) [ "$ovspc_patch" -ge 110 ] && ovspc_fixed="yes" ;;
+    6.18) [ "$ovspc_patch" -ge 51 ] && ovspc_fixed="yes" ;;
+    7.2)  [ "$ovspc_patch" -ge 5 ] && ovspc_fixed="yes" ;;
+  esac
+  if [ "$ovspc_fixed" ]; then
+    echo "fixed"
+  else
+    echo "affected"
+  fi
+}
+ovspc_module_state() {
+  ovspc_mod="$1"
+  ovspc_symbol="$2"
+  if [ -d "${ovspc_root}sys/module/${ovspc_mod}" ] \
+    || grep -q "^${ovspc_mod}[[:space:]]" "${ovspc_root}proc/modules" 2>/dev/null; then
+    echo "loaded"
+    return
+  fi
+  if printf '%s\n' "$ovspc_config_data" | grep -q "^${ovspc_symbol}=y$" \
+    || grep -Eq "(^|/)${ovspc_mod}\.ko(\.(gz|xz|zst))?$" "$ovspc_modules_builtin" 2>/dev/null; then
+    echo "built-in"
+    return
+  fi
+  if printf '%s\n' "$ovspc_config_data" | grep -q "^${ovspc_symbol}=m$" \
+    || grep -Eq "(^|/)${ovspc_mod}\.ko(\.(gz|xz|zst))?:" "$ovspc_modules_dep" 2>/dev/null; then
+    echo "module"
+    return
+  fi
+  # modinfo does not load a module.  Only use it for the live root because its
+  # path lookup cannot be redirected reliably to ROOT_FOLDER on all systems.
+  if [ "$ovspc_root" = "/" ] && command -v modinfo >/dev/null 2>&1; then
+    ovspc_candidate="$(modinfo -n "$ovspc_mod" 2>/dev/null)"
+    case "$ovspc_candidate" in
+      "") ;;
+      "(builtin)") echo "built-in"; return ;;
+      *) echo "module"; return ;;
+    esac
+  fi
+  echo "unavailable"
+}
+ovspc_module_is_hard_disabled() {
+  ovspc_mod="$1"
+  for ovspc_rule in \
+    "${ovspc_root}"etc/modprobe.d/*.conf \
+    "${ovspc_root}"run/modprobe.d/*.conf \
+    "${ovspc_root}"usr/lib/modprobe.d/*.conf \
+    "${ovspc_root}"lib/modprobe.d/*.conf; do
+    [ -r "$ovspc_rule" ] || continue
+    grep -Eq "^[[:space:]]*install[[:space:]]+${ovspc_mod}[[:space:]]+(/usr)?/bin/(true|false)([[:space:]#]|$)" "$ovspc_rule" 2>/dev/null \
+      && return 0
+  done
+  return 1
+}
+ovspc_module_is_reachable() {
+  case "$2" in
+    loaded|built-in) return 0 ;;
+    module)
+      [ "$ovspc_modules_disabled" = "1" ] && return 1
+      ovspc_module_is_hard_disabled "$1" && return 1
+      return 0
+      ;;
+  esac
+  return 1
+}
+checkOVSPageCacheCVE2026() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  ovspc_root="${ROOT_FOLDER:-/}"
+  case "$ovspc_root" in
+    */) ;;
+    *) ovspc_root="${ovspc_root}/" ;;
+  esac
+  ovspc_kernel="$(cat "${ovspc_root}proc/sys/kernel/osrelease" 2>/dev/null)"
+  [ "$ovspc_kernel" ] || ovspc_kernel="$(uname -r 2>/dev/null)"
+  ovspc_kernel_status="$(ovspc_kernel_status_for_release "$ovspc_kernel")"
+  print_3title "Open vSwitch forwarded-SKB page-cache LPE (CVE-2026-80977 / CVE-2026-89487 / CVE-2026-90049)" "T1068"
+  print_info "https://blog.doyensec.com/2026/09/17/ovs.html"
+  print_info "https://lore.kernel.org/netdev/4B5CCA6E-2C49-4F86-8C4E-E1BE15C16C0A@doyensec.com/T/#t"
+  case "$ovspc_kernel_status" in
+    fixed)
+      echo "Kernel $ovspc_kernel includes the complete fix series by upstream stable-version comparison" | sed -${E} "s,.*,${SED_GREEN},"
+      return 0
+      ;;
+    predates)
+      echo "Kernel $ovspc_kernel predates the known shared-frag/ESP form of this chain" | sed -${E} "s,.*,${SED_GREEN},"
+      return 0
+      ;;
+    unknown)
+      echo "Kernel release could not be compared; prerequisite exposure is reported without a vulnerability verdict" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+    affected)
+      echo "Kernel $ovspc_kernel is in an upstream affected range; vendor backports may override this result" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+  esac
+  ovspc_config=""
+  for ovspc_candidate in \
+    "${ovspc_root}proc/config.gz" \
+    "${ovspc_root}boot/config-${ovspc_kernel}" \
+    "${ovspc_root}lib/modules/${ovspc_kernel}/config"; do
+    [ -r "$ovspc_candidate" ] && { ovspc_config="$ovspc_candidate"; break; }
+  done
+  ovspc_config_data=""
+  if [ "$ovspc_config" ]; then
+    case "$ovspc_config" in
+      *.gz)
+        if command -v gzip >/dev/null 2>&1; then
+          ovspc_config_data="$(gzip -cd "$ovspc_config" 2>/dev/null | grep -E '^((CONFIG_OPENVSWITCH|CONFIG_INET_ESP|CONFIG_INET6_ESP|CONFIG_XFRM_USER|CONFIG_USER_NS|CONFIG_NET|CONFIG_GENERIC_NETLINK)=|# (CONFIG_OPENVSWITCH|CONFIG_INET_ESP|CONFIG_INET6_ESP|CONFIG_XFRM_USER|CONFIG_USER_NS|CONFIG_NET|CONFIG_GENERIC_NETLINK) is not set)')"
+        fi
+        ;;
+      *)
+        ovspc_config_data="$(grep -E '^((CONFIG_OPENVSWITCH|CONFIG_INET_ESP|CONFIG_INET6_ESP|CONFIG_XFRM_USER|CONFIG_USER_NS|CONFIG_NET|CONFIG_GENERIC_NETLINK)=|# (CONFIG_OPENVSWITCH|CONFIG_INET_ESP|CONFIG_INET6_ESP|CONFIG_XFRM_USER|CONFIG_USER_NS|CONFIG_NET|CONFIG_GENERIC_NETLINK) is not set)' "$ovspc_config" 2>/dev/null)"
+        ;;
+    esac
+  fi
+  ovspc_modules_dep="${ovspc_root}lib/modules/${ovspc_kernel}/modules.dep"
+  ovspc_modules_builtin="${ovspc_root}lib/modules/${ovspc_kernel}/modules.builtin"
+  ovspc_modules_disabled="$(cat "${ovspc_root}proc/sys/kernel/modules_disabled" 2>/dev/null)"
+  ovspc_openvswitch_state="$(ovspc_module_state openvswitch CONFIG_OPENVSWITCH)"
+  ovspc_esp4_state="$(ovspc_module_state esp4 CONFIG_INET_ESP)"
+  ovspc_esp6_state="$(ovspc_module_state esp6 CONFIG_INET6_ESP)"
+  ovspc_xfrm_state="$(ovspc_module_state xfrm_user CONFIG_XFRM_USER)"
+  ovspc_openvswitch_reachable=""
+  ovspc_esp4_reachable=""
+  ovspc_esp6_reachable=""
+  ovspc_xfrm_reachable=""
+  ovspc_module_is_reachable openvswitch "$ovspc_openvswitch_state" && ovspc_openvswitch_reachable="yes"
+  ovspc_module_is_reachable esp4 "$ovspc_esp4_state" && ovspc_esp4_reachable="yes"
+  ovspc_module_is_reachable esp6 "$ovspc_esp6_state" && ovspc_esp6_reachable="yes"
+  ovspc_module_is_reachable xfrm_user "$ovspc_xfrm_state" && ovspc_xfrm_reachable="yes"
+  ovspc_genl_state="unknown"
+  if printf '%s\n' "$ovspc_config_data" | grep -q '^CONFIG_NET=y$' \
+    && printf '%s\n' "$ovspc_config_data" | grep -q '^CONFIG_GENERIC_NETLINK=y$'; then
+    ovspc_genl_state="enabled"
+  elif printf '%s\n' "$ovspc_config_data" | grep -Eq '^# (CONFIG_NET|CONFIG_GENERIC_NETLINK) is not set$'; then
+    ovspc_genl_state="unavailable"
+  elif [ "$ovspc_openvswitch_state" != "unavailable" ]; then
+    # A present OVS datapath depends on generic netlink, even when the running
+    # kernel configuration is not readable to the current user.
+    ovspc_genl_state="inferred enabled"
+  fi
+  if [ "$ovspc_openvswitch_reachable" ]; then
+    echo "Open vSwitch kernel datapath: $ovspc_openvswitch_state and reachable" | sed -${E} "s,.*,${SED_YELLOW},"
+  else
+    echo "Open vSwitch kernel datapath: $ovspc_openvswitch_state or blocked from loading" | sed -${E} "s,.*,${SED_GREEN},"
+  fi
+  echo "OVS generic-netlink support: $ovspc_genl_state"
+  if [ "$ovspc_esp4_reachable$ovspc_esp6_reachable" ]; then
+    echo "ESP in-place-decryption consumer: reachable (esp4: $ovspc_esp4_state; esp6: $ovspc_esp6_state)" | sed -${E} "s,.*,${SED_YELLOW},"
+  else
+    echo "ESP in-place-decryption consumer: unavailable or blocked (esp4: $ovspc_esp4_state; esp6: $ovspc_esp6_state)" | sed -${E} "s,.*,${SED_GREEN},"
+  fi
+  if [ "$ovspc_xfrm_reachable" ]; then
+    echo "XFRM userspace state configuration: $ovspc_xfrm_state and reachable" | sed -${E} "s,.*,${SED_YELLOW},"
+  else
+    echo "XFRM userspace state configuration: $ovspc_xfrm_state or blocked from loading" | sed -${E} "s,.*,${SED_GREEN},"
+  fi
+  ovspc_userns_max="$(cat "${ovspc_root}proc/sys/user/max_user_namespaces" 2>/dev/null)"
+  ovspc_userns_clone="$(cat "${ovspc_root}proc/sys/kernel/unprivileged_userns_clone" 2>/dev/null)"
+  ovspc_apparmor="$(cat "${ovspc_root}proc/sys/kernel/apparmor_restrict_unprivileged_userns" 2>/dev/null)"
+  ovspc_userns_state="unknown"
+  if printf '%s\n' "$ovspc_config_data" | grep -Eq '^(CONFIG_USER_NS=n|# CONFIG_USER_NS is not set)$' \
+    || [ "$ovspc_userns_max" = "0" ] \
+    || [ "$ovspc_userns_clone" = "0" ] \
+    || [ "$ovspc_apparmor" = "1" ]; then
+    ovspc_userns_state="blocked"
+  elif printf '%s\n' "$ovspc_userns_max" | grep -Eq '^[1-9][0-9]*$' \
+    && [ "$ovspc_userns_clone" != "0" ] \
+    && [ "$ovspc_apparmor" != "1" ]; then
+    ovspc_userns_state="enabled"
+  elif printf '%s\n' "$ovspc_config_data" | grep -q '^CONFIG_USER_NS=y$' \
+    && [ "$ovspc_userns_clone" != "0" ] \
+    && [ "$ovspc_apparmor" != "1" ]; then
+    ovspc_userns_state="enabled"
+  fi
+  case "$ovspc_userns_state" in
+    enabled) echo "Unprivileged user namespaces: enabled (namespace CAP_NET_ADMIN is obtainable)" | sed -${E} "s,.*,${SED_YELLOW}," ;;
+    blocked) echo "Unprivileged user namespaces: disabled or AppArmor-restricted (default attack path blocked)" | sed -${E} "s,.*,${SED_GREEN}," ;;
+    *) echo "Unprivileged user namespaces: could not be determined" | sed -${E} "s,.*,${SED_YELLOW}," ;;
+  esac
+  # Reuse the common setuid targets highlighted by linPEAS instead of another
+  # filesystem-wide search.  The public exploit only needs one readable,
+  # root-owned setuid executable as its transient page-cache target.
+  ovspc_candidates=""
+  for ovspc_target in \
+    usr/bin/mount usr/bin/chfn usr/bin/chsh usr/bin/newgrp usr/bin/chage \
+    usr/bin/gpasswd usr/bin/su usr/bin/passwd bin/mount bin/su; do
+    ovspc_candidate="${ovspc_root}${ovspc_target}"
+    ovspc_magic=""
+    if command -v od >/dev/null 2>&1; then
+      ovspc_magic="$(od -An -tx1 -N4 "$ovspc_candidate" 2>/dev/null | tr -d '[:space:]')"
+    fi
+    [ "$ovspc_magic" = "7f454c46" ] \
+      && [ -f "$ovspc_candidate" ] && [ -r "$ovspc_candidate" ] && [ -x "$ovspc_candidate" ] && [ -u "$ovspc_candidate" ] \
+      && [ "$(ls -dn "$ovspc_candidate" 2>/dev/null | awk '{print $3}')" = "0" ] \
+      && ovspc_candidates="$ovspc_candidates /$ovspc_target"
+  done
+  if [ "$ovspc_candidates" ]; then
+    echo "Readable root-owned setuid target(s):$ovspc_candidates" | sed -${E} "s,.*,${SED_YELLOW},"
+  else
+    echo "Readable root-owned setuid target: none found in common system paths" | sed -${E} "s,.*,${SED_GREEN},"
+  fi
+  ovspc_affected=""
+  [ "$ovspc_kernel_status" = "affected" ] \
+    && [ "$ovspc_openvswitch_reachable" ] \
+    && [ "$ovspc_esp4_reachable$ovspc_esp6_reachable" ] \
+    && [ "$ovspc_xfrm_reachable" ] \
+    && [ "$ovspc_userns_state" = "enabled" ] \
+    && [ "$ovspc_candidates" ] \
+    && ovspc_affected="yes"
+  if [ "$ovspc_affected" ]; then
+    echo "POTENTIAL ROOT LPE: the affected kernel range and all known OVS/ESP/userns/setuid prerequisites were detected" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+    echo "Confirm the running distribution kernel contains all three vendor backports before treating it as vulnerable" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+    echo "Mitigation: update the vendor kernel; if unused, hard-disable openvswitch (or esp4/esp6) with an install /bin/false rule"
+  else
+    echo "Complete public exploit chain not confirmed; one or more required conditions above is missing or unknown" | sed -${E} "s,.*,${SED_GREEN},"
   fi
 }
 
-enumerateDockerDesktopAPI() {
-  if ! [ "$SEARCHED_DOCKER_DESKTOP_API" ]; then
-    SEARCHED_DOCKER_DESKTOP_API="1"
-    # Docker Desktop exposes its internal Engine API on the VM services host 192.168.65.7.
-    # CVE-2025-9074 (fixed in Docker Desktop 4.44.3) let a container reach this UNAUTHENTICATED
-    # Engine API on 192.168.65.7:2375 even when /var/run/docker.sock was NOT mounted, enabling a
-    # full container escape (e.g. creating a container that bind-mounts the host filesystem).
-    # Ref: https://nvd.nist.gov/vuln/detail/CVE-2025-9074
-    ddEndpoint="http://192.168.65.7:2375/info"
-    ddInfoResponse=""
-    if [ "$(command -v curl 2>/dev/null || echo -n '')" ]; then
-      ddInfoResponse="$(curl -s --max-time 3 "$ddEndpoint" 2>/dev/null)"
-    elif [ "$(command -v wget 2>/dev/null || echo -n '')" ]; then
-      ddInfoResponse="$(wget -q -T 3 -O - "$ddEndpoint" 2>/dev/null)"
+ab20938_getprop() {
+  ab20938_key="$1"
+  if [ "$ab20938_root" = "/" ] && command -v getprop >/dev/null 2>&1; then
+    ab20938_value="$(getprop "$ab20938_key" 2>/dev/null)"
+    [ "$ab20938_value" ] && { printf '%s' "$ab20938_value"; return 0; }
+  fi
+  for ab20938_file in \
+    "${ab20938_root}system/build.prop" \
+    "${ab20938_root}system/system/build.prop" \
+    "${ab20938_root}vendor/build.prop" \
+    "${ab20938_root}product/build.prop" \
+    "${ab20938_root}odm/build.prop" \
+    "${ab20938_root}default.prop"; do
+    [ -r "$ab20938_file" ] || continue
+    ab20938_value="$(awk -F= -v key="$ab20938_key" '$1 == key { sub(/^[^=]*=/, ""); print; exit }' "$ab20938_file" 2>/dev/null)"
+    [ "$ab20938_value" ] && { printf '%s' "$ab20938_value"; return 0; }
+  done
+  return 1
+}
+ab20938_valid_spl() {
+  printf '%s' "$1" | grep -Eq '^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$'
+}
+checkAndroidBinderCVE202320938() {
+  ab20938_root="${ROOT_FOLDER:-/}"
+  case "$ab20938_root" in
+    */) ;;
+    *) ab20938_root="${ab20938_root}/" ;;
+  esac
+  ab20938_android_release="$(ab20938_getprop ro.build.version.release)"
+  ab20938_sdk="$(ab20938_getprop ro.build.version.sdk)"
+  ab20938_platform_spl="$(ab20938_getprop ro.build.version.security_patch)"
+  ab20938_vendor_spl="$(ab20938_getprop ro.vendor.build.security_patch)"
+  ab20938_fingerprint="$(ab20938_getprop ro.build.fingerprint)"
+  ab20938_vendor_fingerprint="$(ab20938_getprop ro.vendor.build.fingerprint)"
+  ab20938_first_api="$(ab20938_getprop ro.product.first_api_level)"
+  if [ -z "$ab20938_android_release$ab20938_sdk$ab20938_platform_spl$ab20938_fingerprint" ] \
+    && [ ! -e "${ab20938_root}system/bin/app_process" ] \
+    && [ ! -e "${ab20938_root}system/framework/framework.jar" ]; then
+    return 0
+  fi
+  if [ -r "${ab20938_root}proc/sys/kernel/osrelease" ]; then
+    ab20938_kernel="$(cat "${ab20938_root}proc/sys/kernel/osrelease" 2>/dev/null)"
+  elif [ "$ab20938_root" = "/" ]; then
+    ab20938_kernel="$(uname -r 2>/dev/null)"
+  else
+    ab20938_kernel="$(ab20938_getprop ro.kernel.version)"
+  fi
+  if [ -r "${ab20938_root}proc/version" ]; then
+    ab20938_kernel_build="$(cat "${ab20938_root}proc/version" 2>/dev/null)"
+  elif [ "$ab20938_root" = "/" ]; then
+    ab20938_kernel_build="$(uname -v 2>/dev/null)"
+  else
+    ab20938_kernel_build="unknown"
+  fi
+  print_3title "Android Binder LPE (CVE-2023-20938 / CVE-2023-21255)" "T1068"
+  print_info "https://androidoffsec.withgoogle.com/posts/attacking-android-binder-analysis-and-exploitation-of-cve-2023-20938/"
+  print_info "https://source.android.com/docs/security/bulletin/2023-02-01"
+  print_info "https://source.android.com/docs/security/bulletin/2023-07-01"
+  print_info "https://source.android.com/docs/core/architecture/kernel/gki-versioning"
+  echo "Android release: ${ab20938_android_release:-unknown} (SDK ${ab20938_sdk:-unknown}; first API ${ab20938_first_api:-unknown})"
+  echo "Platform security patch level: ${ab20938_platform_spl:-unknown}"
+  echo "Vendor security patch level: ${ab20938_vendor_spl:-unknown}"
+  echo "Kernel release: ${ab20938_kernel:-unknown}"
+  echo "Kernel build: ${ab20938_kernel_build:-unknown}"
+  echo "Build fingerprint: ${ab20938_fingerprint:-unknown}"
+  [ "$ab20938_vendor_fingerprint" ] && echo "Vendor fingerprint: $ab20938_vendor_fingerprint"
+  ab20938_effective_spl=""
+  ab20938_platform_num=""
+  ab20938_vendor_num=""
+  if ab20938_valid_spl "$ab20938_platform_spl"; then
+    ab20938_platform_num="$(printf '%s' "$ab20938_platform_spl" | tr -d '-')"
+    ab20938_effective_spl="$ab20938_platform_spl"
+    ab20938_effective_num="$ab20938_platform_num"
+  fi
+  if ab20938_valid_spl "$ab20938_vendor_spl"; then
+    ab20938_vendor_num="$(printf '%s' "$ab20938_vendor_spl" | tr -d '-')"
+    if [ -z "$ab20938_effective_spl" ] || [ "$ab20938_vendor_num" -lt "$ab20938_effective_num" ]; then
+      ab20938_effective_spl="$ab20938_vendor_spl"
+      ab20938_effective_num="$ab20938_vendor_num"
     fi
-    if echo "$ddInfoResponse" | grep -q "ServerVersion"; then
-      echo "Docker Desktop internal Engine API (CVE-2025-9074) reachable at 192.168.65.7:2375 - container escape possible!" | sed -${E} "s,reachable at 192.168.65.7:2375,${SED_RED_YELLOW},g"
-      echo "$ddInfoResponse" | tr ',' '\n' | grep -E "$GREP_DOCKER_SOCK_INFOS" | grep -v "$GREP_DOCKER_SOCK_INFOS_IGNORE" | tr -d '"'
+  fi
+  [ "$ab20938_effective_spl" ] && echo "Conservative patch level used for assessment: $ab20938_effective_spl (oldest reported platform/vendor level)"
+  ab20938_kernel_branch=""
+  case "$ab20938_kernel" in
+    5.4|5.4.*) ab20938_kernel_branch="5.4" ;;
+    5.10|5.10.*) ab20938_kernel_branch="5.10" ;;
+  esac
+  ab20938_gki="unknown"
+  # Android documents the GKI release form as
+  # w.x.y-android<release>-<KMI generation>-<suffix>.  Do not treat a generic
+  # Android build-host marker as proof that a vendor kernel is GKI.
+  if printf '%s' "$ab20938_kernel" | grep -Eq '^5\.(4|10)\.[0-9]+-android[0-9]+-[0-9]+([.-].*)?$' \
+    || printf '%s' "$ab20938_kernel" | grep -Eqi '(^|[.-])gki([.-]|$)'; then
+    ab20938_gki="detected"
+  fi
+  echo "GKI evidence: $ab20938_gki"
+  ab20938_devices=""
+  ab20938_rw_devices=""
+  for ab20938_candidate in \
+    dev/binder dev/hwbinder dev/vndbinder \
+    dev/binderfs/binder dev/binderfs/hwbinder dev/binderfs/vndbinder; do
+    ab20938_device="${ab20938_root}${ab20938_candidate}"
+    [ -e "$ab20938_device" ] || continue
+    ab20938_devices="$ab20938_devices /$ab20938_candidate"
+    ab20938_access="present"
+    if [ "$ab20938_root" != "/" ]; then
+      ab20938_access="present (offline image; runtime access unknown)"
+    elif [ -r "$ab20938_device" ] && [ -w "$ab20938_device" ]; then
+      ab20938_access="read/write accessible to the current context"
+      ab20938_rw_devices="$ab20938_rw_devices /$ab20938_candidate"
+    elif [ -r "$ab20938_device" ]; then
+      ab20938_access="read-only accessible to the current context"
+    elif [ -w "$ab20938_device" ]; then
+      ab20938_access="write-only accessible to the current context"
+    else
+      ab20938_access="not accessible to the current context"
     fi
+    echo "Binder device /$ab20938_candidate: $ab20938_access"
+  done
+  [ "$ab20938_devices" ] || echo "Binder devices: none found"
+  ab20938_patch_state="unknown"
+  if [ "$ab20938_effective_spl" ]; then
+    if [ "$ab20938_effective_num" -ge 20230705 ]; then
+      ab20938_patch_state="fully-fixed"
+      echo "Patch status: the reported patch level includes the July 5, 2023 Binder root-cause fix" | sed -${E} "s,.*,${SED_GREEN},"
+    elif [ "$ab20938_effective_num" -ge 20230205 ]; then
+      ab20938_patch_state="incomplete-fix"
+      echo "Patch status: the February fix is reported, but the July root-cause fix for CVE-2023-21255 is not" | sed -${E} "s,.*,${SED_YELLOW},"
+    else
+      ab20938_patch_state="unfixed"
+      echo "Patch status: predates the February 5, 2023 CVE-2023-20938 patch level" | sed -${E} "s,.*,${SED_YELLOW},"
+    fi
+  else
+    echo "Patch status: no valid Android platform/vendor security patch level was available" | sed -${E} "s,.*,${SED_YELLOW},"
+  fi
+  if [ -z "$ab20938_kernel_branch" ]; then
+    echo "NOT APPLICABLE: the published exploit affected Android GKI 5.4 and 5.10, not kernel ${ab20938_kernel:-unknown}" | sed -${E} "s,.*,${SED_GREEN},"
+    return 0
+  fi
+  if [ "$ab20938_gki" != "detected" ]; then
+    echo "No vulnerability verdict: kernel $ab20938_kernel is in a relevant version family, but GKI could not be confirmed" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+    return 0
+  fi
+  if [ -z "$ab20938_devices" ]; then
+    echo "Current Binder attack surface not found" | sed -${E} "s,.*,${SED_GREEN},"
+    return 0
+  fi
+  if [ "$ab20938_root" = "/" ] && [ -z "$ab20938_rw_devices" ]; then
+    echo "Current context cannot read and write a detected Binder device; this execution context cannot use the described entry point" | sed -${E} "s,.*,${SED_GREEN},"
+    echo "Other Android application domains can have different Binder access under SELinux" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+    return 0
+  fi
+  case "$ab20938_patch_state" in
+    fully-fixed)
+      echo "No vulnerable patch-level indication for CVE-2023-20938/CVE-2023-21255" | sed -${E} "s,.*,${SED_GREEN},"
+      ;;
+    incomplete-fix)
+      echo "POTENTIAL ANDROID KERNEL LPE: GKI $ab20938_kernel_branch, a Binder device, and a pre-2023-07-05 patch level match CVE-2023-21255" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      echo "Confirm the vendor kernel contains commit 1ca1130ec62d (or an equivalent backport); patch-level matching alone cannot prove vulnerability" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+      ;;
+    unfixed)
+      echo "POTENTIAL ANDROID KERNEL LPE: GKI $ab20938_kernel_branch, a Binder device, and a pre-2023-02-05 patch level match CVE-2023-20938/CVE-2023-21255" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      echo "Confirm vendor backports before treating this heuristic as proof of vulnerability" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+      ;;
+    *)
+      echo "Relevant GKI/Binder attack surface detected, but patch status is unknown; verify both February and July 2023 Binder fixes manually" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+  esac
+}
+
+kg23380_getprop() {
+  kg23380_key="$1"
+  if [ "$kg23380_root" = "/" ] && command -v getprop >/dev/null 2>&1; then
+    kg23380_value="$(getprop "$kg23380_key" 2>/dev/null)"
+    [ "$kg23380_value" ] && { printf '%s' "$kg23380_value"; return 0; }
+  fi
+  for kg23380_file in \
+    "${kg23380_root}system/build.prop" \
+    "${kg23380_root}system/system/build.prop" \
+    "${kg23380_root}vendor/build.prop" \
+    "${kg23380_root}product/build.prop" \
+    "${kg23380_root}odm/build.prop" \
+    "${kg23380_root}default.prop"; do
+    [ -r "$kg23380_file" ] || continue
+    kg23380_value="$(awk -F= -v key="$kg23380_key" '$1 == key { sub(/^[^=]*=/, ""); print; exit }' "$kg23380_file" 2>/dev/null)"
+    [ "$kg23380_value" ] && { printf '%s' "$kg23380_value"; return 0; }
+  done
+  return 1
+}
+kg23380_valid_spl() {
+  printf '%s' "$1" | grep -Eq '^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$'
+}
+checkAndroidKGSLCVE202423380() {
+  kg23380_root="${ROOT_FOLDER:-/}"
+  case "$kg23380_root" in
+    */) ;;
+    *) kg23380_root="${kg23380_root}/" ;;
+  esac
+  kg23380_android_release="$(kg23380_getprop ro.build.version.release)"
+  kg23380_sdk="$(kg23380_getprop ro.build.version.sdk)"
+  kg23380_platform_spl="$(kg23380_getprop ro.build.version.security_patch)"
+  kg23380_vendor_spl="$(kg23380_getprop ro.vendor.build.security_patch)"
+  kg23380_fingerprint="$(kg23380_getprop ro.build.fingerprint)"
+  kg23380_vendor_fingerprint="$(kg23380_getprop ro.vendor.build.fingerprint)"
+  if [ -z "$kg23380_android_release$kg23380_sdk$kg23380_platform_spl$kg23380_fingerprint" ] \
+    && [ ! -e "${kg23380_root}system/bin/app_process" ] \
+    && [ ! -e "${kg23380_root}system/framework/framework.jar" ]; then
+    return 0
+  fi
+  kg23380_hardware="$(kg23380_getprop ro.hardware)"
+  [ "$kg23380_hardware" ] || kg23380_hardware="$(kg23380_getprop ro.boot.hardware)"
+  kg23380_board="$(kg23380_getprop ro.board.platform)"
+  [ "$kg23380_board" ] || kg23380_board="$(kg23380_getprop ro.product.board)"
+  kg23380_soc_manufacturer="$(kg23380_getprop ro.soc.manufacturer)"
+  kg23380_soc_model="$(kg23380_getprop ro.soc.model)"
+  if [ -r "${kg23380_root}proc/sys/kernel/osrelease" ]; then
+    kg23380_kernel="$(cat "${kg23380_root}proc/sys/kernel/osrelease" 2>/dev/null)"
+  elif [ "$kg23380_root" = "/" ]; then
+    kg23380_kernel="$(uname -r 2>/dev/null)"
+  else
+    kg23380_kernel="$(kg23380_getprop ro.kernel.version)"
+  fi
+  if [ -r "${kg23380_root}proc/version" ]; then
+    kg23380_kernel_build="$(cat "${kg23380_root}proc/version" 2>/dev/null)"
+  elif [ "$kg23380_root" = "/" ]; then
+    kg23380_kernel_build="$(uname -v 2>/dev/null)"
+  else
+    kg23380_kernel_build="unknown"
+  fi
+  kg23380_device="${kg23380_root}dev/kgsl-3d0"
+  kg23380_sysfs=""
+  for kg23380_candidate in \
+    "${kg23380_root}sys/class/kgsl/kgsl-3d0" \
+    "${kg23380_root}sys/class/misc/kgsl-3d0" \
+    "${kg23380_root}sys/devices/platform/"*kgsl* \
+    "${kg23380_root}sys/devices/platform/soc/"*kgsl*; do
+    [ -e "$kg23380_candidate" ] || continue
+    kg23380_sysfs="$kg23380_candidate"
+    break
+  done
+  kg23380_driver_evidence=""
+  [ -e "$kg23380_device" ] && kg23380_driver_evidence="device node"
+  if [ "$kg23380_sysfs" ]; then
+    if [ "$kg23380_driver_evidence" ]; then
+      kg23380_driver_evidence="$kg23380_driver_evidence and sysfs"
+    else
+      kg23380_driver_evidence="sysfs"
+    fi
+  fi
+  kg23380_qualcomm_evidence="unknown"
+  if [ "$kg23380_driver_evidence" ] \
+    || printf '%s\n' "$kg23380_hardware $kg23380_board $kg23380_soc_manufacturer $kg23380_soc_model $kg23380_fingerprint $kg23380_vendor_fingerprint" \
+      | grep -Eqi 'qualcomm|qcom|(^|[^[:alnum:]])(msm|sdm|sm)[0-9]'; then
+    kg23380_qualcomm_evidence="detected"
+  fi
+  kg23380_gpu_model=""
+  for kg23380_candidate in \
+    "${kg23380_root}sys/class/kgsl/kgsl-3d0/gpu_model" \
+    "${kg23380_root}sys/class/kgsl/kgsl-3d0/gpu_model_name" \
+    "${kg23380_root}sys/class/misc/kgsl-3d0/device/gpu_model"; do
+    [ -r "$kg23380_candidate" ] || continue
+    kg23380_gpu_model="$(cat "$kg23380_candidate" 2>/dev/null)"
+    [ "$kg23380_gpu_model" ] && break
+  done
+  kg23380_driver_version=""
+  for kg23380_candidate in \
+    "${kg23380_root}sys/module/kgsl/version" \
+    "${kg23380_root}sys/module/msm_kgsl/version" \
+    "${kg23380_root}sys/class/kgsl/kgsl-3d0/device/driver/module/version"; do
+    [ -r "$kg23380_candidate" ] || continue
+    kg23380_driver_version="$(cat "$kg23380_candidate" 2>/dev/null)"
+    [ "$kg23380_driver_version" ] && break
+  done
+  print_3title "Android Qualcomm KGSL VBO LPE (CVE-2024-23380)" "T1068"
+  print_info "https://androidoffsec.withgoogle.com/posts/a-technical-deep-dive-into-cve-2024-23380-exploiting-gpu-memory-corruption-to-android-root/"
+  print_info "https://source.android.com/docs/security/bulletin/2024-07-01"
+  print_info "https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/graphics-kernel/-/commit/919306871384731b35cbfafb208bbd13bff08605"
+  echo "Android release: ${kg23380_android_release:-unknown} (SDK ${kg23380_sdk:-unknown})"
+  echo "Platform security patch level: ${kg23380_platform_spl:-unknown}"
+  echo "Vendor security patch level: ${kg23380_vendor_spl:-unknown}"
+  echo "Hardware: ${kg23380_hardware:-unknown}; board platform: ${kg23380_board:-unknown}"
+  echo "SoC: ${kg23380_soc_manufacturer:-unknown} ${kg23380_soc_model:-unknown}"
+  echo "Qualcomm/Adreno evidence: $kg23380_qualcomm_evidence"
+  echo "Kernel release: ${kg23380_kernel:-unknown}"
+  echo "Kernel build: ${kg23380_kernel_build:-unknown}"
+  echo "KGSL evidence: ${kg23380_driver_evidence:-none}"
+  echo "KGSL/Adreno model: ${kg23380_gpu_model:-unknown}"
+  echo "KGSL module version: ${kg23380_driver_version:-unknown (often not exported separately from the vendor kernel)}"
+  kg23380_access="missing"
+  if [ -e "$kg23380_device" ]; then
+    kg23380_device_details="$(ls -ld "$kg23380_device" 2>/dev/null | awk '{ print $1, $3, $4 }')"
+    echo "KGSL device: /dev/kgsl-3d0${kg23380_device_details:+ ($kg23380_device_details)}"
+    if [ "$kg23380_root" != "/" ]; then
+      kg23380_access="present (offline image; runtime access and SELinux policy unknown)"
+    elif [ -r "$kg23380_device" ] && [ -w "$kg23380_device" ]; then
+      kg23380_access="read/write accessible to the current context"
+    elif [ -r "$kg23380_device" ]; then
+      kg23380_access="read-only accessible to the current context"
+    elif [ -w "$kg23380_device" ]; then
+      kg23380_access="write-only accessible to the current context"
+    else
+      kg23380_access="not accessible to the current context"
+    fi
+  else
+    echo "KGSL device: /dev/kgsl-3d0 not found"
+  fi
+  echo "KGSL device access: $kg23380_access"
+  [ "$kg23380_sysfs" ] && echo "KGSL sysfs: /${kg23380_sysfs#${kg23380_root}}"
+  kg23380_effective_spl=""
+  kg23380_effective_num=""
+  kg23380_platform_num=""
+  kg23380_vendor_num=""
+  if kg23380_valid_spl "$kg23380_platform_spl"; then
+    kg23380_platform_num="$(printf '%s' "$kg23380_platform_spl" | tr -d '-')"
+    kg23380_effective_spl="$kg23380_platform_spl"
+    kg23380_effective_num="$kg23380_platform_num"
+  fi
+  if kg23380_valid_spl "$kg23380_vendor_spl"; then
+    kg23380_vendor_num="$(printf '%s' "$kg23380_vendor_spl" | tr -d '-')"
+    if [ -z "$kg23380_effective_spl" ] || [ "$kg23380_vendor_num" -lt "$kg23380_effective_num" ]; then
+      kg23380_effective_spl="$kg23380_vendor_spl"
+      kg23380_effective_num="$kg23380_vendor_num"
+    fi
+  fi
+  [ "$kg23380_effective_spl" ] && echo "Conservative patch level used for assessment: $kg23380_effective_spl (oldest reported platform/vendor level)"
+  if [ -z "$kg23380_driver_evidence" ]; then
+    echo "Current Qualcomm KGSL attack surface not found; CVE-2024-23380 is hardware- and Android-build-specific" | sed -${E} "s,.*,${SED_GREEN},"
+    return 0
+  fi
+  if [ "$kg23380_root" = "/" ] && [ ! -e "$kg23380_device" ]; then
+    echo "KGSL driver evidence exists, but the required /dev/kgsl-3d0 entry point is absent in this runtime" | sed -${E} "s,.*,${SED_GREEN},"
+    return 0
+  fi
+  if [ "$kg23380_effective_spl" ] && [ "$kg23380_effective_num" -ge 20240705 ]; then
+    echo "No vulnerable patch-level indication: the reported patch level includes the July 5, 2024 Qualcomm fixes" | sed -${E} "s,.*,${SED_GREEN},"
+    echo "Patch-level matching cannot establish the exact KGSL driver revision; OEM backports and incomplete vendor updates should be verified separately" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+    return 0
+  fi
+  if [ "$kg23380_effective_spl" ]; then
+    echo "POTENTIAL ANDROID KERNEL LPE: Qualcomm KGSL is present and patch level $kg23380_effective_spl predates the 2024-07-05 fix for CVE-2024-23380" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  else
+    echo "POTENTIAL ANDROID KERNEL LPE: Qualcomm KGSL is present but no valid Android platform/vendor security patch level is available for CVE-2024-23380" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  fi
+  echo "This is a passive heuristic: confirm Qualcomm fix 919306871384731b35cbfafb208bbd13bff08605 or an OEM-equivalent backport before treating the device as vulnerable" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  if [ "$kg23380_root" = "/" ] && [ "$kg23380_access" != "read/write accessible to the current context" ]; then
+    echo "The current shell cannot read and write /dev/kgsl-3d0; Android application domains can have different SELinux access" | sed -${E} "s,.*,${SED_YELLOW},"
   fi
 }
 
-inDockerGroup() {
-  DOCKER_GROUP="No"
-  if groups 2>/dev/null | grep -q '\bdocker\b'; then
-    DOCKER_GROUP="Yes"
+nft23111_kernel_status_for_release() {
+  nft23111_kernel="$1"
+  nft23111_base="${nft23111_kernel%%-*}"
+  nft23111_major="$(printf '%s' "$nft23111_base" | cut -d. -f1)"
+  nft23111_minor="$(printf '%s' "$nft23111_base" | cut -d. -f2)"
+  nft23111_patch="$(printf '%s' "$nft23111_base" | cut -d. -f3)"
+  [ -n "$nft23111_patch" ] || nft23111_patch=0
+  nft23111_rc="$(printf '%s' "$nft23111_kernel" | sed -n 's/.*-rc\([0-9][0-9]*\).*/\1/p')"
+  case "$nft23111_major:$nft23111_minor:$nft23111_patch" in
+    *[!0-9:]*|::*|*:|:*) echo "unknown"; return ;;
+  esac
+  # The Linux kernel CVE record lists backported introductions on old stable
+  # branches, so comparing only against upstream 6.19 would be inaccurate.
+  case "$nft23111_major.$nft23111_minor" in
+    4.19) [ "$nft23111_patch" -ge 316 ] && echo "affected" || echo "unaffected" ;;
+    5.4)  [ "$nft23111_patch" -ge 262 ] && echo "affected" || echo "unaffected" ;;
+    5.10) [ "$nft23111_patch" -ge 188 ] && echo "affected" || echo "unaffected" ;;
+    5.15)
+      if [ "$nft23111_patch" -lt 121 ]; then echo "unaffected"
+      elif [ "$nft23111_patch" -lt 200 ]; then echo "affected"
+      else echo "fixed"; fi
+      ;;
+    6.1)
+      if [ "$nft23111_patch" -lt 36 ]; then echo "unaffected"
+      elif [ "$nft23111_patch" -lt 163 ]; then echo "affected"
+      else echo "fixed"; fi
+      ;;
+    6.2) echo "unaffected" ;;
+    6.3) [ "$nft23111_patch" -ge 10 ] && echo "affected" || echo "unaffected" ;;
+    6.4|6.5|6.7|6.8|6.9|6.10|6.11|6.13|6.14|6.15|6.16|6.17) echo "affected" ;;
+    6.6)  [ "$nft23111_patch" -ge 124 ] && echo "fixed" || echo "affected" ;;
+    6.12) [ "$nft23111_patch" -ge 70 ] && echo "fixed" || echo "affected" ;;
+    6.18) [ "$nft23111_patch" -ge 10 ] && echo "fixed" || echo "affected" ;;
+    *)
+      if [ "$nft23111_major" -lt 4 ] \
+        || { [ "$nft23111_major" -eq 4 ] && [ "$nft23111_minor" -lt 19 ]; }; then
+        echo "unaffected"
+      elif [ "$nft23111_major" -eq 6 ] && [ "$nft23111_minor" -eq 19 ] && [ -n "$nft23111_rc" ]; then
+        echo "affected"
+      elif [ "$nft23111_major" -gt 6 ] \
+        || { [ "$nft23111_major" -eq 6 ] && [ "$nft23111_minor" -ge 19 ]; }; then
+        echo "fixed"
+      else
+        echo "unaffected"
+      fi
+      ;;
+  esac
+}
+nft23111_module_is_hard_disabled() {
+  nft23111_mod="$1"
+  for nft23111_rule in \
+    "${nft23111_root}"etc/modprobe.d/*.conf \
+    "${nft23111_root}"run/modprobe.d/*.conf \
+    "${nft23111_root}"usr/lib/modprobe.d/*.conf \
+    "${nft23111_root}"lib/modprobe.d/*.conf; do
+    [ -r "$nft23111_rule" ] || continue
+    grep -Eq "^[[:space:]]*install[[:space:]]+${nft23111_mod}[[:space:]]+(/usr)?/bin/(true|false)([[:space:]#]|$)" "$nft23111_rule" 2>/dev/null \
+      && return 0
+  done
+  return 1
+}
+nft23111_module_state() {
+  nft23111_mod="$1"
+  nft23111_rule="$2"
+  nft23111_mod_state="unknown"
+  if printf '%s\n' "$nft23111_cfg_data" | grep -q "^${nft23111_rule}=y$"; then
+    nft23111_mod_state="built-in"
+  elif printf '%s\n' "$nft23111_cfg_data" | grep -q "^${nft23111_rule}=m$"; then
+    nft23111_mod_state="module"
+  elif printf '%s\n' "$nft23111_cfg_data" | grep -Eq "^# ${nft23111_rule} is not set$|^${nft23111_rule}=n$"; then
+    nft23111_mod_state="disabled"
   fi
+  if [ -d "${nft23111_root}sys/module/${nft23111_mod}" ] \
+    || grep -q "^${nft23111_mod}[[:space:]]" "${nft23111_root}proc/modules" 2>/dev/null; then
+    nft23111_mod_state="loaded"
+  elif grep -Eq "(^|/)${nft23111_mod}\.ko(\.(gz|xz|zst))?$" "$nft23111_modules_builtin" 2>/dev/null; then
+    nft23111_mod_state="built-in"
+  elif grep -Eq "(^|/)${nft23111_mod}\.ko(\.(gz|xz|zst))?:" "$nft23111_modules_dep" 2>/dev/null; then
+    nft23111_mod_state="module"
+  elif [ "$nft23111_mod_state" = "unknown" ] && [ "$nft23111_root" = "/" ] \
+    && command -v modinfo >/dev/null 2>&1; then
+    nft23111_candidate="$(modinfo -n "$nft23111_mod" 2>/dev/null)"
+    case "$nft23111_candidate" in
+      "") ;;
+      "(builtin)") nft23111_mod_state="built-in" ;;
+      *) nft23111_mod_state="module" ;;
+    esac
+  fi
+  if [ "$nft23111_mod_state" = "module" ] \
+    && { [ "$nft23111_modules_disabled" = "1" ] || nft23111_module_is_hard_disabled "$nft23111_mod"; }; then
+    nft23111_mod_state="unavailable"
+  fi
+  printf '%s' "$nft23111_mod_state"
+}
+nft23111_collect_package_status() {
+  nft23111_fixed_pkg="no"
+  nft23111_package=""
+  nft23111_package_source=""
+  nft23111_package_status="unknown"
+  nft23111_package_version=""
+  # Package-manager databases below describe only the live root.
+  [ "$nft23111_root" = "/" ] || return
+  if command -v dpkg-query >/dev/null 2>&1; then
+    nft23111_package="$(dpkg-query -S "/boot/vmlinuz-$nft23111_kernel" 2>/dev/null | sed 's/: .*//' | head -n1)"
+    [ -n "$nft23111_package" ] || nft23111_package="$(dpkg-query -S "/lib/modules/$nft23111_kernel" 2>/dev/null | sed 's/: .*//' | head -n1)"
+    if [ -n "$nft23111_package" ]; then
+      nft23111_package_version="$(dpkg-query -W -f='$''{Version}\n' "$nft23111_package" 2>/dev/null | head -n1)"
+      nft23111_package_source="$(dpkg-query -W -f='$''{source:Package}\n' "$nft23111_package" 2>/dev/null | head -n1 | sed 's/^src://')"
+      for nft23111_candidate in \
+        /usr/share/doc/"$nft23111_package"/changelog* \
+        /usr/share/doc/"$nft23111_package_source"/changelog*; do
+        [ -r "$nft23111_candidate" ] || continue
+        case "$nft23111_candidate" in
+          *.gz) command -v gzip >/dev/null 2>&1 && gzip -cd "$nft23111_candidate" 2>/dev/null ;;
+          *) cat "$nft23111_candidate" 2>/dev/null ;;
+        esac
+      done | grep -Eiq 'CVE-2026-23111|f41c5d151078|8c760ba4e36c|b9b6573421de|42c574c1504a|1444ff890b46|8b68a45f9722|fix inverted genmask check in nft_map_catchall_activate' \
+        && nft23111_fixed_pkg="yes"
+      if [ "$nft23111_fixed_pkg" = "yes" ]; then
+        nft23111_package_status="fixed"
+        return
+      fi
+      if command -v dpkg >/dev/null 2>&1; then
+        if [ "$nft23111_os_id" = "debian" ]; then
+          case "$nft23111_codename:$nft23111_package_source" in
+            bullseye:linux-6.1)
+              dpkg --compare-versions "$nft23111_package_version" ge '6.1.164-1~deb11u1' \
+                && nft23111_package_status="fixed" || nft23111_package_status="vulnerable"
+              ;;
+            bookworm:linux)
+              dpkg --compare-versions "$nft23111_package_version" ge '6.1.164-1' \
+                && nft23111_package_status="fixed" || nft23111_package_status="vulnerable"
+              ;;
+            trixie:linux)
+              dpkg --compare-versions "$nft23111_package_version" ge '6.12.73-1' \
+                && nft23111_package_status="fixed" || nft23111_package_status="vulnerable"
+              ;;
+            forky:linux|sid:linux)
+              dpkg --compare-versions "$nft23111_package_version" ge '6.18.10-1' \
+                && nft23111_package_status="fixed" || nft23111_package_status="vulnerable"
+              ;;
+          esac
+        elif [ "$nft23111_os_id" = "ubuntu" ]; then
+          case "$nft23111_codename:$nft23111_package_source" in
+            focal:linux) nft23111_package_status="not-affected" ;;
+            jammy:linux) nft23111_package_status="vulnerable" ;;
+            noble:linux)
+              dpkg --compare-versions "$nft23111_package_version" ge '6.8.0-107.107' \
+                && nft23111_package_status="fixed" || nft23111_package_status="vulnerable"
+              ;;
+            questing:linux)
+              dpkg --compare-versions "$nft23111_package_version" ge '6.17.0-20.20' \
+                && nft23111_package_status="fixed" || nft23111_package_status="vulnerable"
+              ;;
+            resolute:linux) nft23111_package_status="not-affected" ;;
+            jammy:linux-hwe-6.8)
+              dpkg --compare-versions "$nft23111_package_version" ge '6.8.0-107.107~22.04.1' \
+                && nft23111_package_status="fixed" || nft23111_package_status="vulnerable"
+              ;;
+          esac
+        fi
+      fi
+    fi
+  elif command -v rpm >/dev/null 2>&1; then
+    nft23111_package="$(rpm -q --whatprovides "kernel-uname-r = $nft23111_kernel" 2>/dev/null | head -n1)"
+    case "$nft23111_package" in
+      ''|no\ package*) nft23111_package="" ;;
+      *)
+        nft23111_package_version="$(rpm -q --qf '%{VERSION}-%{RELEASE}\n' "$nft23111_package" 2>/dev/null | head -n1)"
+        nft23111_package_source="kernel"
+        rpm -q --changelog "$nft23111_package" 2>/dev/null \
+          | grep -Eiq 'CVE-2026-23111|f41c5d151078|8c760ba4e36c|b9b6573421de|42c574c1504a|1444ff890b46|8b68a45f9722|fix inverted genmask check in nft_map_catchall_activate' \
+          && nft23111_package_status="fixed"
+        ;;
+    esac
+  fi
+}
+checkNfTablesCVE202623111() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  nft23111_root="${ROOT_FOLDER:-/}"
+  case "$nft23111_root" in
+    */) ;;
+    *) nft23111_root="${nft23111_root}/" ;;
+  esac
+  nft23111_kernel="$(cat "${nft23111_root}proc/sys/kernel/osrelease" 2>/dev/null)"
+  [ -n "$nft23111_kernel" ] || nft23111_kernel="$(uname -r 2>/dev/null)"
+  nft23111_build="$(cat "${nft23111_root}proc/version" 2>/dev/null)"
+  [ -n "$nft23111_build" ] || nft23111_build="$(uname -a 2>/dev/null)"
+  nft23111_kernel_status="$(nft23111_kernel_status_for_release "$nft23111_kernel")"
+  nft23111_os_release="${nft23111_root}etc/os-release"
+  nft23111_os_id="$(sed -nE 's/^ID="?([^" ]+)"?$/\1/p' "$nft23111_os_release" 2>/dev/null | head -n1)"
+  nft23111_codename="$(sed -nE 's/^VERSION_CODENAME="?([^" ]+)"?$/\1/p' "$nft23111_os_release" 2>/dev/null | head -n1)"
+  nft23111_distro="$(sed -nE 's/^PRETTY_NAME="?([^"].*)"?$/\1/p' "$nft23111_os_release" 2>/dev/null | head -n1 | sed 's/"$//')"
+  nft23111_collect_package_status
+  print_3title "nftables catchall verdict-map UAF (CVE-2026-23111)" "T1068"
+  print_info "https://www.cve.org/CVERecord?id=CVE-2026-23111"
+  print_info "https://git.kernel.org/linus/f41c5d151078c5348271ffaf8e7410d96f2d82f8"
+  print_info "https://blog.exodusintel.com/2026/06/08/off-by-exploiting-a-use-after-free-in-the-linux-kernel/"
+  echo "Kernel release: $nft23111_kernel"
+  echo "Kernel build: ${nft23111_build:-unknown}"
+  echo "Distribution: ${nft23111_distro:-unknown}${nft23111_codename:+ ($nft23111_codename)}"
+  if [ -n "$nft23111_package" ]; then
+    echo "Running kernel package: $nft23111_package${nft23111_package_source:+ (source: $nft23111_package_source)} ${nft23111_package_version:-unknown}"
+  else
+    echo "Running kernel package: not identified"
+  fi
+  case "$nft23111_package_status:$nft23111_kernel_status" in
+    fixed:*)
+      echo "Vendor package evidence: FIXED for CVE-2026-23111" | sed -${E} "s,.*,${SED_GREEN},"
+      return 0
+      ;;
+    not-affected:*)
+      echo "Vendor status: this kernel package line is NOT AFFECTED by CVE-2026-23111" | sed -${E} "s,.*,${SED_GREEN},"
+      return 0
+      ;;
+    *:fixed)
+      echo "Upstream status: kernel $nft23111_kernel contains the fix by stable-version comparison" | sed -${E} "s,.*,${SED_GREEN},"
+      return 0
+      ;;
+    *:unaffected)
+      echo "Upstream status: kernel $nft23111_kernel is outside the introduced ranges" | sed -${E} "s,.*,${SED_GREEN},"
+      return 0
+      ;;
+    vulnerable:affected)
+      echo "VULNERABLE to CVE-2026-23111 according to vendor package data; practical exploitability depends on the prerequisites below" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      ;;
+    *:affected)
+      echo "POTENTIALLY VULNERABLE to CVE-2026-23111 by upstream range; vendor backport status is unavailable" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+    *)
+      echo "Kernel vulnerability status is unknown; prerequisite exposure follows" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+  esac
+  nft23111_cfg=""
+  for nft23111_candidate in \
+    "${nft23111_root}proc/config.gz" \
+    "${nft23111_root}boot/config-${nft23111_kernel}" \
+    "${nft23111_root}lib/modules/${nft23111_kernel}/config" \
+    "${nft23111_root}lib/modules/${nft23111_kernel}/build/.config" \
+    "${nft23111_root}usr/lib/modules/${nft23111_kernel}/build/.config"; do
+    [ -r "$nft23111_candidate" ] && { nft23111_cfg="$nft23111_candidate"; break; }
+  done
+  nft23111_cfg_data=""
+  if [ -n "$nft23111_cfg" ]; then
+    case "$nft23111_cfg" in
+      *.gz)
+        if command -v gzip >/dev/null 2>&1; then
+          nft23111_cfg_data="$(gzip -cd "$nft23111_cfg" 2>/dev/null | grep -E '^((CONFIG_NF_TABLES|CONFIG_NFT_SET_PIPAPO|CONFIG_USER_NS|CONFIG_NET_NS)=|# (CONFIG_NF_TABLES|CONFIG_NFT_SET_PIPAPO|CONFIG_USER_NS|CONFIG_NET_NS) is not set)')"
+        fi
+        ;;
+      *)
+        nft23111_cfg_data="$(grep -E '^((CONFIG_NF_TABLES|CONFIG_NFT_SET_PIPAPO|CONFIG_USER_NS|CONFIG_NET_NS)=|# (CONFIG_NF_TABLES|CONFIG_NFT_SET_PIPAPO|CONFIG_USER_NS|CONFIG_NET_NS) is not set)' "$nft23111_cfg" 2>/dev/null)"
+        ;;
+    esac
+  fi
+  nft23111_modules_dep="${nft23111_root}lib/modules/${nft23111_kernel}/modules.dep"
+  nft23111_modules_builtin="${nft23111_root}lib/modules/${nft23111_kernel}/modules.builtin"
+  nft23111_modules_disabled="$(cat "${nft23111_root}proc/sys/kernel/modules_disabled" 2>/dev/null)"
+  nft23111_nf_tables="$(nft23111_module_state nf_tables CONFIG_NF_TABLES)"
+  nft23111_pipapo="$(nft23111_module_state nft_set_pipapo CONFIG_NFT_SET_PIPAPO)"
+  echo "nftables kernel support: nf_tables=$nft23111_nf_tables, nft_set_pipapo=$nft23111_pipapo" \
+    | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  case "$nft23111_nf_tables:$nft23111_pipapo" in
+    *disabled*|*unavailable*)
+      echo "Required nftables/pipapo kernel attack surface is unavailable" | sed -${E} "s,.*,${SED_GREEN},"
+      return 0
+      ;;
+  esac
+  nft23111_userns_clone="$(cat "${nft23111_root}proc/sys/kernel/unprivileged_userns_clone" 2>/dev/null)"
+  nft23111_userns_max="$(cat "${nft23111_root}proc/sys/user/max_user_namespaces" 2>/dev/null)"
+  nft23111_netns_max="$(cat "${nft23111_root}proc/sys/user/max_net_namespaces" 2>/dev/null)"
+  nft23111_userns="unknown"
+  nft23111_netns="unknown"
+  if printf '%s\n' "$nft23111_cfg_data" | grep -Eq '^# CONFIG_USER_NS is not set$|^CONFIG_USER_NS=n$' \
+    || [ "$nft23111_userns_clone" = "0" ] || [ "$nft23111_userns_max" = "0" ]; then
+    nft23111_userns="blocked"
+  elif printf '%s\n' "$nft23111_cfg_data" | grep -q '^CONFIG_USER_NS=y$' \
+    || [ "$nft23111_userns_clone" = "1" ] \
+    || { [ -n "$nft23111_userns_max" ] && [ "$nft23111_userns_max" != "0" ]; }; then
+    nft23111_userns="enabled"
+  fi
+  if printf '%s\n' "$nft23111_cfg_data" | grep -Eq '^# CONFIG_NET_NS is not set$|^CONFIG_NET_NS=n$' \
+    || [ "$nft23111_netns_max" = "0" ]; then
+    nft23111_netns="blocked"
+  elif printf '%s\n' "$nft23111_cfg_data" | grep -q '^CONFIG_NET_NS=y$' \
+    || { [ -n "$nft23111_netns_max" ] && [ "$nft23111_netns_max" != "0" ]; }; then
+    nft23111_netns="enabled"
+  fi
+  echo "Namespace prerequisites: user_ns=$nft23111_userns (unprivileged_userns_clone=${nft23111_userns_clone:-unset}, max=${nft23111_userns_max:-unknown}); net_ns=$nft23111_netns (max=${nft23111_netns_max:-unknown})"
+  nft23111_status_file="${nft23111_root}proc/self/status"
+  nft23111_uid="$(id -u 2>/dev/null)"
+  nft23111_caps="$(sed -n 's/^CapEff:[[:space:]]*//p' "$nft23111_status_file" 2>/dev/null | head -n1)"
+  nft23111_caps_decoded=""
+  if [ "$nft23111_root" = "/" ] && [ -n "$nft23111_caps" ] && command -v capsh >/dev/null 2>&1; then
+    nft23111_caps_decoded="$(capsh --decode="0x$nft23111_caps" 2>/dev/null | sed 's/^[^=]*=//')"
+  fi
+  echo "Current context: uid=${nft23111_uid:-unknown}, CapEff=${nft23111_caps:-unknown}${nft23111_caps_decoded:+ ($nft23111_caps_decoded)}"
+  nft23111_apparmor="$(cat "${nft23111_root}proc/self/attr/current" 2>/dev/null)"
+  nft23111_apparmor_restrict="$(cat "${nft23111_root}proc/sys/kernel/apparmor_restrict_unprivileged_userns" 2>/dev/null)"
+  nft23111_selinux="unknown"
+  if [ -r "${nft23111_root}sys/fs/selinux/enforce" ]; then
+    nft23111_rule="$(cat "${nft23111_root}sys/fs/selinux/enforce" 2>/dev/null)"
+    [ "$nft23111_rule" = "1" ] && nft23111_selinux="enforcing"
+    [ "$nft23111_rule" = "0" ] && nft23111_selinux="permissive"
+  elif [ ! -d "${nft23111_root}sys/fs/selinux" ]; then
+    nft23111_selinux="disabled"
+  fi
+  nft23111_seccomp="$(sed -n 's/^Seccomp:[[:space:]]*//p' "$nft23111_status_file" 2>/dev/null | head -n1)"
+  echo "Policy context: AppArmor=${nft23111_apparmor:-unconfined/unknown}, AppArmor unprivileged-userns restriction=${nft23111_apparmor_restrict:-unset}, SELinux=$nft23111_selinux, Seccomp=${nft23111_seccomp:-unknown}"
+  case "$nft23111_userns:$nft23111_netns" in
+    *blocked*)
+      echo "Unprivileged namespace creation appears blocked, reducing exploitability (privileged capabilities or policy bypasses may change this)" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+    enabled:enabled)
+      echo "Required user and network namespace primitives appear available" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      ;;
+    *)
+      echo "Namespace reachability could not be confirmed passively" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+  esac
+  echo "Remediation: install a vendor kernel containing upstream commit f41c5d151078c5348271ffaf8e7410d96f2d82f8; restrict unnecessary unprivileged user/network namespaces as defense in depth."
+}
+
+lp_extract_upstream_version() {
+  printf '%s' "$1" | sed -E 's/^[0-9]+://; s/^[^0-9]*//; s/[^0-9.].*$//'
 }
 
 checkCreateReleaseAgent(){
@@ -2766,6 +4199,255 @@ checkCreateReleaseAgent(){
       umount /tmp/cgroup_3628d4 >/dev/null 2>&1
       rm -rf /tmp/cgroup_3628d4 >/dev/null 2>&1
   done
+}
+
+xft80530_kernel_status() {
+  case "$1" in
+    7.2.0-rc*)
+      xft80530_rc="$(printf '%s' "$1" | sed -nE 's/^7\.2\.0-rc([0-9]+).*/\1/p')"
+      if [ -n "$xft80530_rc" ] && [ "$xft80530_rc" -ge 7 ]; then
+        echo "fixed"
+      else
+        echo "affected"
+      fi
+      return
+      ;;
+  esac
+  xft80530_version="$(printf '%s' "$1" | sed -nE 's/^([0-9]+\.[0-9]+\.[0-9]+).*/\1/p')"
+  if [ -z "$xft80530_version" ]; then
+    echo "unknown"
+  elif lp_version_lt "$xft80530_version" "6.10.0"; then
+    echo "predates"
+  elif ! lp_version_lt "$xft80530_version" "7.2.0"; then
+    echo "fixed"
+  else
+    case "$xft80530_version" in
+      6.12.*)
+        if ! lp_version_lt "$xft80530_version" "6.12.105"; then
+          echo "fixed"
+        else
+          echo "affected"
+        fi
+        ;;
+      6.18.*)
+        if ! lp_version_lt "$xft80530_version" "6.18.46"; then
+          echo "fixed"
+        else
+          echo "affected"
+        fi
+        ;;
+      7.1.*)
+        if ! lp_version_lt "$xft80530_version" "7.1.10"; then
+          echo "fixed"
+        else
+          echo "affected"
+        fi
+        ;;
+      *) echo "affected" ;;
+    esac
+  fi
+}
+checkXFSTangoCVE202680530() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  xft80530_kernel="${1:-$(uname -r 2>/dev/null)}"
+  xft80530_mount_file="${2:-/proc/self/mounts}"
+  xft80530_os_release="${3:-/etc/os-release}"
+  [ -r "$xft80530_mount_file" ] || return 0
+  # Limit filesystem queries on hosts with very large mount namespaces.
+  xft80530_mounts="$(awk '$3 == "xfs" { print $2 }' "$xft80530_mount_file" 2>/dev/null | head -n 20)"
+  [ -n "$xft80530_mounts" ] || return 0
+  xft80530_status="$(xft80530_kernel_status "$xft80530_kernel")"
+  xft80530_distro_id="$(sed -nE 's/^ID="?([^" ]+)"?$/\1/p' "$xft80530_os_release" 2>/dev/null | head -n1)"
+  xft80530_distro_version="$(sed -nE 's/^VERSION_ID="?([^" ]+)"?$/\1/p' "$xft80530_os_release" 2>/dev/null | head -n1)"
+  # Red Hat confirms that its 5.14-based RHEL 9 kernel backported the
+  # vulnerable code, while RHEL 10 did not.  Do not trust upstream version
+  # boundaries alone for these vendor kernels.
+  case "$xft80530_distro_id:$xft80530_distro_version" in
+    rhel:9*|centos:9*|rocky:9*|almalinux:9*) xft80530_status="vendor_affected" ;;
+    rhel:10*) xft80530_status="vendor_unaffected" ;;
+  esac
+  xft80530_reflink_enabled=0
+  xft80530_reflink_unknown=0
+  print_3title "XFSTango XFS reflink LPE (CVE-2026-80530)" "T1068"
+  print_info "https://seclists.org/oss-sec/2026/q3/641"
+  echo "Kernel: $xft80530_kernel" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  echo "Mounted XFS filesystems (maximum 20):"
+  while IFS= read -r xft80530_mountpoint_escaped; do
+    [ -n "$xft80530_mountpoint_escaped" ] || continue
+    # /proc/self/mounts represents whitespace as octal escapes.
+    xft80530_mountpoint="$(printf '%b' "$xft80530_mountpoint_escaped")"
+    xft80530_info=""
+    if [ -n "$TIMEOUT" ] && command -v xfs_info >/dev/null 2>&1; then
+      xft80530_info="$("$TIMEOUT" 2 xfs_info "$xft80530_mountpoint" 2>/dev/null)"
+    fi
+    if printf '%s\n' "$xft80530_info" | grep -Eq '(^|[[:space:]])reflink=1([[:space:]]|$)'; then
+      xft80530_reflink_status="enabled"
+      xft80530_reflink_enabled=$((xft80530_reflink_enabled + 1))
+    elif printf '%s\n' "$xft80530_info" | grep -Eq '(^|[[:space:]])reflink=0([[:space:]]|$)'; then
+      xft80530_reflink_status="disabled"
+    else
+      xft80530_reflink_status="unknown (xfs_info unavailable or inconclusive)"
+      xft80530_reflink_unknown=$((xft80530_reflink_unknown + 1))
+    fi
+    printf '  %s - reflink %s\n' "$xft80530_mountpoint" "$xft80530_reflink_status"
+  done <<EOF
+$xft80530_mounts
+EOF
+  case "$xft80530_status" in
+    predates)
+      echo "NOT VULNERABLE: upstream kernel $xft80530_kernel predates the vulnerable code introduced in 6.10" | sed -${E} "s,.*,${SED_GREEN},"
+      ;;
+    fixed)
+      echo "NOT VULNERABLE by upstream version: kernel $xft80530_kernel is at or after a known fixed release" | sed -${E} "s,.*,${SED_GREEN},"
+      ;;
+    vendor_unaffected)
+      echo "NOT VULNERABLE according to the Red Hat advisory: this RHEL 10-family kernel did not include the vulnerable code" | sed -${E} "s,.*,${SED_GREEN},"
+      ;;
+    affected|vendor_affected)
+      if [ "$xft80530_reflink_enabled" -gt 0 ]; then
+        if [ "$xft80530_status" = "vendor_affected" ]; then
+          echo "POTENTIALLY VULNERABLE to CVE-2026-80530: this is a RHEL 9-family kernel (Red Hat lists RHEL 9 affected despite its 5.14 base), and XFS reflink is enabled" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+        else
+          echo "POTENTIALLY VULNERABLE to CVE-2026-80530: affected upstream kernel range and an XFS filesystem with reflink enabled" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+        fi
+        echo "Exploitation also requires an attacker-writable location and a readable target on the same XFS filesystem"
+        echo "Vendor kernels may contain a backported fix; verify the installed kernel package advisory" | sed -${E} "s,.*,${SED_YELLOW},"
+      elif [ "$xft80530_reflink_unknown" -gt 0 ]; then
+        echo "POTENTIALLY VULNERABLE to CVE-2026-80530: affected upstream kernel range; confirm whether reflink is enabled on the XFS filesystem(s)" | sed -${E} "s,.*,${SED_YELLOW},"
+      else
+        echo "Mitigated: the mounted XFS filesystem(s) report reflink disabled" | sed -${E} "s,.*,${SED_GREEN},"
+      fi
+      ;;
+    *)
+      echo "XFS is mounted, but kernel version could not be assessed for CVE-2026-80530" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+  esac
+  echo ""
+}
+
+ud7867_fixed_dpkg_version() {
+  # Known vendor backports from Debian DSA-6414-1 and Ubuntu USN-8701-1.
+  case "$1:$2" in
+    debian:trixie) echo "2.10.1-12.1+deb13u2" ;;
+    debian:forky|debian:sid) echo "2.11.2-1" ;;
+    ubuntu:noble) echo "2.10.1-6ubuntu1.5" ;;
+    ubuntu:resolute) echo "2.10.91-1ubuntu2.1" ;;
+  esac
+}
+checkUDisksCVE20267867() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  ud7867_root="${ROOT_FOLDER:-/}"
+  case "$ud7867_root" in
+    */) ;;
+    *) ud7867_root="${ud7867_root}/" ;;
+  esac
+  ud7867_fstab="${ud7867_root}etc/fstab"
+  [ -r "$ud7867_fstab" ] || return 0
+  ud7867_fstab_matches="$(awk '
+    /^[[:space:]]*#/ || NF < 4 { next }
+    {
+      ud7867_count = split($4, ud7867_options, ",")
+      for (ud7867_i = 1; ud7867_i <= ud7867_count; ud7867_i++) {
+        if (ud7867_options[ud7867_i] == "user" ||
+            ud7867_options[ud7867_i] == "users" ||
+            ud7867_options[ud7867_i] == "x-udisks-auth") {
+          print
+          next
+        }
+      }
+    }
+  ' "$ud7867_fstab" 2>/dev/null | head -n 10)"
+  [ -n "$ud7867_fstab_matches" ] || return 0
+  ud7867_binary=""
+  for ud7867_binary_candidate in usr/libexec/udisks2/udisksd usr/lib/udisks2/udisksd lib/udisks2/udisksd; do
+    if [ -x "${ud7867_root}${ud7867_binary_candidate}" ]; then
+      ud7867_binary="${ud7867_root}${ud7867_binary_candidate}"
+      break
+    fi
+  done
+  [ -n "$ud7867_binary" ] || return 0
+  ud7867_service_file="${ud7867_root}usr/share/dbus-1/system-services/org.freedesktop.UDisks2.service"
+  [ -r "$ud7867_service_file" ] || return 0
+  ud7867_full_version=""
+  ud7867_manager=""
+  if command -v dpkg-query >/dev/null 2>&1; then
+    ud7867_dpkg_record="$(dpkg-query --admindir="${ud7867_root}var/lib/dpkg" -W -f='$''{Status}|$''{Version}\n' udisks2 2>/dev/null | head -n1)"
+    case "$ud7867_dpkg_record" in
+      "install ok installed|"*)
+        ud7867_full_version="${ud7867_dpkg_record#*|}"
+        [ -n "$ud7867_full_version" ] && ud7867_manager="dpkg"
+        ;;
+    esac
+  fi
+  if [ -z "$ud7867_full_version" ] && command -v rpm >/dev/null 2>&1; then
+    if ud7867_rpm_record="$(rpm --root "$ud7867_root" -q --qf '%{VERSION}-%{RELEASE}\n' udisks2 2>/dev/null)"; then
+      ud7867_full_version="$(printf '%s\n' "$ud7867_rpm_record" | head -n1)"
+      [ -n "$ud7867_full_version" ] && ud7867_manager="rpm"
+    fi
+  fi
+  [ -n "$ud7867_full_version" ] || return 0
+  ud7867_os_release="${ud7867_root}etc/os-release"
+  ud7867_distro_id="$(sed -nE 's/^ID="?([^" ]+)"?$/\1/p' "$ud7867_os_release" 2>/dev/null | head -n1)"
+  ud7867_codename="$(sed -nE 's/^VERSION_CODENAME="?([^" ]+)"?$/\1/p' "$ud7867_os_release" 2>/dev/null | head -n1)"
+  ud7867_ubuntu_codename="$(sed -nE 's/^UBUNTU_CODENAME="?([^" ]+)"?$/\1/p' "$ud7867_os_release" 2>/dev/null | head -n1)"
+  if [ -n "$ud7867_ubuntu_codename" ]; then
+    ud7867_distro_id="ubuntu"
+    ud7867_codename="$ud7867_ubuntu_codename"
+  fi
+  ud7867_upstream_version="$(lp_extract_upstream_version "$ud7867_full_version")"
+  ud7867_dpkg_fixed=""
+  ud7867_status="unknown"
+  if [ "$ud7867_manager" = "dpkg" ] && command -v dpkg >/dev/null 2>&1; then
+    ud7867_dpkg_fixed="$(ud7867_fixed_dpkg_version "$ud7867_distro_id" "$ud7867_codename")"
+    if [ -n "$ud7867_dpkg_fixed" ]; then
+      if dpkg --compare-versions "$ud7867_full_version" lt "$ud7867_dpkg_fixed"; then
+        ud7867_status="affected"
+      else
+        ud7867_status="fixed"
+      fi
+    fi
+  fi
+  # RPM vendors commonly retain their old upstream version after backporting.
+  if [ "$ud7867_status" = "unknown" ] && [ "$ud7867_manager" = "rpm" ]; then
+    if rpm --root "$ud7867_root" -q --changelog udisks2 2>/dev/null | grep -q 'CVE-2026-7867'; then
+      ud7867_status="fixed"
+    fi
+  fi
+  if [ "$ud7867_status" = "unknown" ] && [ -n "$ud7867_upstream_version" ]; then
+    if lp_version_lt "$ud7867_upstream_version" "2.10.0"; then
+      ud7867_status="fixed"
+    elif lp_version_lt "$ud7867_upstream_version" "2.11.2"; then
+      ud7867_status="potential"
+    else
+      ud7867_status="fixed"
+    fi
+  fi
+  [ "$ud7867_status" = "affected" ] || [ "$ud7867_status" = "potential" ] || return 0
+  print_3title "UDisks as-user mount authorization bypass (CVE-2026-7867)" "T1068"
+  print_info "https://github.com/storaged-project/udisks/security/advisories/GHSA-j42g-v9jw-6ph3"
+  echo "udisks2 package: $ud7867_full_version ($ud7867_manager)" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  if [ "$ud7867_status" = "affected" ]; then
+    echo "VULNERABLE to CVE-2026-7867: package is below the known vendor fixed version and a qualifying fstab entry is present" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  else
+    echo "Potentially vulnerable to CVE-2026-7867: upstream version is in the affected range 2.10.0 through 2.11.1; verify vendor backports" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  fi
+  echo "Qualifying /etc/fstab entries (maximum 10):"
+  printf '%s\n' "$ud7867_fstab_matches"
+  echo ""
+}
+
+checkDockerRootless() {
+  DOCKER_ROOTLESS="No"
+  if docker info 2>/dev/null|grep -q rootless; then
+    DOCKER_ROOTLESS="Yes ($TIP_DOCKER_ROOTLESS)"
+  fi
+}
+
+inDockerGroup() {
+  DOCKER_GROUP="No"
+  if groups 2>/dev/null | grep -q '\bdocker\b'; then
+    DOCKER_GROUP="Yes"
+  fi
 }
 
 echo_no (){
@@ -2793,78 +4475,25 @@ checkDockerVersionExploits() {
   fi
 }
 
-checkContainerExploits() {
-  VULN_CVE_2019_5021="$(echo_no)"
-  if [ -f "/etc/alpine-release" ]; then
-    alpineVersion=$(cat /etc/alpine-release)
-    if [ "$(echo $alpineVersion | sed 's,\.,,g')" -ge "330" ] && [ "$(echo $alpineVersion | sed 's,\.,,g')" -le "360" ]; then
-      VULN_CVE_2019_5021="Yes"
+enumerateDockerDesktopAPI() {
+  if ! [ "$SEARCHED_DOCKER_DESKTOP_API" ]; then
+    SEARCHED_DOCKER_DESKTOP_API="1"
+    # Docker Desktop exposes its internal Engine API on the VM services host 192.168.65.7.
+    # CVE-2025-9074 (fixed in Docker Desktop 4.44.3) let a container reach this UNAUTHENTICATED
+    # Engine API on 192.168.65.7:2375 even when /var/run/docker.sock was NOT mounted, enabling a
+    # full container escape (e.g. creating a container that bind-mounts the host filesystem).
+    # Ref: https://nvd.nist.gov/vuln/detail/CVE-2025-9074
+    ddEndpoint="http://192.168.65.7:2375/info"
+    ddInfoResponse=""
+    if [ "$(command -v curl 2>/dev/null || echo -n '')" ]; then
+      ddInfoResponse="$(curl -s --max-time 3 "$ddEndpoint" 2>/dev/null)"
+    elif [ "$(command -v wget 2>/dev/null || echo -n '')" ]; then
+      ddInfoResponse="$(wget -q -T 3 -O - "$ddEndpoint" 2>/dev/null)"
     fi
-  fi
-}
-
-enumerateDockerSockets() {
-  dockerVersion="$(echo_not_found)"
-  if ! [ "$SEARCHED_DOCKER_SOCKETS" ]; then
-    SEARCHED_DOCKER_SOCKETS="1"
-    OLDIFS="$IFS"
-    IFS='
-'
-    # NOTE: This is intentionally "lightweight" (checks common runtime socket names) and avoids
-    # pseudo filesystems (/sys, /proc) to reduce noise and latency.
-    for int_sock in $(find / \
-      -path "/sys" -prune -o \
-      -path "/proc" -prune -o \
-      -type s \( \
-        -name "docker.sock" -o \
-        -name "docker.socket" -o \
-        -name "cri-dockerd.sock" -o \
-        -name "dockershim.sock" -o \
-        -name "containerd.sock" -o \
-        -name "containerd.sock.ttrpc" -o \
-        -name "crio.sock" -o \
-        -name "podman.sock" -o \
-        -name "kubelet.sock" -o \
-        -name "buildkitd.sock" -o \
-        -name "buildkit.sock" -o \
-        -name "firecracker-containerd.sock" -o \
-        -name "frakti.sock" -o \
-        -name "rktlet.sock" \
-      \) -print 2>/dev/null); do
-      # Basic permissions hint (you generally need write perms to connect to a unix socket).
-      if [ -w "$int_sock" ]; then
-        if echo "$int_sock" | grep -Eq "docker"; then
-          echo "You have write permissions over Docker socket $int_sock" | sed -${E} "s,$int_sock,${SED_RED_YELLOW},g"
-        else
-          echo "You have write permissions over interesting socket $int_sock" | sed -${E} "s,$int_sock,${SED_RED},g"
-        fi
-      else
-        echo "You don't have write permissions over interesting socket $int_sock" | sed -${E} "s,$int_sock,${SED_GREEN},g"
-      fi
-      # Validate whether this looks like a Docker-compatible API socket (amicontained-style) when curl exists.
-      docker_enumerated=""
-      if [ "$(command -v curl 2>/dev/null || echo -n '')" ]; then
-        sockInfoResponse="$(curl -s --max-time 2 --unix-socket "$int_sock" http://localhost/info 2>/dev/null)"
-        if echo "$sockInfoResponse" | grep -q "ServerVersion"; then
-          echo "Valid Docker API socket: $int_sock" | sed -${E} "s,$int_sock,${SED_RED_YELLOW},g"
-          dockerVersion=$(echo "$sockInfoResponse" | tr ',' '\n' | grep 'ServerVersion' | cut -d'"' -f 4)
-          echo "$sockInfoResponse" | tr ',' '\n' | grep -E "$GREP_DOCKER_SOCK_INFOS" | grep -v "$GREP_DOCKER_SOCK_INFOS_IGNORE" | tr -d '"'
-          docker_enumerated="1"
-        fi
-      fi
-      # Fallback to docker CLI if curl is missing or the /info request didn't work.
-      # Use DOCKER_HOST so we can target non-default socket paths when possible.
-      if [ "$(command -v docker 2>/dev/null || echo -n '')" ] && ! [ "$docker_enumerated" ]; then
-        if [ -w "$int_sock" ] && echo "$int_sock" | grep -Eq "docker"; then
-          sockInfoResponse="$(DOCKER_HOST="unix://$int_sock" docker info 2>/dev/null)"
-          if [ "$sockInfoResponse" ]; then
-            dockerVersion=$(echo "$sockInfoResponse" | grep -i "^ Server Version:" | awk '{print $4}' | head -n 1)
-            printf "%s\n" "$sockInfoResponse" | grep -E "$GREP_DOCKER_SOCK_INFOS" | grep -v "$GREP_DOCKER_SOCK_INFOS_IGNORE" | tr -d '"'
-          fi
-        fi
-      fi
-    done
-    IFS="$OLDIFS"
+    if echo "$ddInfoResponse" | grep -q "ServerVersion"; then
+      echo "Docker Desktop internal Engine API (CVE-2025-9074) reachable at 192.168.65.7:2375 - container escape possible!" | sed -${E} "s,reachable at 192.168.65.7:2375,${SED_RED_YELLOW},g"
+      echo "$ddInfoResponse" | tr ',' '\n' | grep -E "$GREP_DOCKER_SOCK_INFOS" | grep -v "$GREP_DOCKER_SOCK_INFOS_IGNORE" | tr -d '"'
+    fi
   fi
 }
 
@@ -2959,6 +4588,81 @@ checkProcSysBreakouts(){
   done
 }
 
+checkContainerExploits() {
+  VULN_CVE_2019_5021="$(echo_no)"
+  if [ -f "/etc/alpine-release" ]; then
+    alpineVersion=$(cat /etc/alpine-release)
+    if [ "$(echo $alpineVersion | sed 's,\.,,g')" -ge "330" ] && [ "$(echo $alpineVersion | sed 's,\.,,g')" -le "360" ]; then
+      VULN_CVE_2019_5021="Yes"
+    fi
+  fi
+}
+
+enumerateDockerSockets() {
+  dockerVersion="$(echo_not_found)"
+  if ! [ "$SEARCHED_DOCKER_SOCKETS" ]; then
+    SEARCHED_DOCKER_SOCKETS="1"
+    OLDIFS="$IFS"
+    IFS='
+'
+    # NOTE: This is intentionally "lightweight" (checks common runtime socket names) and avoids
+    # pseudo filesystems (/sys, /proc) to reduce noise and latency.
+    for int_sock in $(find / \
+      -path "/sys" -prune -o \
+      -path "/proc" -prune -o \
+      -type s \( \
+        -name "docker.sock" -o \
+        -name "docker.socket" -o \
+        -name "cri-dockerd.sock" -o \
+        -name "dockershim.sock" -o \
+        -name "containerd.sock" -o \
+        -name "containerd.sock.ttrpc" -o \
+        -name "crio.sock" -o \
+        -name "podman.sock" -o \
+        -name "kubelet.sock" -o \
+        -name "buildkitd.sock" -o \
+        -name "buildkit.sock" -o \
+        -name "firecracker-containerd.sock" -o \
+        -name "frakti.sock" -o \
+        -name "rktlet.sock" \
+      \) -print 2>/dev/null); do
+      # Basic permissions hint (you generally need write perms to connect to a unix socket).
+      if [ -w "$int_sock" ]; then
+        if echo "$int_sock" | grep -Eq "docker"; then
+          echo "You have write permissions over Docker socket $int_sock" | sed -${E} "s,$int_sock,${SED_RED_YELLOW},g"
+        else
+          echo "You have write permissions over interesting socket $int_sock" | sed -${E} "s,$int_sock,${SED_RED},g"
+        fi
+      else
+        echo "You don't have write permissions over interesting socket $int_sock" | sed -${E} "s,$int_sock,${SED_GREEN},g"
+      fi
+      # Validate whether this looks like a Docker-compatible API socket (amicontained-style) when curl exists.
+      docker_enumerated=""
+      if [ "$(command -v curl 2>/dev/null || echo -n '')" ]; then
+        sockInfoResponse="$(curl -s --max-time 2 --unix-socket "$int_sock" http://localhost/info 2>/dev/null)"
+        if echo "$sockInfoResponse" | grep -q "ServerVersion"; then
+          echo "Valid Docker API socket: $int_sock" | sed -${E} "s,$int_sock,${SED_RED_YELLOW},g"
+          dockerVersion=$(echo "$sockInfoResponse" | tr ',' '\n' | grep 'ServerVersion' | cut -d'"' -f 4)
+          echo "$sockInfoResponse" | tr ',' '\n' | grep -E "$GREP_DOCKER_SOCK_INFOS" | grep -v "$GREP_DOCKER_SOCK_INFOS_IGNORE" | tr -d '"'
+          docker_enumerated="1"
+        fi
+      fi
+      # Fallback to docker CLI if curl is missing or the /info request didn't work.
+      # Use DOCKER_HOST so we can target non-default socket paths when possible.
+      if [ "$(command -v docker 2>/dev/null || echo -n '')" ] && ! [ "$docker_enumerated" ]; then
+        if [ -w "$int_sock" ] && echo "$int_sock" | grep -Eq "docker"; then
+          sockInfoResponse="$(DOCKER_HOST="unix://$int_sock" docker info 2>/dev/null)"
+          if [ "$sockInfoResponse" ]; then
+            dockerVersion=$(echo "$sockInfoResponse" | grep -i "^ Server Version:" | awk '{print $4}' | head -n 1)
+            printf "%s\n" "$sockInfoResponse" | grep -E "$GREP_DOCKER_SOCK_INFOS" | grep -v "$GREP_DOCKER_SOCK_INFOS_IGNORE" | tr -d '"'
+          fi
+        fi
+      fi
+    done
+    IFS="$OLDIFS"
+  fi
+}
+
 containerCheck() {
   inContainer=""
   containerType="$(echo_no)"
@@ -2970,11 +4674,17 @@ containerCheck() {
     inContainer="1"
     containerType="docker\n"
   fi
-  # Are we inside kubenetes?
+  # Are we inside Kubernetes? Service-account mounts and the API service
+  # environment are useful on cgroup v2/containerd systems where cgroups may
+  # not expose a kubepods path.
   if grep "/kubepod" /proc/1/cgroup -qa 2>/dev/null ||
-    grep -qai kubepods /proc/self/cgroup 2>/dev/null; then
+    grep -qai kubepods /proc/self/cgroup 2>/dev/null ||
+    [ -d "/var/run/secrets/kubernetes.io/serviceaccount" ] ||
+    [ -d "/run/secrets/kubernetes.io/serviceaccount" ] ||
+    [ -n "${KUBERNETES_SERVICE_HOST:-}" ]; then
     inContainer="1"
-    if [ "$containerType" ]; then containerType="$containerType (kubernetes)\n"
+    if echo "$containerType" | grep -qi "kubernetes"; then :
+    elif [ "$containerType" ] && [ "$containerType" != "$(echo_no)" ]; then containerType="$containerType (kubernetes)\n"
     else containerType="kubernetes\n"
     fi
   fi
@@ -3015,10 +4725,10 @@ containerCheck() {
   fi
 }
 
-check_tencent_cvm () {
-  is_tencent_cvm="No"
-  if grep -qi Tencent /etc/cloud/cloud.cfg 2>/dev/null; then
-      is_tencent_cvm="Yes"
+check_aliyun_ecs(){
+  is_aliyun_ecs="No"
+  if [ -f "/etc/cloud/cloud.cfg.d/aliyun_cloud.cfg" ]; then 
+    is_aliyun_ecs="Yes"
   fi
 }
 
@@ -3033,6 +4743,13 @@ check_ibm_vm(){
   fi
 }
 
+check_do(){
+  is_do="No"
+  if [ -f "/etc/cloud/cloud.cfg.d/90-digitalocean.cfg" ]; then
+    is_do="Yes"
+  fi
+}
+
 check_az_automation_acc(){
   is_az_automation_acc="No"
   if env | grep -iq "azure" && env | grep -iq "AutomationServiceEndpoint"; then
@@ -3040,17 +4757,10 @@ check_az_automation_acc(){
   fi
 }
 
-check_aliyun_ecs(){
-  is_aliyun_ecs="No"
-  if [ -f "/etc/cloud/cloud.cfg.d/aliyun_cloud.cfg" ]; then 
-    is_aliyun_ecs="Yes"
-  fi
-}
-
-check_do(){
-  is_do="No"
-  if [ -f "/etc/cloud/cloud.cfg.d/90-digitalocean.cfg" ]; then
-    is_do="Yes"
+check_tencent_cvm () {
+  is_tencent_cvm="No"
+  if grep -qi Tencent /etc/cloud/cloud.cfg 2>/dev/null; then
+      is_tencent_cvm="Yes"
   fi
 }
 
@@ -3069,6 +4779,17 @@ check_aws_ec2(){
   if [ "$is_aws_ec2" = "Yes" ] && grep -iq "Beanstalk" "/etc/motd"; then
     is_aws_ec2_beanstalk="Yes"
   fi
+}
+
+exec_with_jq(){
+  if [ "$(command -v jq || echo -n '')" ]; then 
+    $@ | jq 2>/dev/null;
+    if ! [ $? -eq 0 ]; then
+      $@;
+    fi
+   else 
+    $@;
+   fi
 }
 
 check_aws_ecs(){
@@ -3101,17 +4822,6 @@ check_aws_codebuild(){
   if [ -f "/codebuild/output/tmp/env.sh" ] && grep -q "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI" "/codebuild/output/tmp/env.sh" ; then
     is_aws_codebuild="Yes"
   fi
-}
-
-exec_with_jq(){
-  if [ "$(command -v jq || echo -n '')" ]; then 
-    $@ | jq 2>/dev/null;
-    if ! [ $? -eq 0 ]; then
-      $@;
-    fi
-   else 
-    $@;
-   fi
 }
 
 check_gcp(){
@@ -3185,6 +4895,77 @@ print_azure_standard_identity_tokens() {
   print_azure_identity_token "Storage token" "https://storage.azure.com/"
 }
 
+checkSystemdWritableExecPaths() {
+  [ "$(uname -s 2>/dev/null)" = "Linux" ] || return 0
+  [ -z "${IAMROOT:-}" ] || return 0
+  command -v systemctl >/dev/null 2>&1 || return 0
+  # Active units provide the strongest signal: their configured executable is
+  # already trusted by PID 1 and is likely to be invoked again on restart.
+  sdwed_units="$(systemctl list-units --type=service --state=active --no-legend --no-pager 2>/dev/null |
+    awk '$1 ~ /\.service$/ { print $1 }' | head -n 200)"
+  [ -n "$sdwed_units" ] || return 0
+  sdwed_findings=""
+  for sdwed_unit in $sdwed_units; do
+    sdwed_properties="$(systemctl show "$sdwed_unit" \
+      -p User -p DynamicUser -p RootImage -p RootDirectory \
+      -p ExecStartPre -p ExecStart -p ExecStartPost -p ExecReload \
+      -p ExecStop -p ExecStopPost 2>/dev/null)"
+    sdwed_user="$(printf '%s\n' "$sdwed_properties" | sed -n 's/^User=//p' | head -n 1)"
+    case "$sdwed_user" in
+      ""|root|0) ;;
+      *) continue ;;
+    esac
+    sdwed_dynamic_user="$(printf '%s\n' "$sdwed_properties" | sed -n 's/^DynamicUser=//p' | head -n 1)"
+    if [ -z "$sdwed_user" ] && [ "$sdwed_dynamic_user" = "yes" ]; then
+      continue
+    fi
+    # RootImage paths are not ordinary host paths. Avoid guessing whether a
+    # writable host directory maps into the image and producing a false alert.
+    sdwed_root_image="$(printf '%s\n' "$sdwed_properties" | sed -n 's/^RootImage=//p' | head -n 1)"
+    [ -z "$sdwed_root_image" ] || continue
+    sdwed_root_dir="$(printf '%s\n' "$sdwed_properties" | sed -n 's/^RootDirectory=//p' | head -n 1)"
+    sdwed_exec_records="$(printf '%s\n' "$sdwed_properties" |
+      awk '
+        {
+          sdwed_rest = $0
+          while (match(sdwed_rest, /path=[^ ;}]*/)) {
+            print substr(sdwed_rest, RSTART + 5, RLENGTH - 5)
+            sdwed_rest = substr(sdwed_rest, RSTART + RLENGTH)
+          }
+        }
+      ' | sort -u)"
+    for sdwed_exec in $sdwed_exec_records; do
+      case "$sdwed_exec" in
+        /*) ;;
+        *) continue ;;
+      esac
+      if [ -n "$sdwed_root_dir" ] && [ "$sdwed_root_dir" != "/" ]; then
+        sdwed_exec_host="${sdwed_root_dir%/}${sdwed_exec}"
+      else
+        sdwed_exec_host="$sdwed_exec"
+      fi
+      sdwed_exec_parent="${sdwed_exec_host%/*}"
+      [ -n "$sdwed_exec_parent" ] || sdwed_exec_parent="/"
+      [ -d "$sdwed_exec_parent" ] || continue
+      [ -w "$sdwed_exec_parent" ] && [ -x "$sdwed_exec_parent" ] || continue
+      # In a sticky directory, a user cannot replace somebody else's existing
+      # entry despite being able to create files alongside it.
+      if [ -k "$sdwed_exec_parent" ] && [ -e "$sdwed_exec_host" ] && ! [ -O "$sdwed_exec_host" ]; then
+        continue
+      fi
+      if [ -z "$sdwed_findings" ]; then
+        print_3title "Root systemd service executables replaceable through writable directories" "T1543.002,T1574.010"
+        print_info "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#User="
+        sdwed_findings="found"
+      fi
+      echo "$sdwed_unit: $sdwed_exec_host (writable parent: $sdwed_exec_parent)" |
+        sed -${E} "s,.*,${SED_RED_YELLOW},"
+      ls -ld "$sdwed_exec_parent" "$sdwed_exec_host" 2>/dev/null
+    done
+  done
+  [ -z "$sdwed_findings" ] || echo ""
+}
+
 print_ps(){
   (ls -d /proc/*/ 2>/dev/null | while read f; do
     CMDLINE=$(cat $f/cmdline 2>/dev/null | grep -av "seds,"); #Delete my own sed processess
@@ -3204,6 +4985,53 @@ check_icmp(){
   # example.com
   ((ping -c 1 1.1.1.1 2>/dev/null | grep -Ei "1 received|1 packets received" && echo "ICMP is accessible" || echo "ICMP is not accessible" 2>/dev/null) | grep "accessible" && exit 0 ) 2>/dev/null || echo "ICMP is not accessible" & local_pid=$!
   sleep $TIMEOUT_INTERNET_SECONDS_ICMP && kill -9 $local_pid 2>/dev/null && echo "ICMP is not accessible"
+}
+
+su_try_pwd(){
+  BFUSER=$1
+  PASSWORDTRY=$2
+  trysu=$(echo "$PASSWORDTRY" | timeout 1 su $BFUSER -c whoami 2>/dev/null)
+    if [ $? -eq 0 ]; then
+    echo "  You can login as $BFUSER using password: $PASSWORDTRY" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  fi
+}
+
+check_tcp_443_bin () {
+  local TIMEOUT_INTERNET_SECONDS_443_BIN=$1
+  local url_443="https://1.1.1.1"
+  if command -v curl >/dev/null 2>&1; then
+    if curl -s -k --connect-timeout "$TIMEOUT_INTERNET_SECONDS_443_BIN" "$url_443" >/dev/null 2>&1
+    then
+      echo "Port 443 is accessible with curl"
+      return 0                      # ✅ success
+    else
+      echo "Port 443 is not accessible with curl"
+      return 1
+    fi
+  elif command -v wget >/dev/null 2>&1; then
+    if wget -q --no-check-certificate --timeout="$TIMEOUT_INTERNET_SECONDS_443_BIN" -O - "$url_443" >/dev/null 2>&1
+    then
+      echo "Port 443 is accessible with wget"
+      return 0
+    else
+      echo "Port 443 is not accessible with wget"
+      return 1
+    fi
+  else
+    echo "Neither curl nor wget available"
+    return 1
+  fi
+}
+
+check_tcp_80(){
+  local TIMEOUT_INTERNET_SECONDS_80=$1
+  if ! [ -f "/bin/bash" ]; then
+    echo "  /bin/bash not found"
+    return
+  fi
+  # example.com
+  (bash -c '(echo >/dev/tcp/104.18.74.230/80 2>/dev/null && echo "Port 80 is accessible" && exit 0) 2>/dev/null || echo "Port 80 is not accessible"') & local_pid=$!
+  sleep $TIMEOUT_INTERNET_SECONDS_80 && kill -9 $local_pid 2>/dev/null && echo "Port 80 is not accessible"
 }
 
 linpeas_json_escape(){
@@ -3479,33 +5307,6 @@ linpeas_print_package_vulnerabilities(){
   fi
 }
 
-check_tcp_443_bin () {
-  local TIMEOUT_INTERNET_SECONDS_443_BIN=$1
-  local url_443="https://1.1.1.1"
-  if command -v curl >/dev/null 2>&1; then
-    if curl -s -k --connect-timeout "$TIMEOUT_INTERNET_SECONDS_443_BIN" "$url_443" >/dev/null 2>&1
-    then
-      echo "Port 443 is accessible with curl"
-      return 0                      # ✅ success
-    else
-      echo "Port 443 is not accessible with curl"
-      return 1
-    fi
-  elif command -v wget >/dev/null 2>&1; then
-    if wget -q --no-check-certificate --timeout="$TIMEOUT_INTERNET_SECONDS_443_BIN" -O - "$url_443" >/dev/null 2>&1
-    then
-      echo "Port 443 is accessible with wget"
-      return 0
-    else
-      echo "Port 443 is not accessible with wget"
-      return 1
-    fi
-  else
-    echo "Neither curl nor wget available"
-    return 1
-  fi
-}
-
 check_tcp_443(){
   local TIMEOUT_INTERNET_SECONDS_443=$1
   if ! [ -f "/bin/bash" ]; then
@@ -3515,26 +5316,6 @@ check_tcp_443(){
   # example.com
   (bash -c '(echo >/dev/tcp/104.18.74.230/443 2>/dev/null && echo "Port 443 is accessible" && exit 0) 2>/dev/null || echo "Port 443 is not accessible"') & local_pid=$!
   sleep $TIMEOUT_INTERNET_SECONDS_443 && kill -9 $local_pid 2>/dev/null && echo "Port 443 is not accessible"
-}
-
-su_try_pwd(){
-  BFUSER=$1
-  PASSWORDTRY=$2
-  trysu=$(echo "$PASSWORDTRY" | timeout 1 su $BFUSER -c whoami 2>/dev/null)
-    if [ $? -eq 0 ]; then
-    echo "  You can login as $BFUSER using password: $PASSWORDTRY" | sed -${E} "s,.*,${SED_RED_YELLOW},"
-  fi
-}
-
-check_tcp_80(){
-  local TIMEOUT_INTERNET_SECONDS_80=$1
-  if ! [ -f "/bin/bash" ]; then
-    echo "  /bin/bash not found"
-    return
-  fi
-  # example.com
-  (bash -c '(echo >/dev/tcp/104.18.74.230/80 2>/dev/null && echo "Port 80 is accessible" && exit 0) 2>/dev/null || echo "Port 80 is not accessible"') & local_pid=$!
-  sleep $TIMEOUT_INTERNET_SECONDS_80 && kill -9 $local_pid 2>/dev/null && echo "Port 80 is not accessible"
 }
 
 check_dns(){
@@ -3595,8 +5376,503 @@ get_current_user_privot_pid(){
     fi
 }
 
+doas_extract_upstream_version() {
+  printf "%s\n" "$1" | grep -oE '[0-9]+(\.[0-9]+){1,2}' | head -n 1
+}
+doas_version_ge() {
+  awk -v left="$1" -v right="$2" 'BEGIN {
+    left_n = split(left, left_v, ".")
+    right_n = split(right, right_v, ".")
+    max_n = left_n > right_n ? left_n : right_n
+    for (i = 1; i <= max_n; i++) {
+      left_i = (i <= left_n ? left_v[i] : 0) + 0
+      right_i = (i <= right_n ? right_v[i] : 0) + 0
+      if (left_i > right_i) exit 0
+      if (left_i < right_i) exit 1
+    }
+    exit 0
+  }'
+}
+doas_version_lt() {
+  if doas_version_ge "$1" "$2"; then
+    return 1
+  fi
+  return 0
+}
+doas_version_le() {
+  if doas_version_lt "$2" "$1"; then
+    return 1
+  fi
+  return 0
+}
+doas_read_rules() {
+  awk '
+    function trim(value) {
+      sub(/^[[:space:]]+/, "", value)
+      sub(/[[:space:]]+$/, "", value)
+      return value
+    }
+    {
+      source = $0
+      output = ""
+      quoted = 0
+      escaped = 0
+      for (i = 1; i <= length(source); i++) {
+        char = substr(source, i, 1)
+        if (char == "#" && !quoted) break
+        output = output char
+        if (char == "\"" && !escaped) quoted = !quoted
+        if (char == "\\" && !escaped) escaped = 1
+        else escaped = 0
+      }
+      output = trim(output)
+      if (output ~ /^(permit|deny)([[:space:]]|$)/)
+        printf "%d\t%s\n", NR, output
+    }
+  ' "$1" 2>/dev/null
+}
+doas_rule_identity() {
+  printf "%s\n" "$1" | awk '
+    {
+      in_setenv = 0
+      for (i = 2; i <= NF; i++) {
+        token = $i
+        if (in_setenv) {
+          if (token ~ /}/) in_setenv = 0
+          continue
+        }
+        if (token == "setenv") {
+          in_setenv = 1
+          continue
+        }
+        if (token == "nopass" || token == "nolog" || token == "persist" || token == "keepenv")
+          continue
+        gsub(/^"|"$/, "", token)
+        print token
+        exit
+      }
+    }
+  '
+}
+doas_rule_has_option() {
+  printf "%s\n" "$1" | awk -v wanted="$2" '
+    {
+      in_setenv = 0
+      for (i = 2; i <= NF; i++) {
+        token = $i
+        if (in_setenv) {
+          if (token ~ /}/) in_setenv = 0
+          continue
+        }
+        if (token == "setenv") {
+          if (wanted == token) exit 0
+          in_setenv = 1
+          continue
+        }
+        if (token == "nopass" || token == "nolog" || token == "persist" || token == "keepenv") {
+          if (wanted == token) exit 0
+          continue
+        }
+        exit 1
+      }
+      exit 1
+    }
+  '
+}
+doas_rule_has_dangerous_environment() {
+  if doas_rule_has_option "$1" keepenv; then
+    return 0
+  fi
+  printf "%s\n" "$1" | grep -Eq '(^|[[:space:]{])(setenv[[:space:]]*\{[^}]*[[:space:]])?(PATH|LD_PRELOAD|LD_LIBRARY_PATH|BASH_ENV|ENV|PYTHONPATH|PERL5LIB|RUBYLIB)([=[:space:]}]|$)'
+}
+doas_rule_command() {
+  printf "%s\n" "$1" | awk '
+    {
+      for (i = 1; i < NF; i++) {
+        if ($i == "cmd") {
+          command = $(i + 1)
+          gsub(/^"|"$/, "", command)
+          print command
+          exit
+        }
+      }
+    }
+  '
+}
+doas_rule_targets_root() {
+  printf "%s\n" "$1" | awk '
+    {
+      for (i = 1; i < NF; i++) {
+        if ($i == "as") {
+          target = $(i + 1)
+          gsub(/^"|"$/, "", target)
+          exit(target == "root" || target == "0" || target == "#0" ? 0 : 1)
+        }
+      }
+      exit 0
+    }
+  '
+}
+doas_rule_applies_to_current_user() {
+  doas_rule_identity_value="$(doas_rule_identity "$1")"
+  case "$doas_rule_identity_value" in
+    "$doas_current_user"|"$doas_current_uid"|"#$doas_current_uid") return 0 ;;
+  esac
+  case "$doas_rule_identity_value" in
+    :*)
+      doas_rule_identity_value="${doas_rule_identity_value#:}"
+      for doas_candidate in $doas_current_groups $doas_current_gids; do
+        if [ "$doas_candidate" = "$doas_rule_identity_value" ] || [ "#$doas_candidate" = "$doas_rule_identity_value" ]; then
+          return 0
+        fi
+      done
+      ;;
+  esac
+  return 1
+}
+doas_command_is_dangerous() {
+  doas_rule_cmd="$1"
+  doas_rule_cmd="${doas_rule_cmd##*/}"
+  case "$doas_rule_cmd" in
+    ash|awk|bash|busybox|csh|dash|dstat|ed|env|expect|find|fish|gdb|git|ionice|jrunscript|ksh|less|lua|make|more|mv|nano|nawk|nc|ncat|nice|node|nvim|perl|php|python|python2|python3|rake|rlwrap|ruby|run-parts|rvim|sed|sh|socat|sqlite3|tar|tee|tclsh|vi|vim|watch|xargs|zsh)
+      return 0
+      ;;
+  esac
+  if [ -n "${sudoVB1:-}" ] && printf " %s\n" "$1" | grep -Eq "$sudoVB1" 2>/dev/null; then
+    return 0
+  fi
+  if [ -n "${sudoVB2:-}" ] && printf " %s\n" "$1" | grep -Eq "$sudoVB2" 2>/dev/null; then
+    return 0
+  fi
+  return 1
+}
+doas_get_package_details() {
+  doas_package_manager=""
+  doas_package_name=""
+  doas_package_full_version=""
+  doas_package_source=""
+  doas_package_homepage=""
+  doas_package_implementation="unknown"
+  if command -v dpkg-query >/dev/null 2>&1; then
+    doas_package_name="$(dpkg-query -S "$1" 2>/dev/null | head -n 1 | sed 's/: .*//' | cut -d: -f1)"
+    if [ -n "$doas_package_name" ]; then
+      doas_package_manager="dpkg"
+      doas_package_full_version="$(dpkg-query -W -f='$''{Version}\n' "$doas_package_name" 2>/dev/null | head -n 1)"
+      doas_package_source="$(dpkg-query -W -f='$''{source:Package}\n' "$doas_package_name" 2>/dev/null | head -n 1 | sed 's/^src://')"
+      doas_package_homepage="$(dpkg-query -W -f='$''{Homepage}\n' "$doas_package_name" 2>/dev/null | head -n 1)"
+    fi
+  elif command -v rpm >/dev/null 2>&1; then
+    doas_package_line="$(rpm -qf --qf '%{NAME}|%{VERSION}-%{RELEASE}|%{URL}\n' "$1" 2>/dev/null | head -n 1)"
+    if [ -n "$doas_package_line" ]; then
+      doas_package_manager="rpm"
+      doas_package_name="$(printf "%s" "$doas_package_line" | cut -d'|' -f1)"
+      doas_package_full_version="$(printf "%s" "$doas_package_line" | cut -d'|' -f2)"
+      doas_package_homepage="$(printf "%s" "$doas_package_line" | cut -d'|' -f3-)"
+    fi
+  elif command -v apk >/dev/null 2>&1; then
+    for doas_candidate in opendoas doas; do
+      doas_candidate_version="$(apk info -e -v "$doas_candidate" 2>/dev/null | head -n 1)"
+      if [ -n "$doas_candidate_version" ]; then
+        doas_package_manager="apk"
+        doas_package_name="$doas_candidate"
+        doas_package_full_version="${doas_candidate_version#${doas_candidate}-}"
+        doas_package_homepage="$(apk info -a "$doas_candidate" 2>/dev/null | sed -n 's/^webpage[[:space:]]*:[[:space:]]*//p' | head -n 1)"
+        break
+      fi
+    done
+  elif command -v pacman >/dev/null 2>&1; then
+    doas_package_line="$(pacman -Qo "$1" 2>/dev/null | head -n 1)"
+    doas_package_name="$(printf "%s\n" "$doas_package_line" | sed -nE 's/.* is owned by ([^ ]+) .*/\1/p')"
+    doas_package_full_version="$(printf "%s\n" "$doas_package_line" | sed -nE 's/.* is owned by [^ ]+ ([^ ]+).*/\1/p')"
+    if [ -n "$doas_package_name" ]; then
+      doas_package_manager="pacman"
+      doas_package_homepage="$(pacman -Qi "$doas_package_name" 2>/dev/null | sed -n 's/^URL[[:space:]]*:[[:space:]]*//p' | head -n 1)"
+    fi
+  elif command -v pkg >/dev/null 2>&1; then
+    doas_package_name="$(pkg which -q "$1" 2>/dev/null | head -n 1)"
+    if [ -n "$doas_package_name" ]; then
+      doas_package_manager="pkg"
+      doas_package_line="$(pkg query '%n|%v|%o|%w' "$doas_package_name" 2>/dev/null | head -n 1)"
+      doas_package_name="$(printf "%s" "$doas_package_line" | cut -d'|' -f1)"
+      doas_package_full_version="$(printf "%s" "$doas_package_line" | cut -d'|' -f2)"
+      doas_package_source="$(printf "%s" "$doas_package_line" | cut -d'|' -f3)"
+      doas_package_homepage="$(printf "%s" "$doas_package_line" | cut -d'|' -f4-)"
+    fi
+  fi
+  doas_homepage_lower="$(printf "%s" "$doas_package_homepage" | tr '[:upper:]' '[:lower:]')"
+  case "$doas_homepage_lower:$doas_package_source:$doas_package_name" in
+    *duncaen/opendoas*|*:opendoas:*|*:*:opendoas) doas_package_implementation="opendoas" ;;
+    *slicer69/doas*) doas_package_implementation="slicer69" ;;
+  esac
+  if [ "$(uname -s 2>/dev/null)" = "OpenBSD" ]; then
+    doas_package_implementation="openbsd"
+  fi
+}
+doas_config_syntax_valid() {
+  if [ -n "${TIMEOUT:-}" ]; then
+    "$TIMEOUT" 5 "$1" -C "$2" >/dev/null 2>&1
+  else
+    "$1" -C "$2" >/dev/null 2>&1
+  fi
+}
+doas_check_command() {
+  if [ -n "${TIMEOUT:-}" ]; then
+    "$TIMEOUT" 5 "$1" -C "$2" "$3" 2>/dev/null
+  else
+    "$1" -C "$2" "$3" 2>/dev/null
+  fi
+}
+
+nr48990_fixed_dpkg_version() {
+  # Vendor backports from Ubuntu CVE-2024-48990 and Debian DSA-5815-1 /
+  # DLA-3957-1; comparing only the upstream 3.8 version would misclassify them.
+  case "$1:$2" in
+    debian:bullseye|raspbian:bullseye) echo "3.5-4+deb11u4" ;;
+    debian:bookworm|raspbian:bookworm) echo "3.6-4+deb12u2" ;;
+    debian:trixie|debian:forky|debian:sid) echo "3.7-3.1" ;;
+    ubuntu:xenial) echo "2.6-1ubuntu0.1~esm1" ;;
+    ubuntu:bionic) echo "3.1-1ubuntu0.1+esm1" ;;
+    ubuntu:focal) echo "3.4-6ubuntu0.1+esm1" ;;
+    ubuntu:jammy) echo "3.5-5ubuntu2.2" ;;
+    ubuntu:noble) echo "3.6-7ubuntu4.3" ;;
+    ubuntu:oracular) echo "3.6-8ubuntu4.2" ;;
+    ubuntu:plucky) echo "3.6-8ubuntu6" ;;
+  esac
+}
+nr48990_effective_interpscan() {
+  nr48990_config="1"
+  for nr48990_config_file in "$1"etc/needrestart/needrestart.conf "$1"etc/needrestart/conf.d/*.conf; do
+    [ -r "$nr48990_config_file" ] || continue
+    nr48990_config_file_value="$(awk '
+      /^[[:space:]]*#/ { next }
+      {
+        nr48990_line = $0
+        sub(/[[:space:]]*#.*/, "", nr48990_line)
+        if (nr48990_line ~ /^[[:space:]]*[$]nrconf[[:space:]]*\{[[:space:]]*[\047\042]?interpscan[\047\042]?[[:space:]]*\}[[:space:]]*=[[:space:]]*[01][[:space:]]*;/) {
+          sub(/^.*=[[:space:]]*/, "", nr48990_line)
+          sub(/[[:space:]]*;.*/, "", nr48990_line)
+          print nr48990_line
+        }
+      }
+    ' "$nr48990_config_file" 2>/dev/null | tail -n1)"
+    [ -n "$nr48990_config_file_value" ] && nr48990_config="$nr48990_config_file_value"
+  done
+  printf '%s' "$nr48990_config"
+}
+checkNeedrestartCVE202448990() {
+  nr48990_root="${ROOT_FOLDER:-/}"
+  case "$nr48990_root" in
+    */) ;;
+    *) nr48990_root="${nr48990_root}/" ;;
+  esac
+  nr48990_binary=""
+  if [ "$nr48990_root" = "/" ]; then
+    nr48990_binary="$(command -v needrestart 2>/dev/null)"
+  else
+    for nr48990_binary_candidate in usr/sbin/needrestart usr/bin/needrestart sbin/needrestart bin/needrestart; do
+      if [ -f "${nr48990_root}${nr48990_binary_candidate}" ]; then
+        nr48990_binary="${nr48990_root}${nr48990_binary_candidate}"
+        break
+      fi
+    done
+  fi
+  nr48990_full_version=""
+  nr48990_manager=""
+  if command -v dpkg-query >/dev/null 2>&1; then
+    nr48990_dpkg_record="$(dpkg-query --admindir="${nr48990_root}var/lib/dpkg" -W -f='$''{Status}|$''{Version}\n' needrestart 2>/dev/null | head -n1)"
+    case "$nr48990_dpkg_record" in
+      "install ok installed|"*)
+        nr48990_full_version="${nr48990_dpkg_record#*|}"
+        [ -n "$nr48990_full_version" ] && nr48990_manager="dpkg"
+        ;;
+    esac
+  fi
+  if [ -z "$nr48990_full_version" ] && command -v rpm >/dev/null 2>&1; then
+    if nr48990_rpm_record="$(rpm --root "$nr48990_root" -q --qf '%{VERSION}-%{RELEASE}\n' needrestart 2>/dev/null)"; then
+      nr48990_full_version="$(printf '%s\n' "$nr48990_rpm_record" | head -n1)"
+      [ -n "$nr48990_full_version" ] && nr48990_manager="rpm"
+    fi
+  fi
+  [ -n "$nr48990_binary" ] || [ -n "$nr48990_full_version" ] || return 0
+  print_3title "Needrestart interpreter-scanner LPE (CVE-2024-48990)" "T1068"
+  print_info "https://ubuntu.com/security/CVE-2024-48990"
+  nr48990_os_release="${nr48990_root}etc/os-release"
+  nr48990_distro_id="$(sed -nE 's/^ID="?([^" ]+)"?$/\1/p' "$nr48990_os_release" 2>/dev/null | head -n1)"
+  nr48990_codename="$(sed -nE 's/^VERSION_CODENAME="?([^" ]+)"?$/\1/p' "$nr48990_os_release" 2>/dev/null | head -n1)"
+  nr48990_ubuntu_codename="$(sed -nE 's/^UBUNTU_CODENAME="?([^" ]+)"?$/\1/p' "$nr48990_os_release" 2>/dev/null | head -n1)"
+  if [ -n "$nr48990_ubuntu_codename" ]; then
+    nr48990_distro_id="ubuntu"
+    nr48990_codename="$nr48990_ubuntu_codename"
+  fi
+  nr48990_upstream_version="$(lp_extract_upstream_version "$nr48990_full_version")"
+  nr48990_interpscan="$(nr48990_effective_interpscan "$nr48990_root")"
+  nr48990_dpkg_fixed=""
+  nr48990_status="unknown"
+  if [ "$nr48990_manager" = "dpkg" ] && command -v dpkg >/dev/null 2>&1; then
+    nr48990_dpkg_fixed="$(nr48990_fixed_dpkg_version "$nr48990_distro_id" "$nr48990_codename")"
+    if [ -n "$nr48990_dpkg_fixed" ]; then
+      if dpkg --compare-versions "$nr48990_full_version" lt "$nr48990_dpkg_fixed"; then
+        nr48990_status="affected"
+      else
+        nr48990_status="fixed"
+      fi
+    fi
+  fi
+  if [ "$nr48990_status" = "unknown" ] && [ -n "$nr48990_upstream_version" ]; then
+    if lp_version_lt "$nr48990_upstream_version" "3.8"; then
+      nr48990_status="potential"
+    else
+      nr48990_status="fixed"
+    fi
+  fi
+  echo "needrestart package: ${nr48990_full_version:-version unknown}${nr48990_manager:+ ($nr48990_manager)}" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+  if [ -n "$nr48990_dpkg_fixed" ]; then
+    echo "Vendor fixed version for ${nr48990_distro_id:-unknown} ${nr48990_codename:-unknown}: $nr48990_dpkg_fixed"
+  fi
+  case "$nr48990_status:$nr48990_interpscan" in
+    affected:0|potential:0)
+      echo "Affected needrestart version detected, but the official interpscan=0 mitigation is active; update is still recommended" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+    affected:*)
+      echo "VULNERABLE to CVE-2024-48990: needrestart $nr48990_full_version is below the vendor fixed version and interpreter scanning is enabled" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      ;;
+    potential:*)
+      echo "Potentially vulnerable to CVE-2024-48990: upstream needrestart $nr48990_upstream_version is before 3.8 and interpreter scanning is enabled; verify distro backports" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      ;;
+    fixed:*)
+      echo "needrestart $nr48990_full_version is not vulnerable to CVE-2024-48990 according to the known vendor/upstream fixed version" | sed -${E} "s,.*,${SED_GREEN},"
+      ;;
+    unknown:0)
+      echo "needrestart is present; version is unknown, but the interpscan=0 mitigation is active" | sed -${E} "s,.*,${SED_YELLOW},"
+      ;;
+    *)
+      echo "needrestart is present with interpreter scanning enabled, but its version could not be assessed" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      ;;
+  esac
+  echo "Effective interpreter scanning: $nr48990_interpscan (0=disabled mitigation, 1=enabled/default)"
+  echo ""
+}
+
 warn_exec(){
   $* 2>/dev/null || echo_not_found $1
+}
+
+check_privileged_file_location() {
+  priv_file_type="$1"
+  priv_file_name="$2"
+  priv_file_owner="$3"
+  priv_file_unusual=""
+  case "$priv_file_name" in
+    "${ROOT_FOLDER}tmp/"*|"${ROOT_FOLDER}var/tmp/"*|"${ROOT_FOLDER}dev/shm/"*|"${ROOT_FOLDER}run/user/"*|"${ROOT_FOLDER}var/run/user/"*|"${ROOT_FOLDER}home/"*)
+      echo "$priv_file_type file in a user-writable or unusual location: $priv_file_name" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      priv_file_unusual="1"
+      ;;
+  esac
+  priv_file_parent="$(dirname "$priv_file_name")"
+  if ! [ "$IAMROOT" ] && [ -d "$priv_file_parent" ] && [ -w "$priv_file_parent" ] && [ -x "$priv_file_parent" ] && ! [ -k "$priv_file_parent" ]; then
+    echo "You can replace entries in the $priv_file_type file's parent directory: $priv_file_parent" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+  fi
+  if [ "$priv_file_owner" ] && [ "$priv_file_owner" != "root" ]; then
+    echo "$priv_file_type file is owned by non-root user $priv_file_owner: $priv_file_name" | sed -${E} "s,.*,${SED_RED},"
+  fi
+  if [ "$priv_file_unusual" ] && find "$priv_file_name" -mtime -7 -print 2>/dev/null | grep -q .; then
+    echo "$priv_file_type file in an unusual location was modified in the last 7 days: $priv_file_name" | sed -${E} "s,.*,${SED_RED},"
+  fi
+}
+
+sc8933_version_ge() {
+  [ -n "$1" ] && [ -n "$2" ] || return 1
+  if command -v dpkg >/dev/null 2>&1; then
+    dpkg --compare-versions "$1" ge "$2"
+  else
+    [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V 2>/dev/null | tail -n1)" = "$1" ]
+  fi
+}
+sc8933_version_lt() {
+  [ -n "$1" ] && [ -n "$2" ] || return 1
+  if command -v dpkg >/dev/null 2>&1; then
+    dpkg --compare-versions "$1" lt "$2"
+  else
+    [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V 2>/dev/null | head -n1)" = "$1" ]
+  fi
+}
+sc8933_version_is_vulnerable() {
+  sc8933_version="$1"
+  sc8933_kind="$2"
+  sc8933_os_release="$3"
+  sc8933_upstream="$(lp_extract_upstream_version "$sc8933_version")"
+  # The upstream affected range is >= 2.75.0 and < 2.76.1. Ubuntu fixed
+  # 2.76 with release-specific backports, so compare the complete dpkg version.
+  sc8933_version_ge "$sc8933_upstream" "2.75" || return 1
+  if [ "$sc8933_kind" = "deb" ]; then
+    sc8933_fixed=""
+    case "$sc8933_os_release" in
+      22.04) sc8933_fixed="2.76+ubuntu22.04.1" ;;
+      24.04) sc8933_fixed="2.76+ubuntu24.04.1" ;;
+      26.04) sc8933_fixed="2.76+ubuntu26.04.3" ;;
+    esac
+    if [ -n "$sc8933_fixed" ]; then
+      sc8933_version_lt "$sc8933_version" "$sc8933_fixed"
+      return
+    fi
+  fi
+  sc8933_version_lt "$sc8933_upstream" "2.76.1"
+}
+checkSnapConfineCVE20268933() {
+  command -v getcap >/dev/null 2>&1 || return
+  sc8933_root="${ROOT_FOLDER:-/}"
+  case "$sc8933_root" in
+    */) ;;
+    *) sc8933_root="${sc8933_root}/" ;;
+  esac
+  sc8933_os_id="$(sed -nE 's/^ID="?([^" ]+)"?$/\1/p' "${sc8933_root}etc/os-release" 2>/dev/null | head -n1)"
+  sc8933_os_release="$(sed -nE 's/^VERSION_ID="?([^" ]+)"?$/\1/p' "${sc8933_root}etc/os-release" 2>/dev/null | head -n1)"
+  sc8933_reported=""
+  for sc8933_path in \
+    "${sc8933_root}usr/lib/snapd/snap-confine" \
+    "${sc8933_root}snap/snapd/current/usr/lib/snapd/snap-confine"; do
+    [ -f "$sc8933_path" ] || continue
+    [ -u "$sc8933_path" ] && continue
+    sc8933_caps="$(getcap "$sc8933_path" 2>/dev/null)"
+    printf '%s' "$sc8933_caps" | grep -q 'cap_sys_admin' || continue
+    if [ -z "$sc8933_reported" ]; then
+      print_3title "Set-capabilities snap-confine (CVE-2026-8933)" "T1068"
+      print_info "https://ubuntu.com/security/CVE-2026-8933"
+      sc8933_reported="1"
+    fi
+    sc8933_kind="snap"
+    sc8933_yaml="${sc8933_root}snap/snapd/current/meta/snap.yaml"
+    sc8933_version=""
+    case "$sc8933_path" in
+      */usr/lib/snapd/snap-confine)
+        if [ "$sc8933_path" = "${sc8933_root}usr/lib/snapd/snap-confine" ]; then
+          sc8933_kind="deb"
+          if command -v dpkg-query >/dev/null 2>&1; then
+            sc8933_version="$(dpkg-query --admindir="${sc8933_root}var/lib/dpkg" -W -f='$''{Version}\n' snapd 2>/dev/null | head -n1)"
+          fi
+        elif [ -r "$sc8933_yaml" ]; then
+          sc8933_version="$(sed -nE "s/^version:[[:space:]]*['\"]?([^'\"[:space:]]+).*/\1/p" "$sc8933_yaml" 2>/dev/null | head -n1)"
+        fi
+        ;;
+    esac
+    echo "$sc8933_caps" | sed -${E} "s,.*,${SED_LIGHT_CYAN},"
+    if [ -z "$sc8933_version" ]; then
+      echo "Potential CVE-2026-8933 exposure: privileged snap-confine uses file capabilities; version could not be determined" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+    elif [ "$sc8933_os_id" != "ubuntu" ] && [ "$sc8933_kind" = "deb" ]; then
+      if sc8933_version_is_vulnerable "$sc8933_version" "$sc8933_kind" "$sc8933_os_release"; then
+        echo "snap-confine version $sc8933_version uses file capabilities and is in the upstream CVE-2026-8933 range; verify distro backports" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      else
+        echo "snap-confine version $sc8933_version is not in the known CVE-2026-8933 vulnerable range" | sed -${E} "s,.*,${SED_GREEN},"
+      fi
+    elif sc8933_version_is_vulnerable "$sc8933_version" "$sc8933_kind" "$sc8933_os_release"; then
+      echo "Vulnerable to CVE-2026-8933: set-capabilities snap-confine version $sc8933_version permits local privilege escalation to root" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+    else
+      echo "snap-confine version $sc8933_version is not in the known CVE-2026-8933 vulnerable range" | sed -${E} "s,.*,${SED_GREEN},"
+    fi
+  done
+  if [ -n "$sc8933_reported" ]; then
+    echo ""
+  fi
 }
 
 check_critial_root_path(){
@@ -3612,10 +5888,6 @@ macosNotSigned(){
       echo "$f isn't signed" | sed -${E} "s,.*,${SED_RED},"
     fi
   done
-}
-
-print_info(){
-  printf "${BLUE}╚ ${ITALIC_BLUE}$1\n"$NC
 }
 
 search_for_regex(){
@@ -3662,7 +5934,7 @@ print_title "System Information"
 linpeas_start_host_checker_lookup
 if check_mitre_filter "T1082"; then
 print_2title "Operative system" "T1082"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#kernel-exploits"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#kernel-exploits"
 (cat /proc/version || uname -a ) 2>/dev/null | sed -${E} "s,$kernelDCW_Ubuntu_Precise_1,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Precise_2,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Precise_3,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Precise_4,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Precise_5,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Precise_6,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Trusty_1,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Trusty_2,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Trusty_3,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Trusty_4,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Ubuntu_Xenial,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel5_1,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel5_2,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel5_3,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel6_1,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel6_2,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel6_3,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel6_4,${SED_RED_YELLOW}," | sed -${E} "s,$kernelDCW_Rhel7,${SED_RED_YELLOW}," | sed -${E} "s,$kernelB,${SED_RED},"
 warn_exec lsb_release -a 2>/dev/null
 if [ "$MACPEAS" ]; then
@@ -3675,7 +5947,7 @@ fi
 if check_mitre_filter "T1548.003,T1068"; then
 print_2title "Sudo version" "T1548.003,T1068"
 if [ "$(command -v sudo 2>/dev/null || echo -n '')" ]; then
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#sudo-version"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-version"
 sudo -V 2>/dev/null | grep "Sudo ver" | sed -${E} "s,$sudovB,${SED_RED},"
 else echo_not_found "sudo"
 fi
@@ -3686,7 +5958,7 @@ fi
 if check_mitre_filter "T1548.003,T1068"; then
 if (busctl list 2>/dev/null | grep -q com.ubuntu.USBCreator) || [ "$DEBUG" ]; then
     print_2title "USBCreator" "T1548.003,T1068"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/d-bus-enumeration-and-command-injection-privilege-escalation.html"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/processes-crontab-systemd-dbus/d-bus-enumeration-and-command-injection-privilege-escalation.html"
     pc_version=$(dpkg -l 2>/dev/null | grep policykit-desktop-privileges | grep -oP "[0-9][0-9a-zA-Z\.]+")
     if [ -z "$pc_version" ]; then
         pc_version=$(apt-cache policy policykit-desktop-privileges 2>/dev/null | grep -oP "\*\*\*.*" | cut -d" " -f2)
@@ -3706,7 +5978,7 @@ fi
 
 if check_mitre_filter "T1574.007"; then
 print_2title "PATH" "T1574.007"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#writable-path-abuses"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#writable-path-abuses"
 if ! [ "$IAMROOT" ]; then
     echo "$OLDPATH" 2>/dev/null | sed -${E} "s,$Wfolders|\./|\.:|:\.,${SED_RED_YELLOW},g"
 fi
@@ -3734,7 +6006,11 @@ fi
 
 fi
 
-if check_mitre_filter "T1082,T1120"; then
+if check_mitre_filter "T1068,T1082,T1120"; then
+if ! [ "$SEARCH_IN_FOLDER" ]; then
+    checkUDisksCVE20267867
+    checkXFSTangoCVE202680530
+fi
 if [ -f "/etc/fstab" ] || [ "$DEBUG" ]; then
     print_2title "Unmounted file-system?" "T1082,T1120"
     print_info "Check if you can mount umounted devices"
@@ -3787,7 +6063,7 @@ fi
 if check_mitre_filter "T1082"; then
 if [ "$(command -v dmesg 2>/dev/null || echo -n '')" ] || [ "$DEBUG" ]; then
     print_2title "Searching Signature verification failed in dmesg" "T1082"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#dmesg-signature-verification-failed"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#dmesg-signature-verification-failed"
     (dmesg 2>/dev/null | grep "signature") || echo_not_found "dmesg"
     echo ""
 fi
@@ -3978,9 +6254,12 @@ echo ""
 
 fi
 
-if check_mitre_filter "T1547.006"; then
+if check_mitre_filter "T1547.006,T1068"; then
 echo ""
 print_2title "Kernel Modules Information" "T1547.006"
+checkCIFSwitchCVE202646243
+checkDiagSpillCVE202674469
+checkNetSchedCVE202653264
 # List loaded kernel modules
 if [ "$EXTRA_CHECKS" ] || [ "$DEBUG" ]; then
     print_3title "Loaded kernel modules" "T1547.006"
@@ -4073,6 +6352,30 @@ fi
 
 fi
 
+if check_mitre_filter "T1068"; then
+checkOVSPageCacheCVE2026
+echo ""
+
+fi
+
+if check_mitre_filter "T1068"; then
+checkAndroidBinderCVE202320938
+echo ""
+
+fi
+
+if check_mitre_filter "T1068"; then
+checkAndroidKGSLCVE202423380
+echo ""
+
+fi
+
+if check_mitre_filter "T1068"; then
+checkNfTablesCVE202623111
+echo ""
+
+fi
+
 fi
 
 fi
@@ -4081,7 +6384,7 @@ echo ''
 if [ "$WAIT" ]; then echo "Press enter to continue"; read "asd"; fi
 
 if echo $CHECKS | grep -q container; then
-if check_mitre_filter "T1613,T1528,T1552.007,T1611"; then
+if check_mitre_filter "T1613,T1528,T1552.007,T1611,T1069.001"; then
 print_title "Container"
 if check_mitre_filter "T1613"; then
 print_2title "Container related tools present (if any):" "T1613"
@@ -4124,23 +6427,32 @@ echo ""
 fi
 
 if check_mitre_filter "T1528,T1552.007"; then
-if [ "$(mount | sed -n '/secret/ s/^tmpfs on \(.*default.*\) type tmpfs.*$/\1\/namespace/p')" ]; then
-  print_2title "Listing mounted tokens" "T1528,T1552.007"
-  print_info "https://cloud.hacktricks.wiki/en/pentesting-cloud/kubernetes-security/attacking-kubernetes-from-inside-a-pod.html"
-  ALREADY_TOKENS="IinItialVaaluE"
-  for i in $(mount | sed -n '/secret/ s/^tmpfs on \(.*default.*\) type tmpfs.*$/\1\/namespace/p'); do
-      TEMP_TOKEN=$(cat $(echo $i | sed 's/.namespace$/\/token/'))
-      if ! [ $(echo $TEMP_TOKEN | grep -E $ALREADY_TOKENS) ]; then
-          ALREADY_TOKENS="$ALREADY_TOKENS|$TEMP_TOKEN"
-          echo "Directory: $i"
-          echo "Namespace: $(cat $i)"
-          echo ""
-          echo $TEMP_TOKEN
-          echo "================================================================================"
-          echo ""
-      fi
-  done
-fi
+k8s_mounted_credential_found=""
+for k8s_mounted_sa_dir in \
+  /var/run/secrets/kubernetes.io/serviceaccount \
+  /run/secrets/kubernetes.io/serviceaccount \
+  /secrets/kubernetes.io/serviceaccount; do
+  if [ -d "$k8s_mounted_sa_dir" ] && { [ -e "$k8s_mounted_sa_dir/token" ] || [ -e "$k8s_mounted_sa_dir/namespace" ]; }; then
+    if [ -z "$k8s_mounted_credential_found" ]; then
+      print_2title "Mounted Kubernetes service-account credentials" "T1528,T1552.007"
+      print_info "https://cloud.hacktricks.wiki/en/pentesting-cloud/kubernetes-security/attacking-kubernetes-from-inside-a-pod.html"
+      k8s_mounted_credential_found="1"
+    fi
+    echo "Directory: $k8s_mounted_sa_dir"
+    if [ -r "$k8s_mounted_sa_dir/namespace" ]; then
+      echo "Namespace: $(cat "$k8s_mounted_sa_dir/namespace" 2>/dev/null)"
+    fi
+    if [ -r "$k8s_mounted_sa_dir/token" ]; then
+      echo "Token: present and readable (contents suppressed)" | sed -${E} "s,present and readable,${SED_RED_YELLOW},"
+    elif [ -e "$k8s_mounted_sa_dir/token" ]; then
+      echo "Token: present but not readable"
+    fi
+    if [ -r "$k8s_mounted_sa_dir/ca.crt" ]; then
+      echo "Cluster CA: present and readable"
+    fi
+    echo ""
+  fi
+done
 
 fi
 
@@ -4149,7 +6461,20 @@ if check_mitre_filter "T1613,T1611"; then
 print_2title "Container details" "T1613,T1611"
 print_list "Is this a container? ...........$NC $containerType"
 has_runtime_cli() {
-    command -v "$1" >/dev/null 2>&1
+    command -v "$1" >/dev/null 2>&1 || return 1
+    # Ubuntu's lxd-installer owns an lxc shim that installs the LXD snap on use.
+    # Do not execute it during enumeration, even for a version check.
+    if [ "$1" = "lxc" ] && command -v dpkg-query >/dev/null 2>&1; then
+        case "$(command -v lxc)" in
+            /sbin/lxc|/usr/sbin/lxc)
+                # dpkg may record /sbin/lxc while PATH resolves /usr/sbin/lxc.
+                if dpkg-query -S /sbin/lxc /usr/sbin/lxc 2>/dev/null | grep -q '^lxd-installer:'; then
+                    return 1
+                fi
+                ;;
+        esac
+    fi
+    return 0
 }
 print_runtime_info() {
     if has_runtime_cli "$1"; then
@@ -4275,7 +6600,7 @@ if check_mitre_filter "T1611"; then
 if [ "$inContainer" ]; then
     echo ""
     print_2title "Container & breakout enumeration" "T1611"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/container-security/index.html"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/containers-namespaces/container-security/index.html"
     # Basic container info
     print_list "Container ID ...................$NC $(cat /etc/hostname && echo -n '\n')"
     if [ -f "/proc/1/cpuset" ] && echo "$containerType" | grep -qi "docker"; then
@@ -4393,7 +6718,7 @@ if [ "$inContainer" ]; then
     fi
     # Mount, procfs and sysfs escape surfaces
     print_3title "Mount, procfs & sysfs surfaces" "T1611"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/container-security/sensitive-host-mounts.html"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/containers-namespaces/container-security/sensitive-host-mounts.html"
     checkProcSysBreakouts
     root_mount_mode="$(awk '$5=="/"{print $6; exit}' /proc/self/mountinfo 2>/dev/null | cut -d',' -f1)"
     print_list "/proc heavily populated ........ $proc_mounted\n" | sed -${E} "s,Yes,${SED_RED_YELLOW},"
@@ -4421,7 +6746,7 @@ if [ "$inContainer" ]; then
     mount | grep -E "shared|slave" | sed -${E} "s,docker.sock|host|privileged,${SED_RED},g"
     # Capability checks
     print_3title "Capability Checks" "T1611"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/container-security/protections/capabilities.html"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/containers-namespaces/container-security/protections/capabilities.html"
     print_list "Dangerous capabilities ......... "$NC
     if [ "$(command -v capsh || echo -n '')" ]; then 
         capsh --print 2>/dev/null | sed -${E} "s,$containercapsB,${SED_RED},g"
@@ -4442,7 +6767,7 @@ if [ "$inContainer" ]; then
     # Namespace checks. From inside a container we often cannot prove host namespace sharing directly,
     # so prefer raw namespace handles and practical indicators over misleading "host namespace = yes/no" guesses.
     print_3title "Namespaces & sharing indicators" "T1611"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/container-security/protections/namespaces/index.html"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/containers-namespaces/container-security/protections/namespaces/index.html"
     print_list "Current namespaces ............. "$NC
     ls -l /proc/self/ns/
     if ps -e -o pid= >/dev/null 2>&1; then
@@ -4520,32 +6845,145 @@ if [ "$inContainer" ]; then
     (find /var/run /run -name "*.sock" 2>/dev/null | grep -E "docker|containerd|crio|podman|lxc|rkt|kubelet|buildkit|firecracker" || echo "No") | sed -${E} "s,docker|containerd|crio|podman|lxc|rkt|kubelet|buildkit|firecracker,${SED_RED},g"
     print_list "Container runtime configs .. "$NC
     (find /etc -name "*.conf" -o -name "*.json" 2>/dev/null | grep -E "docker|containerd|crio|podman|lxc|rkt|kubelet|buildkit|firecracker" || echo "No") | sed -${E} "s,docker|containerd|crio|podman|lxc|rkt|kubelet|buildkit|firecracker,${SED_RED},g"
-    # Kubernetes specific checks
+    # Kubernetes-specific checks. API requests are opt-in (-a/-e), read-only,
+    # short-lived, and never print the projected bearer token.
     if echo "$containerType" | grep -qi "kubernetes"; then
-        print_3title "Kubernetes Specific Checks" "T1611"
+        print_3title "Kubernetes container escape checks" "T1611"
         print_info "https://cloud.hacktricks.wiki/en/pentesting-cloud/kubernetes-security/attacking-kubernetes-from-inside-a-pod.html"
-        print_list "Kubernetes namespace ...........$NC $(cat /run/secrets/kubernetes.io/serviceaccount/namespace /var/run/secrets/kubernetes.io/serviceaccount/namespace /secrets/kubernetes.io/serviceaccount/namespace 2>/dev/null)\n"
-        print_list "Kubernetes token ...............$NC $(cat /run/secrets/kubernetes.io/serviceaccount/token /var/run/secrets/kubernetes.io/serviceaccount/token /secrets/kubernetes.io/serviceaccount/token 2>/dev/null)\n"
-        print_list "Kubernetes service account folder" | sed -${E} "s,.*,${SED_RED},"
-        ls -lR /run/secrets/kubernetes.io/ /var/run/secrets/kubernetes.io/ /secrets/kubernetes.io/ 2>/dev/null
-        print_list "Kubernetes env vars" | sed -${E} "s,.*,${SED_RED},"
-        (env | set) | grep -Ei "kubernetes|kube" | grep -Ev "^WF=|^Wfolders=|^mounted=|^USEFUL_SOFTWARE='|^INT_HIDDEN_FILES=|^containerType="
-        print_list "Current sa user k8s permissions" | sed -${E} "s,.*,${SED_RED},"
-        kubectl auth can-i --list 2>/dev/null || curl -s -k -d "$(echo \"eyJraW5kIjoiU2VsZlN1YmplY3RSdWxlc1JldmlldyIsImFwaVZlcnNpb24iOiJhdXRob3JpemF0aW9uLms4cy5pby92MSIsIm1ldGFkYXRhIjp7ImNyZWF0aW9uVGltZXN0YW1wIjpudWxsfSwic3BlYyI6eyJuYW1lc3BhY2UiOiJlZXZlZSJ9LCJzdGF0dXMiOnsicmVzb3VyY2VSdWxlcyI6bnVsbCwibm9uUmVzb3VyY2VSdWxlcyI6bnVsbCwiaW5jb21wbGV0ZSI6ZmFsc2V9fQo=\"|base64 -d)" \
-          "https://${KUBERNETES_SERVICE_HOST}:${KUBERNETES_SERVICE_PORT_HTTPS}/apis/authorization.k8s.io/v1/selfsubjectrulesreviews" \
-            -X 'POST' -H 'Content-Type: application/json' \
-            --header "Authorization: Bearer $(cat /var/run/secrets/kubernetes.io/serviceaccount/token)" | sed "s,secrets|exec|create|patch|impersonate|\"*\",${SED_RED},"
-        # Additional Kubernetes checks
-        print_list "Kubernetes API server ...... "$NC
-        (curl -s -k https://${KUBERNETES_SERVICE_HOST}:${KUBERNETES_SERVICE_PORT_HTTPS}/version 2>/dev/null || echo "Not accessible") | sed -${E} "s,Not accessible,${SED_GREEN},"
-        print_list "Kubernetes secrets ......... "$NC
-        (kubectl get secrets 2>/dev/null || echo "Not accessible") | sed -${E} "s,Not accessible,${SED_GREEN},"
-        print_list "Kubernetes pods ............ "$NC
-        (kubectl get pods 2>/dev/null || echo "Not accessible") | sed -${E} "s,Not accessible,${SED_GREEN},"
-        print_list "Kubernetes services ........ "$NC
-        (kubectl get services 2>/dev/null || echo "Not accessible") | sed -${E} "s,Not accessible,${SED_GREEN},"
-        print_list "Kubernetes nodes ........... "$NC
-        (kubectl get nodes 2>/dev/null || echo "Not accessible") | sed -${E} "s,Not accessible,${SED_GREEN},"
+        k8s_sa_dir=""
+        for k8s_sa_dir in /var/run/secrets/kubernetes.io/serviceaccount /run/secrets/kubernetes.io/serviceaccount /secrets/kubernetes.io/serviceaccount; do
+            if [ -r "$k8s_sa_dir/token" ]; then break; fi
+        done
+        k8s_sa_token="$k8s_sa_dir/token"
+        k8s_sa_ca="$k8s_sa_dir/ca.crt"
+        k8s_namespace="$(cat "$k8s_sa_dir/namespace" 2>/dev/null)"
+        k8s_pod_name=""
+        k8s_service_account=""
+        # Bound service-account tokens contain pod and service-account names in
+        # their local JWT payload. Decode only the payload and never display it.
+        if [ -r "$k8s_sa_token" ] && command -v base64 >/dev/null 2>&1; then
+            k8s_token_payload_b64="$(cut -d. -f2 < "$k8s_sa_token" 2>/dev/null | tr '_-' '/+')"
+            case $((${#k8s_token_payload_b64} % 4)) in
+                2) k8s_token_payload_b64="${k8s_token_payload_b64}==" ;;
+                3) k8s_token_payload_b64="${k8s_token_payload_b64}=" ;;
+            esac
+            k8s_token_payload="$(printf "%s" "$k8s_token_payload_b64" | base64 -d 2>/dev/null)"
+            k8s_pod_name="$(printf "%s" "$k8s_token_payload" | grep -o '"pod"[[:space:]]*:[[:space:]]*{[^}]*}' | sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+            k8s_service_account="$(printf "%s" "$k8s_token_payload" | grep -o '"serviceaccount"[[:space:]]*:[[:space:]]*{[^}]*}' | sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+            if [ -z "$k8s_service_account" ]; then
+                k8s_service_account="$(printf "%s" "$k8s_token_payload" | sed -n 's/.*"sub"[[:space:]]*:[[:space:]]*"system:serviceaccount:[^:"]*:\([^"]*\)".*/\1/p')"
+            fi
+            k8s_token_payload=""
+            k8s_token_payload_b64=""
+        fi
+        if [ -z "$k8s_pod_name" ]; then k8s_pod_name="$(hostname 2>/dev/null)"; fi
+        print_list "Namespace ...................... ${k8s_namespace:-unknown}\n"
+        print_list "Pod name ....................... ${k8s_pod_name:-unknown}\n"
+        if [ -r "$k8s_sa_token" ]; then
+            print_list "Projected API token ............ present and readable (contents suppressed)\n" | sed -${E} "s,present and readable,${SED_RED_YELLOW},"
+        else
+            print_list "Projected API token ............ not readable\n" | sed -${E} "s,not readable,${SED_GREEN},"
+        fi
+        if [ -r "$k8s_sa_ca" ]; then
+            print_list "Projected cluster CA ........... present and readable\n"
+        else
+            print_list "Projected cluster CA ........... not readable\n"
+        fi
+        k8s_api_host="${KUBERNETES_SERVICE_HOST:-}"
+        case "$k8s_api_host" in *:*) k8s_api_host="[$k8s_api_host]" ;; esac
+        if [ "$k8s_api_host" ]; then
+            k8s_api_base="https://${k8s_api_host}:${KUBERNETES_SERVICE_PORT_HTTPS:-443}"
+            print_list "Cluster API endpoint ........... $k8s_api_base\n"
+        else
+            k8s_api_base=""
+            print_list "Cluster API endpoint ........... unknown\n"
+        fi
+        k8s_host_mounts="$(awk '$4=="/" && ($5=="/host" || $5=="/rootfs" || $5=="/mnt/host") {print $5 " (" $6 ")"}' /proc/self/mountinfo 2>/dev/null)"
+        print_list "Possible host-root mounts ...... "$NC
+        if [ "$k8s_host_mounts" ]; then
+            printf "%s\n" "$k8s_host_mounts" | sed -${E} "s,.*,${SED_RED}&,"
+        else
+            echo "None at common mount points"
+        fi
+        k8s_can_create_pods="Unknown"
+        k8s_can_exec_pods="Unknown"
+        k8s_can_read_secrets="Unknown"
+        k8s_can_request_tokens="Unknown"
+        k8s_pod_risks=""
+        k8s_chain_risk=""
+        if [ "$dev_mounted" = "Yes" ]; then k8s_pod_risks="${k8s_pod_risks}hostDevices "; fi
+        if command -v capsh >/dev/null 2>&1 && capsh --print 2>/dev/null | grep '^Current:' | grep -qw 'cap_sys_admin'; then
+            k8s_pod_risks="${k8s_pod_risks}CAP_SYS_ADMIN "
+        fi
+        if [ "$EXTRA_CHECKS" ] && command -v curl >/dev/null 2>&1 && [ -r "$k8s_sa_token" ] && [ -r "$k8s_sa_ca" ] && [ "$k8s_api_base" ] && [ "$k8s_namespace" ]; then
+            k8s_api_curl() {
+                printf 'header = "Authorization: Bearer %s"\n' "$(tr -d '\r\n' < "$k8s_sa_token")" |
+                    curl -sS --connect-timeout 1 --max-time 3 --cacert "$k8s_sa_ca" --config - "$@" 2>/dev/null
+            }
+            k8s_rules_allow() {
+                printf "%s\n" "$k8s_ssrr_rules" |
+                    grep -E "\"resources\"[[:space:]]*:[[:space:]]*\[[^]]*\"($1|\\*)\"([[:space:]]*,|[[:space:]]*\])" |
+                    grep -E '"apiGroups"[[:space:]]*:[[:space:]]*\[[^]]*"(\*)?"' |
+                    grep -E "\"verbs\"[[:space:]]*:[[:space:]]*\[[^]]*\"($2)\"" >/dev/null 2>&1
+            }
+            # SelfSubjectRulesReview evaluates permissions without creating,
+            # modifying, or requesting any workload or credential.
+            k8s_ssrr_request="{\"apiVersion\":\"authorization.k8s.io/v1\",\"kind\":\"SelfSubjectRulesReview\",\"spec\":{\"namespace\":\"$k8s_namespace\"}}"
+            k8s_ssrr_response="$(k8s_api_curl -X POST -H 'Content-Type: application/json' --data "$k8s_ssrr_request" "$k8s_api_base/apis/authorization.k8s.io/v1/selfsubjectrulesreviews")"
+            if printf "%s" "$k8s_ssrr_response" | grep -q '"resourceRules"[[:space:]]*:'; then
+                # ResourceRule JSON objects begin with "verbs" in Kubernetes'
+                # response. Split them before matching so verbs from one rule
+                # cannot be combined with resources from another rule.
+                k8s_ssrr_rules="$(printf "%s" "$k8s_ssrr_response" | tr '\n' ' ' | sed -${E} 's/}[[:space:]]*,[[:space:]]*\{[[:space:]]*"verbs"/}|{"verbs"/g' | tr '|' '\n')"
+                if k8s_rules_allow "pods" 'create|\*'; then k8s_can_create_pods="Yes"; else k8s_can_create_pods="No"; fi
+                if k8s_rules_allow "pods/(exec|\\*)" 'create|\*'; then k8s_can_exec_pods="Yes"; else k8s_can_exec_pods="No"; fi
+                if k8s_rules_allow "secrets" 'get|list|watch|\*'; then k8s_can_read_secrets="Yes"; else k8s_can_read_secrets="No"; fi
+                if k8s_rules_allow "serviceaccounts/token" 'create|\*'; then k8s_can_request_tokens="Yes"; else k8s_can_request_tokens="No"; fi
+            fi
+            # Fetch only this pod to inspect the submitted security context.
+            if [ "$k8s_pod_name" ]; then
+                k8s_pod_json="$(k8s_api_curl "$k8s_api_base/api/v1/namespaces/$k8s_namespace/pods/$k8s_pod_name")"
+                if printf "%s" "$k8s_pod_json" | grep -q '"kind"[[:space:]]*:[[:space:]]*"Pod"'; then
+                    if [ -z "$k8s_service_account" ]; then
+                        k8s_service_account="$(printf "%s" "$k8s_pod_json" | sed -n 's/.*"serviceAccountName"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')"
+                    fi
+                    if printf "%s" "$k8s_pod_json" | grep -Eq '"hostPID"[[:space:]]*:[[:space:]]*true'; then k8s_pod_risks="${k8s_pod_risks}hostPID "; fi
+                    if printf "%s" "$k8s_pod_json" | grep -Eq '"hostIPC"[[:space:]]*:[[:space:]]*true'; then k8s_pod_risks="${k8s_pod_risks}hostIPC "; fi
+                    if printf "%s" "$k8s_pod_json" | grep -Eq '"hostNetwork"[[:space:]]*:[[:space:]]*true'; then k8s_pod_risks="${k8s_pod_risks}hostNetwork "; fi
+                    if printf "%s" "$k8s_pod_json" | grep -Eq '"privileged"[[:space:]]*:[[:space:]]*true'; then k8s_pod_risks="${k8s_pod_risks}privileged "; fi
+                    if printf "%s" "$k8s_pod_json" | grep -Eq '"allowPrivilegeEscalation"[[:space:]]*:[[:space:]]*true'; then k8s_pod_risks="${k8s_pod_risks}allowPrivilegeEscalation "; fi
+                    if printf "%s" "$k8s_pod_json" | grep -Eq '"add"[[:space:]]*:[[:space:]]*\[[^]]*"SYS_ADMIN"' && ! printf "%s" "$k8s_pod_risks" | grep -q 'CAP_SYS_ADMIN'; then k8s_pod_risks="${k8s_pod_risks}CAP_SYS_ADMIN "; fi
+                    if printf "%s" "$k8s_pod_json" | grep -Eq '"hostPath"[[:space:]]*:[[:space:]]*\{[^}]*"path"[[:space:]]*:[[:space:]]*"/"'; then
+                        k8s_pod_risks="${k8s_pod_risks}hostPath:/ "
+                    elif printf "%s" "$k8s_pod_json" | grep -Eq '"hostPath"[[:space:]]*:[[:space:]]*\{[^}]*"path"[[:space:]]*:[[:space:]]*"/(etc|proc|sys|dev|var/run|var/lib/kubelet)(/|\")'; then
+                        k8s_pod_risks="${k8s_pod_risks}sensitiveHostPath "
+                    elif printf "%s" "$k8s_pod_json" | grep -Eq '"hostPath"[[:space:]]*:[[:space:]]*\{'; then
+                        k8s_pod_risks="${k8s_pod_risks}hostPath "
+                    fi
+                fi
+            fi
+        else
+            print_list "API permission/pod checks ...... skipped (use -a or -e; requires curl, token and CA)\n"
+        fi
+        print_list "Service account ................ ${k8s_service_account:-unknown}\n"
+        print_list "RBAC create pods ............... $k8s_can_create_pods\n" | sed -${E} "s,Yes,${SED_RED_YELLOW}," | sed -${E} "s,No,${SED_GREEN},"
+        print_list "RBAC create pods/exec .......... $k8s_can_exec_pods\n" | sed -${E} "s,Yes,${SED_RED_YELLOW}," | sed -${E} "s,No,${SED_GREEN},"
+        print_list "RBAC read secrets .............. $k8s_can_read_secrets\n" | sed -${E} "s,Yes,${SED_RED_YELLOW}," | sed -${E} "s,No,${SED_GREEN},"
+        print_list "RBAC create serviceaccounts/token $k8s_can_request_tokens\n" | sed -${E} "s,Yes,${SED_RED_YELLOW}," | sed -${E} "s,No,${SED_GREEN},"
+        print_list "Current pod escape settings .... "$NC
+        if [ "$k8s_pod_risks" ]; then
+            printf "%s\n" "$k8s_pod_risks" | sed -${E} "s,.*,${SED_RED}&,"
+        else
+            echo "None found or pod object is not readable"
+        fi
+        if { [ "$k8s_pod_risks" ] || [ "$k8s_host_mounts" ]; } && { [ "$k8s_can_create_pods" = "Yes" ] || [ "$k8s_can_exec_pods" = "Yes" ]; }; then
+            k8s_chain_risk="HIGH - dangerous pod/host exposure combined with workload-control RBAC"
+        elif [ "$k8s_can_create_pods" = "Yes" ] && { [ "$k8s_can_exec_pods" = "Yes" ] || [ "$k8s_can_read_secrets" = "Yes" ] || [ "$k8s_can_request_tokens" = "Yes" ]; }; then
+            k8s_chain_risk="Dangerous RBAC chain; admission controls still determine privileged-pod creation"
+        fi
+        if [ "$k8s_chain_risk" ]; then
+            print_list "Kubernetes escape chain ........ $k8s_chain_risk\n" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+        fi
     fi
     # Interesting files and mounts
     print_3title "Interesting Files & Mounts" "T1611"
@@ -4558,12 +6996,93 @@ fi
 
 fi
 
+if check_mitre_filter "T1069.001,T1613"; then
+if ! [ "$MACPEAS" ] && ! [ "$SEARCH_IN_FOLDER" ] && [ "${IAMROOT:-0}" != "1" ]; then
+  lxd_group_member="No"
+  if id -Gn 2>/dev/null | tr ' ' '\n' | grep -qx lxd; then
+    lxd_group_member="Yes"
+  fi
+  lxd_socket_found="No"
+  for lxd_socket in /var/snap/lxd/common/lxd/unix.socket /var/lib/lxd/unix.socket /run/lxd-installer.socket; do
+    if [ -S "$lxd_socket" ]; then
+      lxd_socket_found="Yes"
+      break
+    fi
+  done
+  lxd_unit=""
+  for lxd_unit in /etc/systemd/system/lxd-installer.socket /run/systemd/system/lxd-installer.socket /usr/lib/systemd/system/lxd-installer.socket /lib/systemd/system/lxd-installer.socket; do
+    [ -r "$lxd_unit" ] && break
+    lxd_unit=""
+  done
+  lxd_service_unit=""
+  for lxd_service_unit in /etc/systemd/system/lxd-installer@.service /run/systemd/system/lxd-installer@.service /usr/lib/systemd/system/lxd-installer@.service /lib/systemd/system/lxd-installer@.service; do
+    [ -r "$lxd_service_unit" ] && break
+    lxd_service_unit=""
+  done
+  lxd_installer_config="No"
+  lxd_installer_service_root="No"
+  if [ "$lxd_unit" ] && \
+     grep -Eq '^[[:space:]]*ListenStream[[:space:]]*=[[:space:]]*/run/lxd-installer\.socket([[:space:]]*(#.*)?)?$' "$lxd_unit" 2>/dev/null && \
+     grep -Eq '^[[:space:]]*SocketUser[[:space:]]*=[[:space:]]*root([[:space:]]*(#.*)?)?$' "$lxd_unit" 2>/dev/null && \
+     grep -Eq '^[[:space:]]*SocketGroup[[:space:]]*=[[:space:]]*lxd([[:space:]]*(#.*)?)?$' "$lxd_unit" 2>/dev/null && \
+     grep -Eq '^[[:space:]]*SocketMode[[:space:]]*=[[:space:]]*0?660([[:space:]]*(#.*)?)?$' "$lxd_unit" 2>/dev/null && \
+     grep -Eiq '^[[:space:]]*Accept[[:space:]]*=[[:space:]]*(yes|true|1)([[:space:]]*(#.*)?)?$' "$lxd_unit" 2>/dev/null; then
+    lxd_installer_config="Yes"
+  fi
+  if [ "$lxd_service_unit" ] && \
+     grep -Eq '^[[:space:]]*ExecStart[[:space:]]*=[[:space:]]*/usr/share/lxd-installer/lxd-installer-service([[:space:]]|$)' "$lxd_service_unit" 2>/dev/null; then
+    lxd_installer_service_root="Yes"
+    if grep -Eq '^[[:space:]]*User[[:space:]]*=' "$lxd_service_unit" 2>/dev/null && \
+       ! grep -Eq '^[[:space:]]*User[[:space:]]*=[[:space:]]*root([[:space:]]*(#.*)?)?$' "$lxd_service_unit" 2>/dev/null; then
+      lxd_installer_service_root="No"
+    fi
+  fi
+  lxd_installer_package=""
+  if command -v dpkg-query >/dev/null 2>&1; then
+    lxd_installer_package="$(dpkg-query -W -f='$''{db:Status-Abbrev} $''{Version}' lxd-installer 2>/dev/null)"
+  fi
+  if [ "$lxd_group_member" = "Yes" ] || [ "$lxd_socket_found" = "Yes" ] || \
+     [ "$lxd_installer_config" = "Yes" ] || [ "$DEBUG" ]; then
+    print_2title "LXD group and root-equivalent socket access" "T1069.001,T1613"
+    print_info "https://starlabs.sg/blog/2026/06-old-wine-in-a-new-bottle-a-decade-old-lxd-group-root-re-armed"
+    if [ "$lxd_group_member" = "Yes" ]; then
+      echo "Current user belongs to the lxd group (root-equivalent when LXD or its installer is reachable)" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+      echo "An LXD administrator can create a privileged container and attach the host filesystem"
+    else
+      echo "Current user does not belong to the lxd group"
+    fi
+    for lxd_socket in /var/snap/lxd/common/lxd/unix.socket /var/lib/lxd/unix.socket /run/lxd-installer.socket; do
+      if [ -S "$lxd_socket" ]; then
+        ls -ld "$lxd_socket" 2>/dev/null
+        if [ -w "$lxd_socket" ]; then
+          echo "Current user can write to $lxd_socket" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+        fi
+      fi
+    done
+    if [ "$lxd_installer_package" ]; then
+      echo "lxd-installer package: $lxd_installer_package"
+    fi
+    if [ "$lxd_installer_config" = "Yes" ]; then
+      echo "LXD installer socket is configured root:lxd mode 0660 with per-connection activation: $lxd_unit" | sed -${E} "s,.*,${SED_RED},"
+    fi
+    if [ "$lxd_installer_service_root" = "Yes" ]; then
+      echo "LXD installer service runs as root: $lxd_service_unit" | sed -${E} "s,.*,${SED_RED},"
+    fi
+    if command -v lxc >/dev/null 2>&1; then
+      echo "LXD client/wrapper: $(command -v lxc 2>/dev/null)"
+    fi
+    echo ""
+  fi
+fi
+
+fi
+
 if check_mitre_filter "T1611"; then
 containerCheck
 if [ "$inContainer" ]; then
   echo ""
   print_2title "Container - Writable bind mounts w/o nosuid (SUID persistence risk)" "T1611"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/container-security/privileged-containers.html#writable-bind-mounts"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/containers-namespaces/container-security/privileged-containers.html#writable-bind-mounts"
   if [ -r /proc/self/mountinfo ]; then
     CT_RW_bind_mounts_matches=$(grep -E "(^| )bind( |$)" /proc/self/mountinfo 2>/dev/null | grep -E "(^|,)rw(,|$)" | grep -v "nosuid" || true)
   else
@@ -5442,7 +7961,7 @@ echo ''
 if [ "$WAIT" ]; then echo "Press enter to continue"; read "asd"; fi
 
 if echo $CHECKS | grep -q procs_crons_timers_srvcs_sockets; then
-if check_mitre_filter "T1543.002,T1007,T1559,T1571,T1049,T1559.001,T1021.004,T1053.003,T1083,T1057,T1003.007,T1574,T1554,T1134.004,T1543.001"; then
+if check_mitre_filter "T1543.002,T1574.010,T1007,T1559,T1571,T1049,T1559.001,T1021.004,T1053.003,T1083,T1574,T1057,T1003.007,T1554,T1134.004,T1543.001"; then
 print_title "Processes, Crons, Timers, Services and Sockets"
 if check_mitre_filter "T1057"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
@@ -5450,7 +7969,7 @@ if ! [ "$SEARCH_IN_FOLDER" ]; then
   if [ "$NOUSEPS" ]; then
     printf ${BLUE}"[i]$GREEN Looks like ps is not finding processes, going to read from /proc/ and not going to monitor 1min of processes\n"$NC
   fi
-  print_info "Check weird & unexpected processes run by root: https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#processes"
+  print_info "Check weird & unexpected processes run by root: https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#processes"
   if [ -f "/etc/fstab" ] && cat /etc/fstab | grep -q "hidepid=2"; then
     echo "Looks like /etc/fstab has hidepid=2, so ps will not show processes of other users"
   fi
@@ -5669,7 +8188,7 @@ fi
 if check_mitre_filter "T1003.007"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Processes with credentials in memory (root req)" "T1003.007"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#credentials-from-process-memory"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#credentials-from-process-memory"
   # Common credential-storing processes
   cred_processes="gdm-password gnome-keyring-daemon lightdm vsftpd apache2 sshd: mysql postgres redis-server mongod memcached elasticsearch jenkins tomcat nginx php-fpm supervisord vncserver xrdp teamviewer"
   # Check for credential-storing processes
@@ -5751,7 +8270,7 @@ if check_mitre_filter "T1574,T1554"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   if [ "$NOUSEPS" ]; then
     print_2title "Binary processes permissions (non 'root root' and not belonging to current user)" "T1574,T1554"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#processes"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#processes"
     # Get list of writable binaries
     binW=""
     for pid in $(find /proc -maxdepth 1 -regex '/proc/[0-9]+' -printf "%f\n" 2>/dev/null); do
@@ -5880,7 +8399,7 @@ if check_mitre_filter "T1057"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   if ! [ "$FAST" ] && ! [ "$SUPERFAST" ]; then
     print_2title "Different processes executed during 1 min (interesting is low number of repetitions)" "T1057"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#frequent-cron-jobs"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#frequent-cron-jobs"
     temp_file=$(mktemp)
     if [ "$(ps -e -o user,command 2>/dev/null)" ]; then 
       for i in $(seq 1 1210); do 
@@ -5898,7 +8417,7 @@ fi
 if check_mitre_filter "T1053.003"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Check for vulnerable cron jobs" "T1053.003"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#scheduledcron-jobs"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#scheduledcron-jobs"
   print_3title "Cron jobs list" "T1053.003"
   command -v crontab 2>/dev/null || echo_not_found "crontab"
   crontab -l 2>/dev/null | tr -d "\r" | sed -${E} "s,$Wfolders,${SED_RED_YELLOW},g" | sed -${E} "s,$sh_usrs,${SED_LIGHT_CYAN}," | sed "s,$USER,${SED_LIGHT_MAGENTA}," | sed -${E} "s,$nosh_usrs,${SED_BLUE}," | sed "s,root,${SED_RED},"
@@ -6114,7 +8633,7 @@ if ! [ "$SEARCH_IN_FOLDER" ]; then
   #fi
 else
   print_2title "Cron jobs" "T1053.003"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#scheduledcron-jobs"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#scheduledcron-jobs"
   find "$SEARCH_IN_FOLDER" '(' -type d -or -type f ')' '(' -name "cron*" -or -name "anacron" -or -name "anacrontab" -or -name "incron.d" -or -name "incron" -or -name "at" -or -name "periodic" ')' -exec echo {} \; -exec ls -lR {} \;
 fi
 echo ""
@@ -6266,7 +8785,7 @@ fi
 if check_mitre_filter "T1053.003"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "System timers" "T1053.003"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#timers"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#timers"
   # Function to check timer content for privilege escalation vectors
   check_timer_content() {
     local timer="$1"
@@ -6391,10 +8910,11 @@ fi
 
 fi
 
-if check_mitre_filter "T1543.002,T1007"; then
+if check_mitre_filter "T1543.002,T1574.010,T1007"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Services and Service Files" "T1543.002,T1007"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#services"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#services"
+  checkSystemdWritableExecPaths
   # Function to check service content for privilege escalation vectors
   check_service_content() {
     local service="$1"
@@ -6558,7 +9078,7 @@ fi
 if check_mitre_filter "T1543.002"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
     print_2title "Systemd Information" "T1543.002"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#systemd-path---relative-paths"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#systemd-path---relative-paths"
     # Function to check if systemctl is available
     check_systemctl() {
         if ! command -v systemctl >/dev/null 2>&1; then
@@ -6685,7 +9205,7 @@ if ! [ "$SEARCH_IN_FOLDER" ]; then
     fi
     echo ""
     print_2title "Systemd PATH" "T1543.002"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#systemd-path---relative-paths"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#systemd-path---relative-paths"
     if check_systemctl; then
         systemctl show-environment 2>/dev/null | 
         grep "PATH" | 
@@ -6705,7 +9225,7 @@ fi
 if check_mitre_filter "T1559"; then
 if ! [ "$IAMROOT" ]; then
     print_2title "Analyzing .socket files" "T1559"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#sockets"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#sockets"
     # Function to check if path is relative
     is_relative_path() {
         local lpath="$1"
@@ -6827,7 +9347,7 @@ if check_mitre_filter "T1571,T1049"; then
 if ! [ "$IAMROOT" ]; then
     if ! [ "$SEARCH_IN_FOLDER" ]; then
         print_2title "Unix Sockets Analysis" "T1571,T1049"
-        print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#sockets"
+        print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#sockets"
         # Function to get socket permissions
         get_socket_perms() {
             local socket="$1"
@@ -6944,7 +9464,7 @@ fi
 if check_mitre_filter "T1559.001"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
     print_2title "D-Bus Analysis" "T1559.001"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#d-bus"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#d-bus"
     # Function to check for dangerous methods
     check_dangerous_methods() {
         service="$1"
@@ -7279,7 +9799,7 @@ fi
 if check_mitre_filter "T1053.003"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Crontab UI (root) misconfiguration checks" "T1053.003"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#scheduledcron-jobs"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#scheduledcron-jobs"
   # Collect candidate services referencing crontab-ui
   candidates=""
   if command -v systemctl >/dev/null 2>&1; then
@@ -7393,6 +9913,137 @@ elif [ "$EXTRA_CHECKS" ] || [ "$DEBUG" ]; then
     print_info "Scanning /proc/<PID>/exe for deleted runtime binaries"
     ls -l /proc/[0-9]*/exe 2>/dev/null | grep "(deleted)" | sed -${E} "s,\\(deleted\\),${SED_RED},g" | head -n 200
     echo ""
+fi
+
+fi
+
+if check_mitre_filter "T1574"; then
+if [ "$MACPEAS" ] && ! [ "$SEARCH_IN_FOLDER" ] && ! [ "$IAMROOT" ]; then
+  # Return absolute paths found in a defaults/plist dump. Quoted paths retain
+  # spaces. The remaining expressions cover unquoted defaults output.
+  mupt_paths_from_plist() {
+    printf '%s\n' "$1" |
+      sed -n \
+        -e 's/^[[:space:]]*"\(file:\/\/\/[^"?]*\)"[,;]*[[:space:]]*$/\1/p' \
+        -e 's/.*"\(file:\/\/\/[^"?]*\)".*/\1/p' \
+        -e 's/^[[:space:]]*"\(\/[^"?]*\)"[,;]*[[:space:]]*$/\1/p' \
+        -e 's/.*"\(\/[^"?]*\)".*/\1/p' \
+        -e 's/.*=>[[:space:]]*\(\/[^,;)]*\).*/\1/p' \
+        -e 's/.*=[[:space:]]*\(\/[^,;)]*\).*/\1/p' \
+        -e 's/^[[:space:]]*\(\/[^,;)]*\)[,;]*[[:space:]]*$/\1/p' |
+      sort -u
+  }
+  # Print one record when the configured update path, its payload, or one of
+  # its existing parent components is controlled by the current user. Sticky
+  # directories are not enough on their own to replace another user's entry,
+  # but a directly writable/user-owned payload remains attacker-controlled.
+  mupt_check_path() {
+    mupt_job="$1"
+    mupt_source="$2"
+    mupt_path="$3"
+    case "$mupt_path" in
+      file://*) mupt_path="${mupt_path#file://}" ;;
+    esac
+    case "$mupt_path" in
+      /*) ;;
+      *) return 0 ;;
+    esac
+    mupt_lower_path="$(printf '%s' "$mupt_path" | tr '[:upper:]' '[:lower:]')"
+    case "$mupt_lower_path" in
+      *cache*|*download*|*electron*|*shipit*|*squirrel*|*stag*|*temp*|*tmp*|*updat*) ;;
+      *) return 0 ;;
+    esac
+    mupt_user_id="$(id -u 2>/dev/null)"
+    if [ -e "$mupt_path" ]; then
+      mupt_path_owner="$(stat -f '%u' "$mupt_path" 2>/dev/null)"
+      if [ -w "$mupt_path" ] || { [ -n "$mupt_user_id" ] && [ "$mupt_path_owner" = "$mupt_user_id" ]; }; then
+        printf '%s|%s|%s|%s\n' "$mupt_job" "$mupt_source" "$mupt_path" "$mupt_path"
+        return 0
+      fi
+    fi
+    if [ -d "$mupt_path" ]; then
+      mupt_dir="$mupt_path"
+    else
+      mupt_dir="${mupt_path%/*}"
+      [ -n "$mupt_dir" ] || mupt_dir="/"
+      while [ ! -d "$mupt_dir" ] && [ "$mupt_dir" != "/" ]; do
+        mupt_dir="${mupt_dir%/*}"
+        [ -n "$mupt_dir" ] || mupt_dir="/"
+      done
+    fi
+    while [ -d "$mupt_dir" ]; do
+      if [ -w "$mupt_dir" ] && [ -x "$mupt_dir" ]; then
+        mupt_dir_mode="$(stat -f '%Sp' "$mupt_dir" 2>/dev/null)"
+        case "$mupt_dir_mode" in
+          *t|*T) ;;
+          *)
+            printf '%s|%s|%s|%s\n' "$mupt_job" "$mupt_source" "$mupt_path" "$mupt_dir"
+            return 0
+            ;;
+        esac
+      fi
+      [ "$mupt_dir" = "/" ] && break
+      mupt_dir="${mupt_dir%/*}"
+      [ -n "$mupt_dir" ] || mupt_dir="/"
+    done
+  }
+  mupt_launchdaemons_dir="${ROOT_FOLDER:-}/Library/LaunchDaemons"
+  # Keep the collector body outside command-substitution syntax. macOS still
+  # ships Bash 3.2, whose parser can miscount parentheses inside quoted EREs
+  # when they appear directly in a multiline $(...) body.
+  mupt_collect_records() {
+    # System LaunchDaemons run as root unless UserName says otherwise. Ignore
+    # user-writable plists because existing launchd checks already report that
+    # stronger, direct privilege-escalation condition.
+    for mupt_plist in "$mupt_launchdaemons_dir"/*.plist; do
+      [ -f "$mupt_plist" ] || continue
+      [ -w "$mupt_plist" ] && continue
+      mupt_plist_owner="$(stat -f '%u' "$mupt_plist" 2>/dev/null)"
+      [ "$mupt_plist_owner" = "0" ] || continue
+      mupt_plist_data="$(defaults read "$mupt_plist" 2>/dev/null)"
+      [ -n "$mupt_plist_data" ] || continue
+      printf '%s\n%s\n' "$mupt_plist" "$mupt_plist_data" |
+        grep -Eiq '(electron|install|patch|shipit|squirrel|updat(e|er)|upgrade)' || continue
+      mupt_user="$(defaults read "$mupt_plist" UserName 2>/dev/null | head -n 1)"
+      case "$mupt_user" in
+        ""|0|root) ;;
+        *) continue ;;
+      esac
+      mupt_paths_from_plist "$mupt_plist_data" | while IFS= read -r mupt_path; do
+        [ -n "$mupt_path" ] || continue
+        mupt_check_path "$mupt_plist" "root LaunchDaemon metadata" "$mupt_path"
+      done
+    done
+    # A privileged helper or an updater inside an application bundle may only
+    # expose its staging path while running. Inspect only root updater commands;
+    # do not scan every writable temporary directory on the host and never eval
+    # process arguments.
+    # pgrep cannot emit the user, PID, and full command together portably.
+    # shellcheck disable=SC2009
+    ps -axo user=,pid=,command= 2>/dev/null |
+      grep -Ei '^[[:space:]]*root[[:space:]]+[0-9]+[[:space:]].*(electron|install|patch|shipit|squirrel|updat(e|er)|upgrade)' |
+      while IFS= read -r mupt_candidate; do
+        mupt_pid="$(printf '%s\n' "$mupt_candidate" | awk '{print $2}')"
+        printf '%s\n' "$mupt_candidate" |
+          grep -Eo '/[^()[:space:]",;]+' 2>/dev/null |
+          sort -u |
+          while IFS= read -r mupt_path; do
+            mupt_check_path "PID $mupt_pid" "root updater command line" "$mupt_path"
+          done
+      done
+  }
+  mupt_records="$(mupt_collect_records | sort -u)"
+  if [ -n "$mupt_records" ]; then
+    print_3title "Potential privileged updater TOCTOU paths" "T1574"
+    print_info "https://blog.doyensec.com/2026/02/16/electron-safe-updater.html"
+    print_info "Root updater candidates reference paths controlled by the current user. Manually verify whether an update is checked by pathname and later reopened for privileged installation instead of using the same descriptor or another immutable handle."
+    printf '%s\n' "$mupt_records" | while IFS='|' read -r mupt_job mupt_source mupt_path mupt_dir; do
+      mupt_details="$mupt_job: $mupt_path ($mupt_source; writable path or component: $mupt_dir)"
+      printf '%s\n' "$mupt_details" | sed -"${E}" "s,.*,${SED_RED_YELLOW},"
+      ls -ld "$mupt_path" "$mupt_dir" 2>/dev/null
+    done
+    echo ""
+  fi
 fi
 
 fi
@@ -7772,7 +10423,7 @@ parse_proc_net_ports() {
 # Function to get open ports information
 get_open_ports() {
     print_2title "Active Ports" "T1049"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#open-ports"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#open-ports"
     # Try standard tools first
     if command -v netstat >/dev/null 2>&1; then
         print_3title "Active Ports (netstat)" "T1049"
@@ -8653,7 +11304,7 @@ fi
 
 if check_mitre_filter "T1033"; then
 print_2title "My user" "T1033"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#users"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#users"
 (id || (whoami && groups)) 2>/dev/null | sed -${E} "s,$groupsB,${SED_RED},g" | sed -${E} "s,$groupsVB,${SED_RED_YELLOW},g" | sed -${E} "s,$sh_usrs,${SED_LIGHT_CYAN},g" | sed "s,$USER,${SED_LIGHT_MAGENTA},g" | sed -${E} "s,$nosh_usrs,${SED_BLUE},g" | sed -${E} "s,$knw_usrs,${SED_GREEN},g" | sed "s,root,${SED_RED}," | sed -${E} "s,$knw_grps,${SED_GREEN},g" | sed -${E} "s,$idB,${SED_RED},g"
 echo ""
 
@@ -8709,7 +11360,7 @@ fi
 
 if check_mitre_filter "T1552.004"; then
 print_2title "PGP Keys and Related Files" "T1552.004"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#pgp-keys"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#pgp-keys"
 # Check for GPG
 echo "GPG:" | sed -${E} "s,.*,${SED_LIGHT_CYAN},g"
 if command -v gpg >/dev/null 2>&1; then
@@ -8745,7 +11396,7 @@ fi
 if check_mitre_filter "T1115"; then
 if [ "$(command -v xclip 2>/dev/null || echo -n '')" ] || [ "$(command -v xsel 2>/dev/null || echo -n '')" ] || [ "$(command -v pbpaste 2>/dev/null || echo -n '')" ] || [ "$(command -v wl-paste 2>/dev/null || echo -n '')" ] || [ "$DEBUG" ]; then
   print_2title "Clipboard and Highlighted Text" "T1115"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#clipboard"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#clipboard"
   # Function to check clipboard content
   check_clipboard() {
     local content="$1"
@@ -8784,7 +11435,7 @@ fi
 
 if check_mitre_filter "T1548.003"; then
 print_2title "Checking 'sudo -l', /etc/sudoers, and /etc/sudoers.d" "T1548.003"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#sudo-and-suid"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-and-suid"
 sudo_l_colorize() {
   sed "s,_proxy,${SED_RED},g" | sed "s,$sudoG,${SED_GREEN},g" | sed -${E} "s,$sudoVB1,${SED_RED_YELLOW}," | sed -${E} "s,$sudoVB2,${SED_RED_YELLOW}," | sed -${E} "s,$sudoB,${SED_RED},g"
 }
@@ -8846,7 +11497,7 @@ fi
 get_current_user_privot_pid
 if check_mitre_filter "T1548.003"; then
 print_2title "Checking sudo tokens" "T1548.003"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#reusing-sudo-tokens"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#reusing-sudo-tokens"
 ptrace_scope="$(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null)"
 if [ "$ptrace_scope" ] && [ "$ptrace_scope" -eq 0 ]; then
   echo "ptrace protection is disabled (0), so sudo tokens could be abused" | sed "s,is disabled,${SED_RED},g";
@@ -8884,40 +11535,221 @@ echo ""
 fi
 
 if check_mitre_filter "T1548.003"; then
-if [ -f "/etc/doas.conf" ] || [ -f "/usr/local/etc/doas.conf" ] || [ "$DEBUG" ]; then
-  print_2title "Doas Configuration" "T1548.003"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#doas"
-  # Find doas binary and its config locations
-  doas_bin=$(command -v doas 2>/dev/null)
-  if [ -n "$doas_bin" ]; then
-    doas_dir_name=$(dirname "$doas_bin")
-    echo "Doas binary found at: $doas_bin" | sed -${E} "s,.*,${SED_LIGHT_CYAN},g"
-    # Check doas binary permissions
-    if [ -u "$doas_bin" ]; then
-      echo "Doas binary has SUID bit set!" | sed -${E} "s,.*,${SED_RED},g"
-    fi
-    ls -l "$doas_bin" 2>/dev/null | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+doas_bin="$(command -v doas 2>/dev/null)"
+doas_current_user="$(id -un 2>/dev/null)"
+doas_current_uid="$(id -u 2>/dev/null)"
+doas_current_groups="$(id -Gn 2>/dev/null)"
+doas_current_gids="$(id -G 2>/dev/null)"
+doas_bin_trusted="no"
+doas_conf_candidates="/etc/doas.conf
+/usr/local/etc/doas.conf
+/opt/local/etc/doas.conf
+/usr/pkg/etc/doas.conf"
+if [ -n "$doas_bin" ]; then
+  doas_conf_candidates="$doas_conf_candidates
+$(dirname "$doas_bin")/doas.conf
+$(dirname "$doas_bin")/../etc/doas.conf
+$(dirname "$doas_bin")/etc/doas.conf"
+  if command -v strings >/dev/null 2>&1; then
+    doas_strings_conf="$(strings "$doas_bin" 2>/dev/null | grep -E '^/[^[:space:]]*/doas\.conf$' | head -n 10)"
+    [ -n "$doas_strings_conf" ] && doas_conf_candidates="$doas_conf_candidates
+$doas_strings_conf"
   fi
-  # Check all possible doas.conf locations
-  echo -e "\nChecking doas.conf files:" | sed -${E} "s,.*,${SED_LIGHT_CYAN},g"
-  for conf_file in "/etc/doas.conf" "$doas_dir_name/doas.conf" "$doas_dir_name/../etc/doas.conf" "$doas_dir_name/etc/doas.conf" "/usr/local/etc/doas.conf"; do
-    if [ -f "$conf_file" ]; then
-      echo "Found: $conf_file" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
-      if [ -w "$conf_file" ]; then
-        echo "WARNING: $conf_file is writable!" | sed -${E} "s,.*,${SED_RED},g"
-      fi
-      cat "$conf_file" 2>/dev/null | sed -${E} "s,$sh_usrs,${SED_RED},g" | sed "s,root,${SED_RED},g" | sed "s,nopass,${SED_RED},g" | sed -${E} "s,$nosh_usrs,${SED_BLUE},g" | sed "s,$USER,${SED_RED_YELLOW},g"
-    fi
-  done
-  # Check if doas is working
+fi
+doas_conf_found="no"
+for conf_file in /etc/doas.conf /usr/local/etc/doas.conf /opt/local/etc/doas.conf /usr/pkg/etc/doas.conf; do
+  [ -e "$conf_file" ] && doas_conf_found="yes"
+done
+if [ -n "$doas_bin" ] || [ "$doas_conf_found" = "yes" ]; then
+  print_2title "Doas/OpenDoas configuration and vulnerabilities" "T1548.003"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#doas"
   if [ -n "$doas_bin" ]; then
-    echo -e "\nTesting doas:" | sed -${E} "s,.*,${SED_LIGHT_CYAN},g"
-    if $doas_bin -l 2>/dev/null; then
-      echo "doas -l command works!" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+    print_3title "Doas binary and version" "T1548.003"
+    # -L makes permission checks describe the executable target, not a package-manager symlink.
+    doas_bin_owner="$(ls -ldLn "$doas_bin" 2>/dev/null | awk '{print $3}')"
+    doas_bin_mode="$(ls -ldL "$doas_bin" 2>/dev/null | awk '{print $1}')"
+    echo "Doas binary found at: $doas_bin" | sed -${E} "s,.*,${SED_LIGHT_CYAN},g"
+    ls -ld "$doas_bin" 2>/dev/null
+    doas_bin_trusted="yes"
+    if [ "$doas_bin_owner" != "0" ]; then
+      echo "WARNING: doas is not owned by root (owner UID: ${doas_bin_owner:-unknown})" | sed -${E} "s,.*,${SED_RED},g"
+      doas_bin_trusted="no"
     fi
+    if [ -u "$doas_bin" ]; then
+      echo "Doas has the expected SUID bit set (normal for a privilege-delegation binary)" | sed -${E} "s,.*,${SED_GREEN},g"
+    else
+      echo "Doas does not have its usual SUID bit; verify how privileges are granted" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+      doas_bin_trusted="no"
+    fi
+    if { [ "$doas_current_uid" != "0" ] && [ -w "$doas_bin" ]; } || printf "%s" "$doas_bin_mode" | cut -c6,9 | grep -q w; then
+      echo "CRITICAL: doas is writable by a non-root context or by group/other" | sed -${E} "s,.*,${SED_RED},g"
+      doas_bin_trusted="no"
+    fi
+    doas_get_package_details "$doas_bin"
+    doas_upstream_version="$(doas_extract_upstream_version "$doas_package_full_version")"
+    if [ -n "$doas_package_full_version" ]; then
+      doas_package_label="$doas_package_name $doas_package_full_version (${doas_package_manager:-unknown manager}, implementation: $doas_package_implementation)"
+      echo "Package: $doas_package_label"
+      [ -n "$doas_package_homepage" ] && echo "Homepage: $doas_package_homepage"
+      if { [ "$doas_package_implementation" = "opendoas" ] || [ "$doas_package_implementation" = "unknown" ]; } && \
+         [ -n "$doas_upstream_version" ] && doas_version_ge "$doas_upstream_version" "6.6" && doas_version_lt "$doas_upstream_version" "6.8.1"; then
+        echo "Potentially vulnerable to CVE-2019-25016: OpenDoas 6.6 through 6.8 may inherit an attacker-controlled PATH for unrestricted rules (verify distro backports)" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+      fi
+      if [ "$doas_package_implementation" = "slicer69" ] && [ -n "$doas_upstream_version" ] && doas_version_lt "$doas_upstream_version" "6.2"; then
+        echo "Potentially vulnerable to CVE-2019-15900 and CVE-2019-15901: slicer69/doas before 6.2 can mishandle identities/groups on non-OpenBSD platforms" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+      elif [ "$doas_package_implementation" = "unknown" ] && [ -n "$doas_upstream_version" ] && doas_version_lt "$doas_upstream_version" "6.2"; then
+        echo "Old doas version detected; if this is the slicer69 portable implementation, review CVE-2019-15900 and CVE-2019-15901" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+      fi
+      if [ "$(uname -s 2>/dev/null)" = "Linux" ] && \
+         { [ "$doas_package_implementation" = "opendoas" ] || [ "$doas_package_implementation" = "unknown" ]; } && \
+         [ -n "$doas_upstream_version" ] && doas_version_le "$doas_upstream_version" "6.8.2"; then
+        if [ -r /proc/sys/dev/tty/legacy_tiocsti ]; then
+          doas_tiocsti="$(cat /proc/sys/dev/tty/legacy_tiocsti 2>/dev/null)"
+          if [ "$doas_tiocsti" = "1" ]; then
+            echo "Potentially vulnerable to CVE-2023-28339: OpenDoas <=6.8.2 shares the terminal and legacy TIOCSTI is enabled" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+          else
+            echo "CVE-2023-28339 TIOCSTI path appears mitigated (dev.tty.legacy_tiocsti=$doas_tiocsti)" | sed -${E} "s,.*,${SED_GREEN},g"
+          fi
+        else
+          echo "OpenDoas <=6.8.2 detected; review CVE-2023-28339 because the kernel TIOCSTI mitigation state could not be read" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+        fi
+      fi
+    else
+      echo "Could not determine the installed doas package/version; check vendor advisories manually" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+    fi
+  else
+    echo_not_found "doas"
+  fi
+  echo ""
+  print_3title "Doas configuration rules" "T1548.003"
+  doas_conf_found="no"
+  doas_seen_configs="|"
+  while IFS= read -r conf_file; do
+    [ -n "$conf_file" ] || continue
+    case "$doas_seen_configs" in *"|$conf_file|"*) continue ;; esac
+    doas_seen_configs="$doas_seen_configs$conf_file|"
+    [ -e "$conf_file" ] || continue
+    doas_conf_found="yes"
+    # Follow the final symlink for ownership/mode checks, but still report the indirection below.
+    doas_conf_owner="$(ls -ldLn "$conf_file" 2>/dev/null | awk '{print $3}')"
+    doas_conf_mode="$(ls -ldL "$conf_file" 2>/dev/null | awk '{print $1}')"
+    doas_conf_dir="$(dirname "$conf_file")"
+    doas_conf_dir_mode="$(ls -ld "$doas_conf_dir" 2>/dev/null | awk '{print $1}')"
+    echo "Found: $conf_file ($doas_conf_mode owner UID ${doas_conf_owner:-unknown})" | sed -${E} "s,.*,${SED_LIGHT_CYAN},g"
+    doas_conf_trusted="yes"
+    if [ -L "$conf_file" ]; then
+      echo "WARNING: $conf_file is a symbolic link; verify its target and ownership" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+    fi
+    if [ "$doas_conf_owner" != "0" ]; then
+      echo "CRITICAL: $conf_file is not owned by root" | sed -${E} "s,.*,${SED_RED},g"
+      doas_conf_trusted="no"
+    fi
+    if { [ "$doas_current_uid" != "0" ] && [ -w "$conf_file" ]; } || printf "%s" "$doas_conf_mode" | cut -c6,9 | grep -q w; then
+      echo "CRITICAL: $conf_file is writable by the current user, group, or other users" | sed -${E} "s,.*,${SED_RED},g"
+      doas_conf_trusted="no"
+    fi
+    if { [ "$doas_current_uid" != "0" ] && [ -w "$doas_conf_dir" ]; } || printf "%s" "$doas_conf_dir_mode" | cut -c6,9 | grep -q w; then
+      echo "CRITICAL: configuration directory $doas_conf_dir is writable; doas.conf may be replaceable" | sed -${E} "s,.*,${SED_RED},g"
+      doas_conf_trusted="no"
+    fi
+    if [ -r "$conf_file" ]; then
+      doas_active_rules="$(doas_read_rules "$conf_file")"
+      if [ -z "$doas_active_rules" ]; then
+        echo "No active permit/deny rules found in $conf_file"
+      else
+        while IFS="	" read -r doas_rule_number doas_rule_line; do
+          [ -n "$doas_rule_line" ] || continue
+          doas_rule_applies="no"
+          doas_rule_root="no"
+          doas_rule_nopass="no"
+          doas_rule_unrestricted="no"
+          doas_rule_dangerous="no"
+          doas_rule_env="no"
+          doas_rule_cmd_value="$(doas_rule_command "$doas_rule_line")"
+          doas_rule_applies_to_current_user "$doas_rule_line" && doas_rule_applies="yes"
+          doas_rule_targets_root "$doas_rule_line" && doas_rule_root="yes"
+          doas_rule_has_option "$doas_rule_line" nopass && doas_rule_nopass="yes"
+          [ -z "$doas_rule_cmd_value" ] && doas_rule_unrestricted="yes"
+          [ -n "$doas_rule_cmd_value" ] && doas_command_is_dangerous "$doas_rule_cmd_value" && doas_rule_dangerous="yes"
+          doas_rule_has_dangerous_environment "$doas_rule_line" && doas_rule_env="yes"
+          if printf "%s" "$doas_rule_line" | grep -q '^deny'; then
+            echo "  $conf_file:$doas_rule_number $doas_rule_line"
+            continue
+          fi
+          if [ "$doas_rule_applies" = "yes" ] && [ "$doas_rule_root" = "yes" ]; then
+            echo "  $conf_file:$doas_rule_number $doas_rule_line" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+            if [ "$doas_rule_unrestricted" = "yes" ] && [ "$doas_rule_nopass" = "yes" ]; then
+              echo "POTENTIAL: a matching permit rule allows arbitrary root commands without a password; a later rule may override it" | sed -${E} "s,.*,${SED_RED},g"
+            elif [ "$doas_rule_unrestricted" = "yes" ]; then
+              echo "POTENTIAL: a matching permit rule allows arbitrary root commands after authentication; a later rule may override it" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+            elif [ "$doas_rule_dangerous" = "yes" ] && [ "$doas_rule_nopass" = "yes" ]; then
+              echo "POTENTIAL: a matching permit rule allows GTFOBins-capable command $doas_rule_cmd_value as root without a password; a later rule may override it" | sed -${E} "s,.*,${SED_RED},g"
+              if [ "${doas_rule_cmd_value##*/}" = "dstat" ]; then
+                echo "This is the HTB Soccer privilege-escalation pattern: a user-controlled dstat plugin can execute as root" | sed -${E} "s,.*,${SED_RED},g"
+              fi
+            elif [ "$doas_rule_dangerous" = "yes" ]; then
+              echo "POTENTIAL: a matching permit rule allows GTFOBins-capable command $doas_rule_cmd_value as root after authentication; a later rule may override it" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+            elif [ "$doas_rule_nopass" = "yes" ]; then
+              echo "POTENTIAL: a matching permit rule allows $doas_rule_cmd_value as root without a password; inspect command-specific escapes and later rules" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+            fi
+            if [ "$doas_rule_env" = "yes" ]; then
+              echo "Dangerous environment preservation is enabled for an applicable root rule (keepenv or sensitive setenv variable)" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+            fi
+          elif [ "$doas_rule_root" = "yes" ] && { [ "$doas_rule_nopass" = "yes" ] || [ "$doas_rule_unrestricted" = "yes" ] || [ "$doas_rule_dangerous" = "yes" ]; }; then
+            echo "  $conf_file:$doas_rule_number $doas_rule_line" | sed -${E} "s,.*,${SED_LIGHT_CYAN},g"
+          else
+            echo "  $conf_file:$doas_rule_number $doas_rule_line"
+          fi
+        done <<EOF
+$doas_active_rules
+EOF
+      fi
+    else
+      echo "Cannot read $conf_file directly; attempting safe effective-rule checks with doas -C"
+      doas_active_rules=""
+    fi
+    if [ -n "$doas_bin" ] && [ "$doas_bin_trusted" = "yes" ] && [ "$doas_conf_trusted" = "yes" ]; then
+      if doas_config_syntax_valid "$doas_bin" "$conf_file"; then
+        doas_test_commands="/bin/sh
+/bin/bash
+/usr/bin/env
+/usr/bin/dstat"
+        while IFS="	" read -r doas_rule_number doas_rule_line; do
+          doas_rule_cmd_value="$(doas_rule_command "$doas_rule_line")"
+          [ -n "$doas_rule_cmd_value" ] && doas_test_commands="$doas_test_commands
+$doas_rule_cmd_value"
+        done <<EOF
+$doas_active_rules
+EOF
+        doas_seen_test_commands="|"
+        while IFS= read -r doas_test_cmd; do
+          [ -n "$doas_test_cmd" ] || continue
+          case "$doas_seen_test_commands" in *"|$doas_test_cmd|"*) continue ;; esac
+          doas_seen_test_commands="$doas_seen_test_commands$doas_test_cmd|"
+          doas_check_output="$(doas_check_command "$doas_bin" "$conf_file" "$doas_test_cmd")"
+          case "$doas_check_output" in
+            "permit nopass"*)
+              echo "EFFECTIVE RULE: current user may run $doas_test_cmd as root without a password ($doas_check_output)" | sed -${E} "s,.*,${SED_RED},g"
+              ;;
+            permit*)
+              echo "Effective rule: current user may run $doas_test_cmd as root after authentication ($doas_check_output)" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+              ;;
+          esac
+        done <<EOF
+$doas_test_commands
+EOF
+      else
+        echo "doas rejected or could not validate $conf_file with -C; inspect its syntax and security properties" | sed -${E} "s,.*,${SED_RED_YELLOW},g"
+      fi
+    fi
+  done <<EOF
+$doas_conf_candidates
+EOF
+  if [ "$doas_conf_found" = "no" ]; then
+    echo_not_found "doas.conf"
   fi
 else
-  echo_not_found "doas.conf"
+  echo_not_found "doas"
 fi
 echo ""
 
@@ -8925,7 +11757,7 @@ fi
 
 if check_mitre_filter "T1548.003,T1548.004,T1068"; then
 print_2title "Checking Pkexec and Polkit" "T1548.003,T1548.004,T1068"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/interesting-groups-linux-pe/index.html#pe---method-2"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/user-information/interesting-groups-linux-pe/index.html#pe---method-2"
 echo ""
 print_3title "Polkit Binary" "T1548.003,T1068"
 # Check pkexec binary
@@ -8974,7 +11806,7 @@ fi
 
 if check_mitre_filter "T1087.001"; then
 print_2title "Superusers and UID 0 Users" "T1087.001"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/interesting-groups-linux-pe/index.html"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/user-information/interesting-groups-linux-pe/index.html"
 # Check /etc/passwd for UID 0 users
 echo ""
 print_3title "Users with UID 0 in /etc/passwd" "T1087.001"
@@ -9193,7 +12025,7 @@ echo ''
 if [ "$WAIT" ]; then echo "Press enter to continue"; read "asd"; fi
 
 if echo $CHECKS | grep -q software_information; then
-if check_mitre_filter "T1082,T1587.001,T1574,T1552.001,T1552.005,T1539,T1217,T1003.003,T1613,T1555.001,T1558.003,T1190,T1552.004,T1068,T1556.003,T1505.001,T1611,T1556,T1563,T1021.004"; then
+if check_mitre_filter "T1082,T1587.001,T1574,T1552.001,T1552.005,T1539,T1217,T1003.003,T1613,T1068,T1555.001,T1558.003,T1190,T1552.004,T1556.003,T1505.001,T1611,T1556,T1563,T1021.004"; then
 print_title "Software Information"
 if check_mitre_filter "T1082"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
@@ -9269,7 +12101,7 @@ fi
 
 if check_mitre_filter "T1539,T1217"; then
 print_2title "Browser Profiles" "T1539,T1217"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#browser-data"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#browser-data"
 echo ""
 for h in $HOMESEARCH; do
   [ -d "$h" ] || continue
@@ -9334,7 +12166,7 @@ if ! [ "$SEARCH_IN_FOLDER" ]; then
   crictl_cli=$(command -v crictl || echo -n '')
   if [ "$containerd" ] || [ "$containerd_cli" ] || [ "$nerdctl_cli" ] || [ "$crictl_cli" ] || [ "$DEBUG" ]; then
     print_2title "Checking if containerd/CRI tooling is available" "T1613"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/container-security/runtime-api-and-daemon-exposure.html"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.html"
     if [ "$containerd" ]; then
       echo "containerd was found in $containerd" | sed -${E} "s,.*,${SED_RED},"
     fi
@@ -9359,7 +12191,7 @@ fi
 if check_mitre_filter "T1613"; then
 if [ "$PSTORAGE_DOCKER" ] || [ "$DEBUG" ]; then
   print_2title "Searching docker files (limit 70)" "T1613"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/container-security/index.html"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/containers-namespaces/container-security/index.html"
   printf "%s\n" "$PSTORAGE_DOCKER" | head -n 70 | while read f; do
     ls -l "$f" 2>/dev/null
     if ! [ "$IAMROOT" ] && [ -S "$f" ] && [ -w "$f" ]; then
@@ -9391,7 +12223,10 @@ fi
 
 fi
 
-if check_mitre_filter "T1082"; then
+if check_mitre_filter "T1082,T1068"; then
+if ! [ "$SEARCH_IN_FOLDER" ]; then
+  checkNeedrestartCVE202448990
+fi
 if [ "$PSTORAGE_MARIADB" ] || [ "$DEBUG" ]; then
   print_2title "Analyzing MariaDB Files (limit 70)"
     if ! [ "`echo \"$PSTORAGE_MARIADB\" | grep -E \"mariadb\.cnf$\"`" ]; then if [ "$DEBUG" ]; then echo_not_found "mariadb.cnf"; fi; fi; printf "%s" "$PSTORAGE_MARIADB" | grep -E "mariadb\.cnf$" | while read f; do ls -ld "$f" 2>/dev/null | sed -${E} "s,mariadb\.cnf$,${SED_RED},"; cat "$f" 2>/dev/null | grep -IEv "^$" | grep -Ev "^#" | sed -${E} "s,user.*|password.*|admin_address.*|debug.*|sql_warnings.*|secure_file_priv.*|local_infile.*,${SED_RED},g"; done; echo "";
@@ -9677,6 +12512,17 @@ if [ "$PSTORAGE_REDIS" ] || [ "$DEBUG" ]; then
   print_2title "Analyzing Redis Files (limit 70)"
     ( redis-server --version || echo_not_found "redis-server") 2>/dev/null
     redis_info="$(if [ "$TIMEOUT" ]; then $TIMEOUT 2 redis-cli INFO 2>/dev/null; else redis-cli INFO 2>/dev/null; fi)"; if [ "$redis_info" ] && ! echo "$redis_info" | grep -i NOAUTH; then echo "Redis isn't password protected" | sed -${E} "s,.*,${SED_RED},"; fi
+    redis_cron_dir_response="$(if [ "$TIMEOUT" ]; then $TIMEOUT 2 redis-cli --raw CONFIG GET dir 2>/dev/null; else redis-cli --raw CONFIG GET dir 2>/dev/null; fi)"; redis_cron_dir="$(printf "%s\n" "$redis_cron_dir_response" | tail -n 1 | tr -d '\r')"; if [ "$redis_info" ] && [ "$redis_cron_dir" ] && ! printf "%s\n" "$redis_cron_dir_response" | grep -Eqi "NOAUTH|NOPERM|ERR|unknown command"; then
+  redis_cron_pid="$(printf "%s\n" "$redis_info" | sed -n 's/^process_id:\([0-9][0-9]*\)\r*$/\1/p' | head -n 1)";
+  redis_cron_uid="$(ps -o uid= -p "$redis_cron_pid" 2>/dev/null | tr -d ' ')";
+  echo "Redis effective UID: ${redis_cron_uid:-unknown}; persistence dir: $redis_cron_dir";
+  if [ "$redis_cron_uid" = "0" ]; then
+    echo "Potential Redis-to-root file/cron rewrite: Redis runs as root and the current connection can query CONFIG (CONFIG SET may still be ACL-restricted; no write attempted)" | sed -${E} "s,.*,${SED_RED_YELLOW},";
+    for redis_cron_path in /etc/cron.d /var/spool/cron /var/spool/cron/crontabs; do
+      if [ -d "$redis_cron_path" ]; then ls -ld "$redis_cron_path" 2>/dev/null; fi;
+    done;
+  fi;
+fi
     if ! [ "`echo \"$PSTORAGE_REDIS\" | grep -E \"redis\.conf$\"`" ]; then if [ "$DEBUG" ]; then echo_not_found "redis.conf"; fi; fi; printf "%s" "$PSTORAGE_REDIS" | grep -E "redis\.conf$" | while read f; do ls -ld "$f" 2>/dev/null | sed -${E} "s,redis\.conf$,${SED_RED},"; cat "$f" 2>/dev/null | grep -IEv "^$" | grep -Ev "\W+\#|^#" | sed -${E} "s,masterauth.*|requirepass.*|rename-command.*|protected-mode.*no,${SED_RED},g"; done; echo "";
 fi
 
@@ -10197,6 +13043,153 @@ fi
 
 fi
 
+if check_mitre_filter "T1068"; then
+if ! [ "$SEARCH_IN_FOLDER" ] && ! [ "$MACPEAS" ]; then
+  # Keep the process format stable: user, PID, command name, full command line.
+  gogs_processes="$(ps -eo user=,pid=,comm=,args= 2>/dev/null | awk '
+    $3 == "gogs" {
+      for (i = 4; i <= NF; i++) {
+        if ($i == "web") {
+          print
+          break
+        }
+      }
+    }
+  ')"
+  gogs_pid="$(printf "%s\n" "$gogs_processes" | awk 'NR == 1 { print $2 }')"
+  gogs_cmd="$(printf "%s\n" "$gogs_processes" | awk 'NR == 1 { for (i = 4; i <= NF; i++) printf "%s%s", (i == 4 ? "" : " "), $i; print "" }')"
+  gogs_bin=""
+  if [ "$gogs_pid" ] && [ -e "/proc/$gogs_pid/exe" ]; then
+    gogs_bin="$(readlink "/proc/$gogs_pid/exe" 2>/dev/null)"
+  fi
+  if ! [ -x "$gogs_bin" ] && [ "$gogs_cmd" ]; then
+    gogs_bin="$(printf "%s\n" "$gogs_cmd" | awk '{ print $1 }')"
+  fi
+  if ! [ -x "$gogs_bin" ]; then
+    gogs_bin="$(command -v gogs 2>/dev/null || echo -n '')"
+  fi
+  if [ "$gogs_processes" ] || [ "$gogs_bin" ] || [ -r /etc/gogs/conf/app.ini ] || [ -r /etc/gogs/app.ini ] || [ "$DEBUG" ]; then
+    print_2title "Gogs privileged file-write checks" "T1068"
+    print_info "Gogs <= 0.13.3 is vulnerable to authenticated symlink-based file writes through the PutContents API (CVE-2025-8110): https://github.com/gogs/gogs/security/advisories/GHSA-gg64-xxr9-qhjp"
+    gogs_root_process="$(printf "%s\n" "$gogs_processes" | awk '$1 == "root" { print "yes"; exit }')"
+    if [ "$gogs_processes" ]; then
+      echo "Gogs web processes:"
+      printf "%s\n" "$gogs_processes" | while read -r gogs_config_line; do
+        case "$gogs_config_line" in
+          root*) echo "$gogs_config_line" | sed -${E} "s,.*,${SED_RED_YELLOW}," ;;
+          *) echo "$gogs_config_line" ;;
+        esac
+      done
+    else
+      echo "Gogs web process not found"
+    fi
+    gogs_version_output=""
+    gogs_version=""
+    if [ -x "$gogs_bin" ]; then
+      gogs_version_output="$("$gogs_bin" --version 2>/dev/null | head -n 1)"
+      gogs_version="$(printf "%s\n" "$gogs_version_output" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)"
+      echo "Gogs executable: $gogs_bin"
+      [ "$gogs_version_output" ] && echo "Gogs version: $gogs_version_output"
+    fi
+    if [ "$gogs_version" ]; then
+      gogs_major="$(printf "%s" "$gogs_version" | cut -d. -f1)"
+      gogs_minor="$(printf "%s" "$gogs_version" | cut -d. -f2)"
+      gogs_patch="$(printf "%s" "$gogs_version" | cut -d. -f3)"
+      if [ "$gogs_major" -eq 0 ] 2>/dev/null && { [ "$gogs_minor" -lt 13 ] 2>/dev/null || { [ "$gogs_minor" -eq 13 ] 2>/dev/null && [ "$gogs_patch" -le 3 ] 2>/dev/null; }; }; then
+        if [ "$gogs_root_process" ]; then
+          echo "Gogs $gogs_version is vulnerable to CVE-2025-8110 and is running as root; an authenticated repository writer may obtain root code execution" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+        else
+          echo "Gogs $gogs_version is vulnerable to CVE-2025-8110; successful exploitation executes as the Gogs service user" | sed -${E} "s,.*,${SED_YELLOW},"
+        fi
+      else
+        echo "Gogs $gogs_version is not in the CVE-2025-8110 vulnerable range (<= 0.13.3)" | sed -${E} "s,.*,${SED_GREEN},"
+      fi
+    elif [ "$gogs_root_process" ]; then
+      echo "Gogs is running as root, but its version could not be determined; verify that it is newer than 0.13.3" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+    fi
+    # Gogs accepts --config/-c. Add only bounded standard locations derived from
+    # the active process; do not recursively search the filesystem or repositories.
+    gogs_config_arg="$(printf "%s\n" "$gogs_cmd" | awk '
+      {
+        for (i = 1; i <= NF; i++) {
+          if (($i == "--config" || $i == "-c") && i < NF) {
+            print $(i + 1)
+            exit
+          }
+          if ($i ~ /^--config=/) {
+            sub(/^--config=/, "", $i)
+            print $i
+            exit
+          }
+        }
+      }
+    ')"
+    gogs_bin_dir=""
+    [ "$gogs_bin" ] && gogs_bin_dir="$(dirname "$gogs_bin" 2>/dev/null)"
+    gogs_cwd=""
+    if [ "$gogs_pid" ] && [ -e "/proc/$gogs_pid/cwd" ]; then
+      gogs_cwd="$(readlink "/proc/$gogs_pid/cwd" 2>/dev/null)"
+    fi
+    gogs_config_candidates="$gogs_config_arg
+$gogs_bin_dir/custom/conf/app.ini
+$gogs_cwd/custom/conf/app.ini
+/etc/gogs/conf/app.ini
+/etc/gogs/app.ini
+/var/lib/gogs/custom/conf/app.ini
+/home/git/gogs/custom/conf/app.ini
+/opt/gogs/custom/conf/app.ini"
+    gogs_seen_configs="|"
+    printf "%s\n" "$gogs_config_candidates" | while read -r gogs_config; do
+      [ "$gogs_config" ] || continue
+      case "$gogs_seen_configs" in
+        *"|$gogs_config|"*) continue ;;
+      esac
+      gogs_seen_configs="${gogs_seen_configs}${gogs_config}|"
+      [ -r "$gogs_config" ] || continue
+      echo "Privilege-relevant Gogs configuration: $gogs_config"
+      gogs_config_summary="$(awk '
+        /^[[:space:]]*[#;]/ || /^[[:space:]]*$/ { next }
+        /^[[:space:]]*\[/ {
+          section = tolower($0)
+          gsub(/[[:space:]\[\]]/, "", section)
+          next
+        }
+        index($0, "=") {
+          key = substr($0, 1, index($0, "=") - 1)
+          value = substr($0, index($0, "=") + 1)
+          gsub(/^[[:space:]]+|[[:space:]]+$/, "", key)
+          gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
+          key = toupper(key)
+          if ((section == "" && (key == "RUN_USER" || key == "APP_DATA_PATH")) ||
+              (section == "repository" && (key == "ROOT" || key == "ROOT_PATH")) ||
+              (section == "server" && (key == "HTTP_ADDR" || key == "HTTP_PORT" || key == "EXTERNAL_URL" || key == "ROOT_URL")) ||
+              ((section == "auth" || section == "service") && key == "DISABLE_REGISTRATION") ||
+              (section == "attachment" && key == "PATH") ||
+              (section == "repository.upload" && key == "TEMP_PATH")) {
+            printf "[%s] %s = %s\n", section, key, value
+          }
+        }
+      ' "$gogs_config" 2>/dev/null)"
+      if [ "$gogs_config_summary" ]; then
+        printf "%s\n" "$gogs_config_summary" | while read -r gogs_config_line; do
+          case "$gogs_config_line" in
+            *"RUN_USER = root"*|*"ROOT = /root"*|*"ROOT_PATH = /root"*)
+              echo "$gogs_config_line" | sed -${E} "s,.*,${SED_RED_YELLOW},"
+              ;;
+            *"DISABLE_REGISTRATION = false"*)
+              echo "$gogs_config_line" | sed -${E} "s,.*,${SED_YELLOW},"
+              ;;
+            *) echo "$gogs_config_line" ;;
+          esac
+        done
+      fi
+    done
+    echo ""
+  fi
+fi
+
+fi
+
 if check_mitre_filter "T1555.001"; then
 if [ "$PSTORAGE_KCPASSWORD" ] || [ "$DEBUG" ]; then
   print_2title "Analyzing kcpassword files" "T1555.001"
@@ -10216,7 +13209,7 @@ klist_exists="$(command -v klist || echo -n '')"
 kinit_exists="$(command -v kinit || echo -n '')"
 if [ "$kadmin_exists" ] || [ "$klist_exists" ] || [ "$kinit_exists" ] || [ "$PSTORAGE_KERBEROS" ] || [ "$DEBUG" ]; then
   print_2title "Searching kerberos conf files and tickets" "T1558.003"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/linux-active-directory.html#linux-active-directory"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/user-information/linux-active-directory.html#linux-active-directory"
   if [ "$kadmin_exists" ]; then echo "kadmin was found on $kadmin_exists" | sed "s,$kadmin_exists,${SED_RED},"; fi
   if [ "$kinit_exists" ]; then echo "kadmin was found on $kinit_exists" | sed "s,$kinit_exists,${SED_RED},"; fi
   if [ "$klist_exists" ] && [ -x "$klist_exists" ]; then echo "klist execution"; klist; fi
@@ -10619,7 +13612,7 @@ fi
 if check_mitre_filter "T1505.001"; then
 if [ "$DEBUG" ] || { [ "$TIMEOUT" ] && [ "$(command -v psql 2>/dev/null || echo -n '')" ]; }; then
   print_2title "PostgreSQL event trigger ownership & postgres_fdw hooks" "T1505.001"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#postgresql-event-triggers"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#postgresql-event-triggers"
   psql_bin="$(command -v psql 2>/dev/null || echo -n '')"
   if [ "$TIMEOUT" ] && [ "$psql_bin" ]; then
     psql_evt_output="$($TIMEOUT 5 "$psql_bin" -w -X -q -A -t -d postgres -c "WITH evt AS ( SELECT e.evtname, e.evtenabled, pg_get_userbyid(e.evtowner) AS trig_owner, tr.rolsuper AS trig_owner_super, n.nspname || '.' || p.proname AS function_name, pg_get_userbyid(p.proowner) AS func_owner, fr.rolsuper AS func_owner_super FROM pg_event_trigger e JOIN pg_proc p ON e.evtfoid = p.oid JOIN pg_namespace n ON p.pronamespace = n.oid LEFT JOIN pg_roles tr ON tr.oid = e.evtowner LEFT JOIN pg_roles fr ON fr.oid = p.proowner ) SELECT evtname || '|' || evtenabled || '|' || COALESCE(trig_owner,'?') || '|' || COALESCE(CASE WHEN trig_owner_super THEN 'yes' ELSE 'no' END,'unknown') || '|' || function_name || '|' || COALESCE(func_owner,'?') || '|' || COALESCE(CASE WHEN func_owner_super THEN 'yes' ELSE 'no' END,'unknown') FROM evt WHERE COALESCE(trig_owner_super,false) = false OR COALESCE(func_owner_super,false) = false;" 2>&1)"
@@ -10678,7 +13671,7 @@ if ! [ "$SEARCH_IN_FOLDER" ]; then
   runc=$(command -v runc || echo -n '')
   if [ "$runc" ] || [ "$DEBUG" ]; then
     print_2title "Checking if runc is available" "T1613,T1611"
-    print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#runc--privilege-escalation"
+    print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#runc--privilege-escalation"
     if [ "$runc" ]; then
       echo "runc was found in $runc, you may be able to escalate privileges with it" | sed -${E} "s,.*,${SED_RED},"
     fi
@@ -10708,7 +13701,7 @@ fi
 if check_mitre_filter "T1563"; then
 if (command -v screen >/dev/null 2>&1 || [ -d "/run/screen" ] || [ "$DEBUG" ]) && ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Searching screen sessions" "T1563"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#open-shell-sessions"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#open-shell-sessions"
   screensess=$(screen -ls 2>/dev/null)
   screensess2=$(find /run/screen -type d -path "/run/screen/S-*" 2>/dev/null)
   screen -v
@@ -10868,7 +13861,7 @@ tmuxnondefsess=$(ps auxwww | grep "tmux " | grep -v grep)
 tmuxsess2=$(find /tmp -type d -path "/tmp/tmux-*" 2>/dev/null)
 if ([ "$tmuxdefsess" ] || [ "$tmuxnondefsess" ] || [ "$tmuxsess2" ] || [ "$DEBUG" ]) && ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Searching tmux sessions"$N
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#open-shell-sessions"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#open-shell-sessions"
   tmux -V
   printf "$tmuxdefsess\n$tmuxnondefsess\n$tmuxsess2" | sed -${E} "s,.*,${SED_RED}," | sed -${E} "s,no server running on.*,${C}[32m&${C}[0m,"
   find /tmp -type s -path "/tmp/tmux*" -not -user $USER '(' '(' -perm -o=w ')' -or  '(' -perm -g=w -and '(' $wgroups ')' ')' ')' 2>/dev/null | while read f; do
@@ -10915,11 +13908,11 @@ echo ''
 if [ "$WAIT" ]; then echo "Press enter to continue"; read "asd"; fi
 
 if echo $CHECKS | grep -q interesting_perms_files; then
-if check_mitre_filter "T1552.001,T1083,T1574.009,T1574.010,T1548.001,T1222,T1574.006,T1546.004,T1543.002,T1518.001"; then
+if check_mitre_filter "T1552.001,T1083,T1574.009,T1574.010,T1548.001,T1222,T1068,T1574.006,T1546.004,T1543.002,T1518.001"; then
 print_title "Files with Interesting Permissions"
 if check_mitre_filter "T1548.001"; then
 print_2title "SUID - Check easy privesc, exploits and write perms" "T1548.001"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#sudo-and-suid"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-and-suid"
 if ! [ "$STRINGS" ]; then
   echo_not_found "strings"
 fi
@@ -10927,12 +13920,14 @@ if ! [ "$STRACE" ]; then
   echo_not_found "strace"
 fi
 suids_files=$(find $ROOT_FOLDER -perm -4000 -type f ! -path "/dev/*" 2>/dev/null)
-printf "%s\n" "$suids_files" | while read s; do
-  [ -z "$s" ] && continue
-  s=$(ls -lahtr "$s")
+printf "%s\n" "$suids_files" | while IFS= read -r sfile; do
+  [ -z "$sfile" ] && continue
+  s=$(ls -lahtr "$sfile")
   #If starts like "total 332K" then no SUID bin was found and xargs just executed "ls" in the current folder
   if echo "$s" | grep -qE "^total"; then break; fi
-  sname="$(echo $s | awk '{print $9}')"
+  # Keep the path returned by find: parsing it from ls output breaks on whitespace.
+  sname="$sfile"
+  sowner="$(echo "$s" | awk '{print $3}')"
   if [ "$sname" = "."  ] || [ "$sname" = ".."  ]; then
     true #Don't do nothing
   elif ! [ "$IAMROOT" ] && [ -O "$sname" ]; then
@@ -10998,6 +13993,8 @@ printf "%s\n" "$suids_files" | while read s; do
       fi
     fi
   fi
+  # Reuse this enumeration for the shared privileged-file placement checks.
+  check_privileged_file_location "SUID" "$sname" "$sowner"
 done;
 echo ""
 
@@ -11005,14 +14002,16 @@ fi
 
 if check_mitre_filter "T1548.001"; then
 print_2title "SGID" "T1548.001"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#sudo-and-suid"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-and-suid"
 sgids_files=$(find $ROOT_FOLDER -perm -2000 -type f ! -path "/dev/*" 2>/dev/null)
-printf "%s\n" "$sgids_files" | while read s; do
-  [ -z "$s" ] && continue
-  s=$(ls -lahtr "$s")
+printf "%s\n" "$sgids_files" | while IFS= read -r sfile; do
+  [ -z "$sfile" ] && continue
+  s=$(ls -lahtr "$sfile")
   #If starts like "total 332K" then no SUID bin was found and xargs just executed "ls" in the current folder
   if echo "$s" | grep -qE "^total";then break; fi
-  sname="$(echo $s | awk '{print $9}')"
+  # Keep the path returned by find: parsing it from ls output breaks on whitespace.
+  sname="$sfile"
+  sowner="$(echo "$s" | awk '{print $3}')"
   if [ "$sname" = "."  ] || [ "$sname" = ".."  ]; then
     true #Don't do nothing
   elif ! [ "$IAMROOT" ] && [ -O "$sname" ]; then
@@ -11078,6 +14077,8 @@ printf "%s\n" "$sgids_files" | while read s; do
       fi
     fi
   fi
+  # Reuse this enumeration for the shared privileged-file placement checks.
+  check_privileged_file_location "SGID" "$sname" "$sowner"
 done;
 echo ""
 
@@ -11085,7 +14086,7 @@ fi
 
 if check_mitre_filter "T1222"; then
 print_2title "Files with ACLs (limited to 50)" "T1222"
-print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#acls"
+print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#acls"
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   ( (getfacl -t -s -R -p /bin /etc $HOMESEARCH /opt /sbin /usr /tmp /root 2>/dev/null) || echo_not_found "files with acls in searched folders" ) | head -n 70 | sed -${E} "s,$sh_usrs,${SED_LIGHT_CYAN}," | sed -${E} "s,$nosh_usrs,${SED_BLUE}," | sed -${E} "s,$knw_usrs,${SED_GREEN}," | sed "s,$USER,${SED_RED}," | sed -${E} "s,$writeVB,${SED_RED_YELLOW},g" | sed -${E} "s,$writeB,${SED_RED},g"
 else
@@ -11098,10 +14099,10 @@ echo ""
 
 fi
 
-if check_mitre_filter "T1548.001"; then
+if check_mitre_filter "T1548.001,T1068"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Capabilities" "T1548.001"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#capabilities"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#capabilities"
   if [ "$(command -v capsh || echo -n '')" ]; then
     is_hex_cap_value() {
       case "$1" in
@@ -11196,6 +14197,7 @@ if ! [ "$SEARCH_IN_FOLDER" ]; then
     fi
   done
   echo ""
+  checkSnapConfineCVE20268933
 fi
 
 fi
@@ -11203,7 +14205,7 @@ fi
 if check_mitre_filter "T1548.001"; then
 if [ -f "/etc/security/capability.conf" ] || [ "$DEBUG" ] || grep -Rqs "pam_cap\.so" /etc/pam.d /etc/pam.conf 2>/dev/null; then
   print_2title "Users with capabilities" "T1548.001"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#capabilities"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#capabilities"
   if [ -f "/etc/security/capability.conf" ]; then
     grep -v '^#\|none\|^$' /etc/security/capability.conf 2>/dev/null | sed -${E} "s,$sh_usrs,${SED_LIGHT_CYAN}," | sed -${E} "s,$nosh_usrs,${SED_BLUE}," | sed -${E} "s,$knw_usrs,${SED_GREEN}," | sed "s,$USER,${SED_RED}," | sed -${E} "s,$capsB,${SED_RED},g"
   else echo_not_found "/etc/security/capability.conf"
@@ -11224,7 +14226,7 @@ fi
 if check_mitre_filter "T1574.006"; then
 if ! [ "$SEARCH_IN_FOLDER" ] && ! [ "$IAMROOT" ]; then
   print_2title "Checking misconfigurations of ld.so" "T1574.006"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#ldso"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#ldso"
   if [ -f "/etc/ld.so.conf" ] && [ -w "/etc/ld.so.conf" ]; then 
     echo "You have write privileges over /etc/ld.so.conf" | sed -${E} "s,.*,${SED_RED_YELLOW},"; 
     printf $RED$ITALIC"/etc/ld.so.conf\n"$NC;
@@ -11292,7 +14294,7 @@ fi
 if check_mitre_filter "T1546.004"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title "Files (scripts) in /etc/profile.d/" "T1546.004"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#profiles-files"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#profiles-files"
   if [ ! "$MACPEAS" ] && ! [ "$IAMROOT" ]; then #Those folders don´t exist on a MacOS
     (ls -la /etc/profile.d/ 2>/dev/null | sed -${E} "s,$profiledG,${SED_GREEN},") || echo_not_found "/etc/profile.d/"
     check_critial_root_path "/etc/profile"
@@ -11306,7 +14308,7 @@ fi
 if check_mitre_filter "T1543.002"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
 print_2title "Permissions in init, init.d, systemd, and rc.d" "T1543.002"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#init-initd-systemd-and-rcd"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#init-initd-systemd-and-rcd"
   if [ ! "$MACPEAS" ] && ! [ "$IAMROOT" ]; then #Those folders don´t exist on a MacOS
     check_critial_root_path "/etc/init/"
     check_critial_root_path "/etc/init.d/"
@@ -11411,7 +14413,7 @@ fi
 if check_mitre_filter "T1574.009,T1574.010"; then
 if ! [ "$IAMROOT" ]; then
   print_2title "Interesting writable files owned by me or writable by everyone (not in Home) (max 200)" "T1574.009,T1574.010"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#writable-files"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#writable-files"
   #In the next file, you need to specify type "d" and "f" to avoid fake link files apparently writable by all
   obmowbe=$(find $ROOT_FOLDER '(' -type f -or -type d ')' '(' '(' -user $USER ')' -or '(' -perm -o=w ')' ')' ! -path "/proc/*" ! -path "/sys/*" ! -path "/dev/*" ! -path "/snap/*" ! -path "$HOME/*" 2>/dev/null | grep -Ev "$notExtensions" | sort | uniq | awk -F/ '{line_init=$0; if (!cont){ cont=0 }; $NF=""; act=$0; if (act == pre){(cont += 1)} else {cont=0}; if (cont < 5){ print line_init; } if (cont == "5"){print "#)You_can_write_even_more_files_inside_last_directory\n"}; pre=act }' | head -n 200)
   printf "%s\n" "$obmowbe" | while read l; do
@@ -11430,7 +14432,7 @@ fi
 if check_mitre_filter "T1574.009,T1574.010"; then
 if ! [ "$IAMROOT" ]; then
   print_2title "Interesting GROUP writable files (not in Home) (max 200)" "T1574.009,T1574.010"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#writable-files"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#writable-files"
   for g in $(groups); do
     iwfbg=$(find $ROOT_FOLDER '(' -type f -or -type d ')' -group $g -perm -g=w ! -path "/proc/*" ! -path "/sys/*" ! -path "$HOME/*" 2>/dev/null | grep -Ev "$notExtensions" | awk -F/ '{line_init=$0; if (!cont){ cont=0 }; $NF=""; act=$0; if (act == pre){(cont += 1)} else {cont=0}; if (cont < 5){ print line_init; } if (cont == "5"){print "#)You_can_write_even_more_files_inside_last_directory\n"}; pre=act }' | head -n 200)
     if [ "$iwfbg" ] || [ "$DEBUG" ]; then
@@ -11519,7 +14521,7 @@ fi
 if check_mitre_filter "T1574.009,T1574.010"; then
 if ! [ "$IAMROOT" ]; then
   print_2title "Writable root-owned executables I can modify (max 200)" "T1574.009,T1574.010"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#writable-files"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#writable-files"
   writable_root_execs=$(
     find "$ROOT_FOLDER" -type f -user root -perm -u=x \
       \( -perm -g=w -o -perm -o=w \) \
@@ -11553,7 +14555,7 @@ print_title "Other Interesting Files"
 if check_mitre_filter "T1574.007"; then
 if ! [ "$SEARCH_IN_FOLDER" ]; then
   print_2title ".sh files in path" "T1574.007"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#scriptbinaries-in-path"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#scriptbinaries-in-path"
   echo $PATH | tr ":" "\n" | while read d; do
     for f in $(find "$d" -name "*.sh" -o -name "*.sh.*" 2>/dev/null); do
       if ! [ "$IAMROOT" ] && [ -O "$f" ]; then
@@ -11641,7 +14643,7 @@ fi
 if check_mitre_filter "T1070.002"; then
 if command -v logrotate >/dev/null && logrotate --version | head -n 1 | grep -Eq "[012]\.[0-9]+\.|3\.[0-9]\.|3\.1[0-7]\.|3\.18\.0"; then #3.18.0 and below
 print_2title "Writable log files (logrotten) (limit 50)" "T1070.002"
-  print_info "https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html#logrotate-exploitation"
+  print_info "https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html#logrotate-exploitation"
   logrotate --version 2>/dev/null || echo_not_found "logrotate"
   lastWlogFolder="ImPOsSiBleeElastWlogFolder"
   logfind=$(find $ROOT_FOLDER -type f -name "*.log" -o -name "*.log.*" 2>/dev/null | awk -F/ '{line_init=$0; if (!cont){ cont=0 }; $NF=""; act=$0; if (act == pre){(cont += 1)} else {cont=0}; if (cont < 3){ print line_init; }; if (cont == "3"){print "#)You_can_write_more_log_files_inside_last_directory"}; pre=act}' | head -n 50)
